@@ -10,6 +10,8 @@ export default defineNuxtConfig({
     'nuxt-gtag',
   ],
   runtimeConfig: {
+    strapiWebhookSecret: process.env.STRAPI_WEBHOOK_SECRET ?? '',
+    vercelDeployHookUrl: process.env.VERCEL_DEPLOY_HOOK_URL ?? '',
     public: {
       strapiUrl: process.env.STRAPI_URL ?? 'http://localhost:1337/api',
     },
@@ -30,6 +32,11 @@ export default defineNuxtConfig({
     treeshakeClientOnly: true,
   },
   nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/home'],
+      failOnError: true,
+    },
     compressPublicAssets: {
       gzip: true,
       brotli: true,
@@ -37,22 +44,17 @@ export default defineNuxtConfig({
     minify: true,
     routeRules: {
       '/**': {
-        swr: 300,
         headers: {
           'X-Content-Type-Options': 'nosniff',
           'X-Frame-Options': 'DENY',
           'X-XSS-Protection': '1; mode=block',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-          'Cache-Control': 'public, max-age=86400, must-revalidate',
+          'Cache-Control': 'public, max-age=0, must-revalidate',
         },
       },
-      '/': {
-        prerender: true,
-        headers: { 'Cache-Control': 'public, max-age=86400, must-revalidate' },
-      },
       '/api/**': {
-        headers: { 'Cache-Control': 'public, max-age=300, must-revalidate' },
+        headers: { 'Cache-Control': 'no-store' },
       },
       '/static/**': {
         headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },

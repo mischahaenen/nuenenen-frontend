@@ -54,6 +54,7 @@ import {
   PageZoneKastenzettelComponent,
   PageZoneQPComponent,
 } from '#components'
+import type { PageZoneItem } from '~/types/pageZone'
 
 const { getPage } = usePagesApi()
 const { getStep } = useStepsApi()
@@ -108,9 +109,9 @@ const error = computed(() => pageError.value || stepError.value)
 // Watch for route changes and refresh appropriate data
 watch(fullSlug, async () => {
   if (isStepRoute.value) {
-    await refreshCookie(`step-${stepSlug.value}`)
+    await refreshNuxtData(`step-${stepSlug.value}`)
   } else {
-    await refreshCookie(`page-${fullSlug.value}`)
+    await refreshNuxtData(`page-${fullSlug.value}`)
   }
 })
 
