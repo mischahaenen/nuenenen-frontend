@@ -16,7 +16,7 @@
         :is="getZoneComponent(zone.__component)"
         v-for="(zone, index) in step.data[0].pageZone"
         :key="`${zone.__component}-${index}`"
-        v-bind="getProps(zone, index)"
+        v-bind="getProps(zone, index, stepAnchors)"
       />
     </template>
 
@@ -33,7 +33,7 @@
         :is="getZoneComponent(zone.__component)"
         v-for="(zone, index) in page.data[0].pageZone"
         :key="`${zone.__component}-${index}`"
-        v-bind="getProps(zone, index)"
+        v-bind="getProps(zone, index, pageAnchors)"
       />
     </template>
   </main>
@@ -42,6 +42,7 @@
 <script setup lang="ts">
 import { usePagesApi } from '~/composables/api/modules/pages'
 import { useStepsApi } from '~/composables/api/modules/steps'
+import { getSectionAnchors } from '~/utils/sectionAnchors'
 import {
   PageZoneImageComponent,
   PageZoneSectionComponent,
@@ -148,10 +149,21 @@ const title = computed(() => {
   return 'Pfadi Nünenen'
 })
 
-const getProps = (zone: PageZoneItem, index: number) => {
+// Anchor ids for each zone, so menu links like /abteilung#das-sind-wir work.
+// Same helper as the menu uses, so ids and links always match.
+const pageAnchors = computed(() => getSectionAnchors(page.value?.data?.[0]?.pageZone))
+const stepAnchors = computed(() => getSectionAnchors(step.value?.data?.[0]?.pageZone))
+
+const getProps = (
+  zone: PageZoneItem,
+  index: number,
+  anchors: (string | null)[]
+) => {
   return {
     zone: zone as any,
     index: index + 1,
+    // Not a declared prop, so it falls through to the zone's root element
+    ...(anchors[index] ? { id: anchors[index] } : {}),
   }
 }
 
