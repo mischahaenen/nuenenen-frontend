@@ -86,28 +86,14 @@ import { useStepsApi } from '~/composables/api/modules/steps'
 import type { BlogZone } from '~/types/pageZone'
 import type { Post } from '~/types/post'
 import type { Step } from '~/types/step'
+
 const { getBlogPosts, getBlogPostsByStep } = useBlogApi()
 const { getStepNames } = useStepsApi()
 
-const posts = ref<Post[]>([])
-const steps = ref<Step[]>([])
-const activeButton = ref<string>('all')
 const props = defineProps<{
   zone: BlogZone
   index: number
 }>()
-
-const getPostsByStep = async (step: string) => {
-  const res = await getBlogPostsByStep(step)
-  posts.value = res.data.filter((post) => !!post.slug)
-  activeButton.value = step
-}
-
-const getPosts = async () => {
-  const res = await getBlogPosts()
-  posts.value = res.data.filter((post) => !!post.slug)
-  activeButton.value = 'all'
-}
 
 const STEP_ORDER = [
   'biberstufe',
@@ -117,18 +103,36 @@ const STEP_ORDER = [
   'roverstufe',
 ]
 
-const fetchSteps = async () => {
-  const res = await getStepNames()
-  steps.value = res.data
-    .filter((step) => STEP_ORDER.includes(step.Slug?.toLowerCase()))
-    .sort((a, b) => {
-      const aIndex = STEP_ORDER.indexOf(a.Slug?.toLowerCase())
-      const bIndex = STEP_ORDER.indexOf(b.Slug?.toLowerCase())
-      return (
-        (aIndex === -1 ? STEP_ORDER.length : aIndex) -
-        (bIndex === -1 ? STEP_ORDER.length : bIndex)
-      )
-    })
+const { data: postsData } = await useAsyncData('blog-posts', () =>
+  getBlogPosts()
+)
+const { data: stepsData } = await useAsyncData('blog-steps', () =>
+  getStepNames()
+)
+
+const activeButton = ref<string>('all')
+
+const posts = ref<Post[]>(postsData.value?.data?.filter((p) => !!p.slug) ?? [])
+
+const steps = computed<Step[]>(() =>
+  (stepsData.value?.data ?? [])
+    .filter((s) => STEP_ORDER.includes(s.Slug?.toLowerCase()))
+    .sort(
+      (a, b) =>
+        STEP_ORDER.indexOf(a.Slug?.toLowerCase()) -
+        STEP_ORDER.indexOf(b.Slug?.toLowerCase())
+    )
+)
+
+const getPostsByStep = async (step: string) => {
+  const res = await getBlogPostsByStep(step)
+  posts.value = res.data.filter((post) => !!post.slug)
+  activeButton.value = step
+}
+
+const getPosts = () => {
+  posts.value = postsData.value?.data?.filter((p) => !!p.slug) ?? []
+  activeButton.value = 'all'
 }
 
 const initializeObserver = () => {
@@ -141,21 +145,15 @@ const initializeObserver = () => {
         }
       })
     },
-    {
-      threshold: 0.5,
-    }
+    { threshold: 0.5 }
   )
-
   document.querySelectorAll('.post-grid-item').forEach((item) => {
     item.classList.add('post-grid-item--hidden')
     observer.observe(item)
   })
 }
 
-onMounted(async () => {
-  await getPosts()
-  await fetchSteps()
-
+onMounted(() => {
   initializeObserver()
 })
 </script>

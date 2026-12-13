@@ -6,6 +6,7 @@ export type Page = {
   url: string
   ActionButtonName: string
   ActionButtonLink: string
+  ShowSectionsInMenu?: boolean | null
   pageZone: PageZone
   createdAt: string
   updatedAt: string
