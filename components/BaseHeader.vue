@@ -75,7 +75,9 @@
                   width="20"
                   aria-hidden="true"
                 >
-                  <path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z" />
+                  <path
+                    d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"
+                  />
                 </svg>
               </button>
               <ul :id="`nav-dropdown-${page.id}`" class="nav-dropdown">
@@ -136,7 +138,10 @@ const closeMenus = () => {
 }
 
 const route = useRoute()
-watch(() => route.fullPath, () => (openDropdown.value = null))
+watch(
+  () => route.fullPath,
+  () => (openDropdown.value = null)
+)
 </script>
 
 <style scoped lang="scss">

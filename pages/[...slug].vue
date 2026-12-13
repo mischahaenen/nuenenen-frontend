@@ -151,8 +151,12 @@ const title = computed(() => {
 
 // Anchor ids for each zone, so menu links like /abteilung#das-sind-wir work.
 // Same helper as the menu uses, so ids and links always match.
-const pageAnchors = computed(() => getSectionAnchors(page.value?.data?.[0]?.pageZone))
-const stepAnchors = computed(() => getSectionAnchors(step.value?.data?.[0]?.pageZone))
+const pageAnchors = computed(() =>
+  getSectionAnchors(page.value?.data?.[0]?.pageZone)
+)
+const stepAnchors = computed(() =>
+  getSectionAnchors(step.value?.data?.[0]?.pageZone)
+)
 
 const getProps = (
   zone: PageZoneItem,
