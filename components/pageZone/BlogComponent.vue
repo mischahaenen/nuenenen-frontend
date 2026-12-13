@@ -130,7 +130,7 @@ const getPostsByStep = async (step: string) => {
   activeButton.value = step
 }
 
-const getPosts = async () => {
+const getPosts = () => {
   posts.value = postsData.value?.data?.filter((p) => !!p.slug) ?? []
   activeButton.value = 'all'
 }

@@ -18,14 +18,11 @@ type RawNavigationResponse = {
 // Navigation
 export const useNavigationApi = () => {
   const getNavigation = useMemoize(async (): Promise<NavigationResponse> => {
-    // `pageZone: true` only returns the components' plain fields (no media or
-    // relations), which is enough to get the section titles.
     const query = createQuery({
       populate: { pages: { populate: { pageZone: true } } },
     })
     const res = await fetchFromApi<RawNavigationResponse>(`navigation?${query}`)
 
-    // Keep only what the menu needs, so the page payload stays small.
     return {
       data: {
         pages: (res.data?.pages ?? []).map((page) => ({

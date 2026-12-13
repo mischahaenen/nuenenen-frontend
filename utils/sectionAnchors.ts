@@ -1,4 +1,9 @@
 const RESERVED_IDS = new Set(['main', 'blog', 'contact'])
+const FIXED_IDS: Record<string, string> = {
+  'pages.blog': 'Blog',
+}
+
+type AnchorZone = { __component?: string; Title?: string | null }
 
 export const slugifyTitle = (title: string): string =>
   title
@@ -12,11 +17,17 @@ export const slugifyTitle = (title: string): string =>
     .replace(/^-+|-+$/g, '')
 
 export const getSectionAnchors = (
-  zones: { Title?: string | null }[] | null | undefined
+  zones: AnchorZone[] | null | undefined
 ): (string | null)[] => {
   const used = new Set<string>()
 
   return (zones ?? []).map((zone) => {
+    const fixed = zone.__component && FIXED_IDS[zone.__component]
+    if (fixed && !used.has(fixed)) {
+      used.add(fixed)
+      return fixed
+    }
+
     const base = zone.Title ? slugifyTitle(zone.Title) : ''
     if (!base) return null
 
@@ -31,7 +42,7 @@ export const getSectionAnchors = (
 export type MenuSection = { title: string; anchor: string }
 
 export const getMenuSections = (
-  zones: { Title?: string | null }[] | null | undefined
+  zones: AnchorZone[] | null | undefined
 ): MenuSection[] => {
   const anchors = getSectionAnchors(zones)
   return (zones ?? []).flatMap((zone, i) => {
