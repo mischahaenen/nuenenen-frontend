@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
+const cmsUrl = 'http://localhost:41337'
+const siteUrl = 'http://localhost:43000'
+
 export default defineConfig({
   testDir: './test/e2e',
   fullyParallel: false,
@@ -8,7 +11,7 @@ export default defineConfig({
   workers: 1,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: siteUrl,
     trace: 'on-first-retry',
   },
   projects: [
@@ -17,10 +20,19 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
-    reuseExistingServer: !process.env.CI,
-    timeout: 120000,
-  },
+  webServer: [
+    {
+      command: 'node test/fixtures/strapi.mjs',
+      url: `${cmsUrl}/api/navigation`,
+      env: { PORT: new URL(cmsUrl).port },
+      reuseExistingServer: false,
+    },
+    {
+      command: 'npm run build && npm run start',
+      url: `${siteUrl}/home`,
+      env: { PORT: new URL(siteUrl).port, STRAPI_URL: cmsUrl },
+      reuseExistingServer: false,
+      timeout: 300000,
+    },
+  ],
 })
