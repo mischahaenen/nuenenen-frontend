@@ -1,4 +1,4 @@
-import { test as base, type Route } from '@playwright/test'
+import { test as base, type Locator, type Route } from '@playwright/test'
 
 export { expect } from '@playwright/test'
 
@@ -25,8 +25,15 @@ const stubThirdParty = (route: Route) => {
 export const ignoringSpaces = (text: string) =>
   new RegExp([...text.replaceAll(' ', '')].join('\\s*'))
 
+export const isShown = (locator: Locator) =>
+  locator.evaluateAll((elements) =>
+    elements.map((element) =>
+      element.checkVisibility({ opacityProperty: true })
+    )
+  )
+
 export const test = base.extend({
-  page: async ({ context, page }, use) => {
+  page: async ({ context, page, javaScriptEnabled }, use) => {
     await context.route((url) => url.hostname !== 'localhost', stubThirdParty)
     await page.addInitScript(() =>
       localStorage.setItem('pfadi_nunenen_cookie_consent', 'true')
@@ -34,6 +41,7 @@ export const test = base.extend({
     const goto = page.goto.bind(page)
     page.goto = async (...options) => {
       const response = await goto(...options)
+      if (javaScriptEnabled === false) return response
       await page.waitForFunction(
         () => window.useNuxtApp?.().isHydrating === false
       )

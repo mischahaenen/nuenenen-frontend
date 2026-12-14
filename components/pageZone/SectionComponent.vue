@@ -6,8 +6,8 @@
     ]"
   >
     <section
+      class="fade-in-on-scroll"
       :class="[
-        'section',
         { 'flex breakout': props.zone.Image },
         { 'row-reverse': index % 2 === 0 },
       ]"
@@ -47,35 +47,9 @@ const props = defineProps<{
 const isPortrait = (image) => {
   return image.height > image.width
 }
-
-onMounted(() => {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('fade-in')
-        observer.unobserve(entry.target)
-      }
-    })
-  })
-
-  document.querySelectorAll('.section').forEach((ref) => {
-    observer.observe(ref)
-  })
-})
 </script>
 
 <style scoped lang="scss">
-.section {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 1s;
-
-  &.fade-in {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .flex {
   display: flex;
   gap: var(--space-large);
