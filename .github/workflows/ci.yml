@@ -61,8 +61,6 @@ jobs:
   e2e:
     name: E2E Tests
     runs-on: ubuntu-24.04
-    env:
-      STRAPI_URL: ${{ secrets.STRAPI_URL }}
     steps:
       - uses: actions/checkout@v4
 

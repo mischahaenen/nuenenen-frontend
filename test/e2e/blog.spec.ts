@@ -1,59 +1,42 @@
-import { test, expect } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { expect, test } from './fixtures'
 
-test.describe('Blog page', () => {
-  test('blog section is reachable via anchor', async ({ page }) => {
-    await page.goto('/')
-    await page.waitForLoadState('networkidle')
+const allPosts = [
+  'Sommerlager im Testwald',
+  'Waldtag der Wölfe',
+  'Papiersammlung',
+]
 
-    await page.goto('/#Blog')
-    await page.waitForTimeout(500)
+const expectPosts = async (page: Page, titles: string[]) => {
+  const links = page.getByRole('link', { name: 'Artikel lesen' })
+  await expect(links).toHaveCount(titles.length)
+  if (titles[0]) await expect(links.first()).toContainText(titles[0])
+  for (const title of titles) {
+    await expect(links.filter({ hasText: title })).toBeVisible()
+  }
+}
 
-    const blogSection = page.locator('#Blog, section[id="Blog"]')
-    await expect(blogSection).toBeAttached()
-  })
+test('the blog filters posts by Stufe', async ({ page }) => {
+  await page.goto('/home#Blog')
+  const filter = (name: string) => page.getByRole('button', { name })
+  await expect(filter('Alle Posts')).toBeInViewport()
+  await expectPosts(page, allPosts)
+  await filter('Pfadistufe').click()
+  await expectPosts(page, ['Sommerlager im Testwald'])
+  await filter('Wolfsstufe').click()
+  await expectPosts(page, ['Waldtag der Wölfe'])
+  await filter('Biberstufe').click()
+  await expectPosts(page, [])
+  await expect(page.getByText('noch nichts veröffentlicht')).toBeVisible()
+  await filter('Alle Posts').click()
+  await expectPosts(page, allPosts)
+})
 
-  test('blog post page renders article content', async ({ page }) => {
-    await page.goto('/')
-    await page.waitForLoadState('networkidle')
-
-    const postLinks = page.locator('a[href*="/blog/"]')
-    const count = await postLinks.count()
-
-    if (count > 0) {
-      await postLinks.first().click()
-      await page.waitForLoadState('networkidle')
-
-      // Use main article — more specific than bare 'article' which matches cards too
-      const article = page.locator('main article').first()
-      await expect(article).toBeVisible()
-
-      const heading = page.locator('h1')
-      await expect(heading).toBeVisible()
-    } else {
-      test.skip(true, 'No blog posts found — API may not be available')
-    }
-  })
-
-  test('back link returns to home from blog post', async ({ page }) => {
-    await page.goto('/')
-    await page.waitForLoadState('networkidle')
-
-    const postLinks = page.locator('a[href*="/blog/"]')
-    const count = await postLinks.count()
-
-    if (count > 0) {
-      await postLinks.first().click()
-      await page.waitForLoadState('networkidle')
-
-      const backLink = page.locator('.back-link')
-      await expect(backLink).toBeVisible()
-      await backLink.click()
-      await page.waitForLoadState('networkidle')
-
-      // App redirects / to /home
-      await expect(page).toHaveURL(/\/(home)?$/)
-    } else {
-      test.skip(true, 'No blog posts found — API may not be available')
-    }
-  })
+test('a post opens from the blog and leads back', async ({ page }) => {
+  await page.goto('/home')
+  await page.getByRole('link', { name: 'Sommerlager im Testwald' }).click()
+  await expect(page).toHaveURL('/blog/sommerlager')
+  await expect(page.getByText('Zwei Wochen im Zelt')).toBeVisible()
+  await page.getByRole('link', { name: 'Zurück' }).click()
+  await expect(page).toHaveURL('/home')
 })

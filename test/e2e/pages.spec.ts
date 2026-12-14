@@ -1,0 +1,109 @@
+import { expect, ignoringSpaces, test } from './fixtures'
+
+const pages: Record<string, [string, ...string[]]> = {
+  '/home': ['Willkommen bei Home', 'Neuigkeiten', 'Aus den Stufen', 'sarasani'],
+  '/abteilung': [
+    'Willkommen bei Abteilung',
+    'Unsere Stufen',
+    'Alles zur Biberstufe',
+    'Das sind wir',
+    'Seit vielen Jahren draussen',
+    'Abteilungsleitung',
+  ],
+  '/infos': ['Willkommen bei Aktivitäten', 'Infos der Stufen', 'Unterlagen'],
+  '/pfadiheim': ['Willkommen bei Pfadiheim', 'Unser Heim'],
+  '/mitmachen': ['Willkommen bei Mitmachen', 'Schnuppern', 'schnuppertag'],
+  '/kontakt': ['Willkommen bei Kontakt', 'Nachricht schreiben', 'Absenden'],
+  '/datenschutz': ['Willkommen bei Datenschutz', 'Deine Daten'],
+  '/haddock': ['Willkommen bei Haddock', 'Beschreibung von Haddock'],
+  '/abteilung/biberstufe': ['Biberstufe', 'Alles zur Biberstufe'],
+  '/abteilung/wolfsstufe': [
+    'Wolfsstufe',
+    'Programm Wolfsstufe',
+    'programm-bild',
+  ],
+  '/abteilung/pfadistufe': [
+    'Pfadistufe',
+    'Was wir machen',
+    'Nächste Aktivität',
+    '04. Mai. 2030 um 14:00 Uhr bis 05. Mai. 2030 um 17:00 Uhr',
+    'Leitung Pfadistufe',
+    'robin.webp',
+  ],
+  '/abteilung/pfadistufeinfos': [
+    'Pfadistufe Infos',
+    'Schnitzeljagd',
+    'Wir suchen den Schatz',
+    'Waldhütte',
+    '08 Juni',
+    '14:00 bis 17:00 Uhr',
+    'Programm Pfadistufe',
+    'programm-vorschau',
+  ],
+  '/blog/sommerlager': [
+    'Sommerlager im Testwald',
+    'Zwei Wochen im Zelt',
+    'sarasani',
+  ],
+  '/blog/papiersammlung': ['Papiersammlung'],
+}
+
+for (const [path, [title, ...content]] of Object.entries(pages)) {
+  test(`${path} shows its content`, async ({ page }) => {
+    await page.goto(path)
+    const main = page.getByRole('main')
+    await expect(page).toHaveTitle(/^Pfadi Nünenen - ./)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
+    for (const text of content) {
+      await expect(
+        main.getByText(ignoringSpaces(text)).or(main.getByAltText(text)).first()
+      ).toBeVisible()
+    }
+    await expect(main).not.toContainText(/undefined|null|Invalid Date/)
+    await expect(page.locator('img:not([alt])')).toHaveCount(0)
+  })
+}
+
+for (const [path, name, href] of [
+  ['/home', 'Dachverband', 'https://example.org/'],
+  ['/home', 'Datenschutz', '/datenschutz'],
+  ['/abteilung', 'Wolfsstufe', '/abteilung/wolfsstufe'],
+  ['/infos', 'Packliste.pdf', 'https://files.example.org/Packliste.pdf'],
+  ['/pfadiheim', 'Heim reservieren', 'https://reservation.example.org/'],
+  ['/mitmachen', 'Schreib uns', '/kontakt'],
+  [
+    '/abteilung/pfadistufeinfos',
+    'Programm.pdf',
+    'https://files.example.org/Programm.pdf',
+  ],
+] as const) {
+  test(`${path} links to ${name}`, async ({ page }) => {
+    await page.goto(path)
+    const link = page.getByRole('link', { name })
+    await expect(link).toBeVisible()
+    await expect(link).toHaveAttribute('href', href)
+  })
+}
+
+test('the banner button scrolls to the blog', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveURL('/home')
+  const blog = page.getByRole('heading', {
+    name: ignoringSpaces('Neuigkeiten'),
+  })
+  await expect(blog).not.toBeInViewport()
+  await page.getByRole('link', { name: 'Zum Blog' }).click()
+  await expect(blog).toBeInViewport()
+})
+
+test('the Pfadiheim page embeds the reservation', async ({ page }) => {
+  await page.goto('/pfadiheim')
+  const calendar = page.frameLocator('[title="Unser Heim"]')
+  await expect(calendar.getByText('Externe Seite')).toBeVisible()
+})
+
+test('a leader card reveals the email address', async ({ page }) => {
+  await page.goto('/abteilung/pfadistufe')
+  await page.getByRole('button', { name: 'Kim Beispiel, Kassier' }).hover()
+  await expect(page.getByText('kim@example.org')).toBeVisible()
+})
