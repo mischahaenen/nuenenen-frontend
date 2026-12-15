@@ -6,7 +6,6 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
     '@nuxt/image',
     '@nuxtjs/google-fonts',
-    'nuxt-gtag',
   ],
   runtimeConfig: {
     strapiWebhookSecret: process.env.STRAPI_WEBHOOK_SECRET ?? '',
@@ -161,25 +160,6 @@ export default defineNuxtConfig({
           href: '//nuenenen-strapi-aws-s3-images-bucket.s3.eu-central-1.amazonaws.com',
         },
       ],
-    },
-  },
-  gtag: {
-    id: process.env.GTAG_ID || 'G-F1TXT7Y96H',
-    config: {
-      page_title: 'Pfadi Nünenen',
-      page_location: 'https://pfadi-nuenenen.ch',
-      send_page_view: false,
-      anonymize_ip: true,
-      allow_google_signals: true,
-      allow_ad_personalization_signals: false,
-      cookie_flags: 'SameSite=Strict;Secure',
-      custom_map: {
-        dimension1: 'page_type',
-        dimension2: 'user_type',
-        dimension3: 'device_type',
-        dimension4: 'content_category',
-        dimension5: 'user_journey_stage',
-      },
     },
   },
 })

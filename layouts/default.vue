@@ -3,7 +3,6 @@
     <BaseHeader />
     <slot />
     <BaseFooter />
-    <CookieConsent />
     <SpeedInsights />
   </div>
 </template>
