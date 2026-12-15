@@ -12,6 +12,9 @@ export default defineNuxtConfig({
     vercelDeployHookUrl: process.env.VERCEL_DEPLOY_HOOK_URL ?? '',
     public: {
       strapiUrl: process.env.STRAPI_URL ?? 'http://localhost:1337/api',
+      recaptchaSiteKey:
+        process.env.RECAPTCHA_SITE_KEY ??
+        '6Ld0QeYmAAAAAD1IoaQHoqvU7ucRUOwDEn_C0zaA',
     },
   },
   imports: {

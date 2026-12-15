@@ -35,3 +35,48 @@ test('no page loads Google Analytics', async ({ page }) => {
 
   expect(analyticsRequests).toEqual([])
 })
+
+const isRecaptchaRequest = (url: string) => {
+  const { hostname, pathname } = new URL(url)
+  return (
+    /(^|\.)(gstatic\.com|recaptcha\.net)$/.test(hostname) ||
+    (/(^|\.)google\.com$/.test(hostname) && pathname.startsWith('/recaptcha'))
+  )
+}
+
+const recordRecaptchaRequests = (page: Page) => {
+  const requests: string[] = []
+  page.on('request', (request) => {
+    if (isRecaptchaRequest(request.url())) requests.push(request.url())
+  })
+  return requests
+}
+
+test('only Kontakt loads reCAPTCHA', async ({ page }) => {
+  const recaptchaRequests = recordRecaptchaRequests(page)
+
+  for (const path of ['/home', '/abteilung/pfadistufe', '/blog/sommerlager']) {
+    await visit(page, path)
+  }
+  await menuLink(page, 'Abteilung').click()
+  await expect(page).toHaveURL('/abteilung')
+  await page.waitForLoadState('networkidle')
+
+  expect(recaptchaRequests).toEqual([])
+})
+
+test('Kontakt loads reCAPTCHA once', async ({ page }) => {
+  const recaptchaRequests = recordRecaptchaRequests(page)
+
+  await visit(page, '/kontakt')
+  await menuLink(page, 'Abteilung').click()
+  await expect(page).toHaveURL('/abteilung')
+  await menuLink(page, 'Kontakt').click()
+  await expect(page).toHaveURL('/kontakt')
+  await expect(page.getByRole('combobox')).toHaveValue('list-abteilung')
+  await page.waitForLoadState('networkidle')
+
+  expect(recaptchaRequests).toEqual([
+    expect.stringMatching(/\/recaptcha\/api\.js\?render=[\w-]{20,}$/),
+  ])
+})

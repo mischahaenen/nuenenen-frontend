@@ -2,10 +2,19 @@ import { test as base, type Locator, type Route } from '@playwright/test'
 
 export { expect } from '@playwright/test'
 
+const recaptchaSiteKey = '6Ld0QeYmAAAAAD1IoaQHoqvU7ucRUOwDEn_C0zaA'
+
 const recaptcha = `window.grecaptcha = {
-  ready: (callback) => callback(),
-  render: () => 0,
-  execute: () => Promise.resolve('test-token'),
+  ready: (callback) =>
+    setTimeout(() => {
+      window.grecaptcha.execute = (key, { action }) =>
+        Promise.resolve(
+          key === '${recaptchaSiteKey}' && action === 'submit'
+            ? 'test-token'
+            : 'wrong-call'
+        )
+      callback()
+    }, 200),
 }`
 
 const stubThirdParty = (route: Route) => {
