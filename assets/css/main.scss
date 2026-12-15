@@ -341,6 +341,16 @@ img {
   }
 }
 
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .fade-in-on-scroll {
+      animation: fadeInUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 150px;
+    }
+  }
+}
+
 // Anchor link scroll offset for fixed header
 [id] {
   scroll-margin-top: 7rem;

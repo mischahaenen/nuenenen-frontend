@@ -20,7 +20,7 @@
     <div class="blog-filter">
       <button
         class="btn btn-primary"
-        :class="{ active: activeButton === 'all' }"
+        :aria-pressed="activeButton === 'all'"
         aria-label="Alle Posts anzeigen"
         @click="getPosts()"
       >
@@ -30,7 +30,7 @@
         v-for="(step, jndex) of steps"
         :key="jndex"
         class="btn btn-primary"
-        :class="{ active: activeButton === step.Name }"
+        :aria-pressed="activeButton === step.Name"
         :aria-label="`Posts für die ${step.Name} anzeigen`"
         @click="getPostsByStep(step.Name)"
       >
@@ -43,7 +43,7 @@
         :key="posts.at(0)?.id"
         :post="posts.at(0)"
         :is-first="true"
-        class="post-grid-item"
+        class="post-grid-item fade-in-on-scroll"
       />
       <div class="grid left">
         <PostComponent
@@ -53,7 +53,7 @@
           :key="post.id"
           :post="post"
           :is-first="false"
-          class="post-grid-item"
+          class="post-grid-item fade-in-on-scroll"
         />
       </div>
       <div class="grid right">
@@ -64,7 +64,7 @@
           :key="post.id"
           :post="post"
           :is-first="false"
-          class="post-grid-item"
+          class="post-grid-item fade-in-on-scroll"
         />
       </div>
     </div>
@@ -134,28 +134,6 @@ const getPosts = () => {
   posts.value = postsData.value?.data?.filter((p) => !!p.slug) ?? []
   activeButton.value = 'all'
 }
-
-const initializeObserver = () => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove('post-grid-item--hidden')
-          observer.unobserve(entry.target)
-        }
-      })
-    },
-    { threshold: 0.5 }
-  )
-  document.querySelectorAll('.post-grid-item').forEach((item) => {
-    item.classList.add('post-grid-item--hidden')
-    observer.observe(item)
-  })
-}
-
-onMounted(() => {
-  initializeObserver()
-})
 </script>
 <style scoped lang="scss">
 .post-grid.wrapper {
@@ -170,38 +148,17 @@ onMounted(() => {
   grid-gap: var(--space-medium);
   grid-auto-rows: min-content;
 }
-.post-grid-item {
-  opacity: 1;
-  transform: translateX(0);
-  transform: translateY(0);
-  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-}
 
 .grid.left {
   grid-column: 1 / span 1;
-  .post-grid-item--hidden {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-  }
 }
 
 .grid.right {
   grid-column: span 1 / -1;
-  .post-grid-item--hidden {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-  }
 }
 
 .post-grid-item:nth-child(1) {
   grid-column: 1 / -1;
-}
-.post-grid-item--hidden:nth-child(1) {
-  opacity: 0;
-  transform: translateY(50px);
-  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
 }
 
 .blog-filter {
@@ -211,15 +168,16 @@ onMounted(() => {
   margin: var(--space-medium) 0;
   justify-content: flex-start;
 
-  .active {
-    background-color: var(--color-primary-400);
+  .btn[aria-pressed='true'] {
+    background-color: var(--color-accent-400);
+    color: var(--color-white);
+    outline-offset: 2px;
   }
 }
 
-.dark-mode {
-  .active {
-    background-color: var(--color-accent-700);
-  }
+.dark-mode .blog-filter .btn[aria-pressed='true'] {
+  background-color: var(--color-accent-50);
+  color: var(--color-accent-900);
 }
 
 .fallback {

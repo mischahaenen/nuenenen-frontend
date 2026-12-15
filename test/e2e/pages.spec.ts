@@ -1,4 +1,4 @@
-import { expect, ignoringSpaces, test } from './fixtures'
+import { expect, ignoringSpaces, isShown, test } from './fixtures'
 
 const pages: Record<string, [string, ...string[]]> = {
   '/home': ['Willkommen bei Home', 'Neuigkeiten', 'Aus den Stufen', 'sarasani'],
@@ -106,4 +106,34 @@ test('a leader card reveals the email address', async ({ page }) => {
   await page.goto('/abteilung/pfadistufe')
   await page.getByRole('button', { name: 'Kim Beispiel, Kassier' }).hover()
   await expect(page.getByText('kim@example.org')).toBeVisible()
+})
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('a section is visible', async ({ page }) => {
+    await page.goto('/mitmachen')
+    const main = page.getByRole('main')
+    const title = main.getByRole('heading', {
+      name: ignoringSpaces('Schnuppern'),
+    })
+    for (const content of [
+      title,
+      main.getByText('Komm vorbei'),
+      main.getByAltText('schnuppertag'),
+    ]) {
+      await content.scrollIntoViewIfNeeded()
+      await expect.poll(() => isShown(content)).toEqual([true])
+    }
+  })
+
+  test('the posts are visible', async ({ page }) => {
+    await page.goto('/home')
+    const posts = page.getByRole('link', { name: 'Artikel lesen' })
+    await expect(posts).toHaveCount(3)
+    for (const post of await posts.all()) {
+      await post.scrollIntoViewIfNeeded()
+      await expect(post).toHaveCSS('opacity', '1')
+    }
+  })
 })
