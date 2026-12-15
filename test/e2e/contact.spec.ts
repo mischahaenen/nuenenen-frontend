@@ -52,6 +52,22 @@ test('a failed submission shows an error', async ({ page }) => {
   await expect(page.getByLabel('Nachricht')).toHaveValue(message.Message)
 })
 
+test('the form shows the reCAPTCHA notice', async ({ page }) => {
+  await page.goto('/kontakt')
+  const form = page.locator('form')
+  await expect(
+    form.getByText('Diese Seite ist durch reCAPTCHA geschützt.')
+  ).toBeVisible()
+  for (const [name, href] of [
+    ['Datenschutzerklärung', 'https://policies.google.com/privacy'],
+    ['Nutzungsbedingungen', 'https://policies.google.com/terms'],
+  ]) {
+    const link = form.getByRole('link', { name })
+    await expect(link).toBeVisible()
+    await expect(link).toHaveAttribute('href', href)
+  }
+})
+
 test('missing recipients show an error', async ({ page }) => {
   await page.route('**/api/contact-distribution-lists*', (route) =>
     route.fulfill({ status: 500, json: {} })

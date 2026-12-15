@@ -86,6 +86,19 @@
       <button class="btn btn-primary" type="submit" aria-label="Submit form">
         Absenden
       </button>
+      <p class="recaptchaNotice">
+        <small>
+          Diese Seite ist durch reCAPTCHA geschützt. Es gelten die
+          <a href="https://policies.google.com/privacy" target="_blank"
+            >Datenschutzerklärung</a
+          >
+          und die
+          <a href="https://policies.google.com/terms" target="_blank"
+            >Nutzungsbedingungen</a
+          >
+          von Google.
+        </small>
+      </p>
       <div class="errorMessage">
         <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
       </div>
@@ -146,7 +159,6 @@
 
 <script setup lang="ts">
 import { defineProps } from 'vue'
-import { useReCaptcha } from 'vue-recaptcha-v3'
 import { useContactApi } from '~/composables/api/modules/contact'
 import { useDeregisterStore } from '~/store/deregister'
 import type { ContactSender } from '~/types/contact-sender'
@@ -166,7 +178,7 @@ const form = ref({
   contactOption: '',
   Score: 0,
 })
-const recaptchaInstance = useReCaptcha()
+const executeRecaptcha = useRecaptcha()
 const errorMessage = useState(() => '')
 const mailState = useState<'UNKNOWN' | 'SUCCESS'>(() => 'UNKNOWN')
 const { getContactDistributionList, createContactEntry } = useContactApi()
@@ -196,8 +208,7 @@ const getDefaultContactOption = () => {
 
 const recaptcha = async () => {
   try {
-    await recaptchaInstance?.recaptchaLoaded()
-    return await recaptchaInstance?.executeRecaptcha('submit')
+    return await executeRecaptcha()
   } catch (error) {
     errorMessage.value =
       'Deine Verifizierung ist fehlgeschlagen. Bitte versuche es später erneut.'
@@ -244,6 +255,19 @@ onBeforeUnmount(() => {
   svg {
     max-width: 400px;
   }
+}
+
+.recaptchaNotice {
+  grid-column: span 2;
+  margin: 0;
+
+  a {
+    font-size: inherit;
+  }
+}
+
+:global(.grecaptcha-badge) {
+  visibility: hidden !important;
 }
 
 .errorMessage {
