@@ -82,11 +82,6 @@ test('renders back link correctly', async () => {
   expect(wrapper.findComponent({ name: 'NuxtLink' }).props('to')).toBe('/')
 })
 
-test('does not render main when post data is empty', async () => {
-  const wrapper = await createWrapper({ data: [] })
-  expect(wrapper.find('main').exists()).toBe(false)
-})
-
 test('renders article content', async () => {
   const wrapper = await createWrapper()
   expect(wrapper.find('article').exists()).toBe(true)

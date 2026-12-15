@@ -68,6 +68,5 @@ const followSkipLink = async (page: Page, path: string) => {
 test('the skip link leads to the page content', ({ page }) =>
   followSkipLink(page, '/kontakt'))
 
-test.fixme('PR 3: the skip link leads to the post content', ({ page }) =>
-  followSkipLink(page, '/blog/waldtag')
-)
+test('the skip link leads to the post content', ({ page }) =>
+  followSkipLink(page, '/blog/waldtag'))

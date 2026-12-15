@@ -1,7 +1,6 @@
 <template>
-  <main v-if="post && post.length > 0" class="content-grid container">
-    <template v-if="error"><p>Something went wrong</p></template>
-    <SliderComponent :images="post[0].images"></SliderComponent>
+  <main id="main" class="content-grid container">
+    <SliderComponent :images="post.images"></SliderComponent>
     <NuxtLink to="/" class="back-link">
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -19,8 +18,8 @@
       Zurück
     </NuxtLink>
     <article>
-      <h1>{{ post[0].title }}</h1>
-      <RichTextComponent :content="post[0].description" />
+      <h1>{{ post.title }}</h1>
+      <RichTextComponent :content="post.description" />
     </article>
   </main>
 </template>
@@ -31,8 +30,8 @@ import { useBlogApi } from '~/composables/api/modules/blog'
 const route = useRoute()
 const { getBlogPost } = useBlogApi()
 
-const { data: post, error } = await useAsyncData(
-  'post',
+const { data: posts, error } = await useAsyncData(
+  `post-${route.params.slug}`,
   () => getBlogPost(route.params.slug as string),
   {
     transform: (data) => {
@@ -41,15 +40,26 @@ const { data: post, error } = await useAsyncData(
     },
   }
 )
-const title = computed(() => {
-  if (!post.value || !post.value || post.value.length === 0)
-    return 'Pfadi Nünenen'
-  return `Pfadi Nünenen - ${post.value[0].slug}`
-})
 
-useHead({
-  title: title.value,
-})
+if (error.value) {
+  throw createError({
+    statusCode: 503,
+    statusMessage: 'CMS unavailable',
+    fatal: true,
+  })
+}
+
+if (!posts.value?.length) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: 'Page not found',
+    fatal: true,
+  })
+}
+
+const [post] = posts.value
+
+useHead({ title: `Pfadi Nünenen - ${post.slug}` })
 </script>
 
 <style scoped lang="scss">

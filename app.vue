@@ -5,11 +5,11 @@
 </template>
 
 <script lang="ts" setup>
+const siteUrl = 'https://www.pfadi-nuenenen.ch'
+const route = useRoute()
+
 useHead({
   title: 'Pfadi Nünenen',
-  htmlAttrs: {
-    lang: 'de',
-  },
 })
 useSeoMeta({
   title: 'Pfadi Nünenen - Entdecke Abenteuer und Gemeinschaft',
@@ -18,10 +18,10 @@ useSeoMeta({
     'Willkommen auf der Webseite der Pfadi Nünenen. Hier findest du alle Informationen über unsere Pfadfindergruppe, kommende Veranstaltungen, Mitgliedschaft und mehr.',
   ogDescription:
     'Willkommen auf der Webseite der Pfadi Nünenen. Hier findest du alle Informationen über unsere Pfadfindergruppe, kommende Veranstaltungen, Mitgliedschaft und mehr.',
-  ogImage: 'https://dev.pfadi-nuenenen.ch/img/nuenenen_logo.webp',
+  ogImage: `${siteUrl}/img/nuenenen_logo.webp`,
   author: 'Mischa Haenen',
   robots: 'index, follow',
-  ogUrl: 'https://dev.pfadi-nuenenen.ch',
+  ogUrl: () => `${siteUrl}${route.path}`,
   ogType: 'website',
   ogLocale: 'de_DE',
   ogSiteName: 'Pfadi Nünenen',
