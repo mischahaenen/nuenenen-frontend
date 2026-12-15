@@ -18,7 +18,6 @@ export default defineConfig({
         'pages/**/*.vue',
       ],
       exclude: [
-        'composables/examples/**',
         'node_modules/**',
         'test/**',
         '**/*.test.{js,ts}',

@@ -35,9 +35,6 @@ export const isShown = (locator: Locator) =>
 export const test = base.extend({
   page: async ({ context, page, javaScriptEnabled }, use) => {
     await context.route((url) => url.hostname !== 'localhost', stubThirdParty)
-    await page.addInitScript(() =>
-      localStorage.setItem('pfadi_nunenen_cookie_consent', 'true')
-    )
     const goto = page.goto.bind(page)
     page.goto = async (...options) => {
       const response = await goto(...options)
