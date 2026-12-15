@@ -86,3 +86,11 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+      - name: Build must fail without a CMS
+        run: |
+          if STRAPI_URL=http://localhost:1 npm run build > build.log 2>&1; then
+            echo "The build succeeded without a CMS"
+            exit 1
+          fi
+          grep -F '[503]' build.log || { cat build.log; exit 1; }

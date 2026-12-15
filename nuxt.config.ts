@@ -1,4 +1,3 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-15',
   css: ['@/assets/css/main.scss'],
@@ -23,7 +22,6 @@ export default defineNuxtConfig({
     strict: true,
     typeCheck: false,
   },
-  // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {
     analyze: process.env.ANALYZE === 'true',
   },
@@ -150,6 +148,7 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
+      htmlAttrs: { lang: 'de' },
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         {

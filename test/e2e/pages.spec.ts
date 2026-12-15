@@ -64,6 +64,19 @@ for (const [path, [title, ...content]] of Object.entries(pages)) {
   })
 }
 
+for (const path of ['/home', '/abteilung/pfadistufe', '/blog/sommerlager']) {
+  test(`${path} has a working social preview`, async ({ page, request }) => {
+    await page.goto(path)
+    const meta = (property: string) =>
+      page.locator(`meta[property="${property}"]`).getAttribute('content')
+    const image = new URL((await meta('og:image')) ?? '')
+    const response = await request.get(image.pathname)
+    expect(await meta('og:url')).toBe(`https://www.pfadi-nuenenen.ch${path}`)
+    expect(image.origin).toBe('https://www.pfadi-nuenenen.ch')
+    expect(response.headers()['content-type']).toBe('image/webp')
+  })
+}
+
 for (const [path, name, href] of [
   ['/home', 'Dachverband', 'https://example.org/'],
   ['/home', 'Datenschutz', '/datenschutz'],

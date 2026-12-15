@@ -1,10 +1,5 @@
 <template>
   <main class="content-grid">
-    <template v-if="error">
-      <p>Something went wrong: {{ error }}</p>
-    </template>
-
-    <!-- Render Step Content (for /abteilung/stepname routes) -->
     <template v-if="isStepRoute && step?.data && step.data.length > 0">
       <BaseBanner
         id="main"
@@ -20,7 +15,6 @@
       />
     </template>
 
-    <!-- Render Page Content (for regular routes) -->
     <template v-else-if="!isStepRoute && page?.data && page.data.length > 0">
       <BaseBanner
         id="main"
@@ -61,7 +55,6 @@ const { getPage } = usePagesApi()
 const { getStep } = useStepsApi()
 const route = useRoute()
 
-// Build the full slug path
 const fullSlug = computed(() => {
   if (route.params.slug) {
     return Array.isArray(route.params.slug)
@@ -71,7 +64,6 @@ const fullSlug = computed(() => {
   return 'home'
 })
 
-// Determine if this is a step route (starts with abteilung/)
 const isStepRoute = computed(() => {
   const segments = Array.isArray(route.params.slug)
     ? route.params.slug
@@ -79,35 +71,45 @@ const isStepRoute = computed(() => {
   return segments[0] === 'abteilung' && segments.length === 2
 })
 
-// Extract step slug for step routes
 const stepSlug = computed(() => {
   if (isStepRoute.value) {
     const segments = Array.isArray(route.params.slug)
       ? route.params.slug
       : [route.params.slug]
-    return segments[1] // Get the step name (pfadistufe, biberstufe, etc.)
+    return segments[1]
   }
   return ''
 })
 
-// Fetch page data for non-step routes
 const { data: page, error: pageError } = await useAsyncData(
   `page-${fullSlug.value}`,
   () => (!isStepRoute.value ? getPage(fullSlug.value) : null),
   { server: !isStepRoute.value }
 )
 
-// Fetch step data for step routes
 const { data: step, error: stepError } = await useAsyncData(
   `step-${stepSlug.value}`,
   () => (isStepRoute.value ? getStep(stepSlug.value) : null),
   { server: isStepRoute.value }
 )
 
-// Combined error handling
-const error = computed(() => pageError.value || stepError.value)
+if (pageError.value || stepError.value) {
+  throw createError({
+    statusCode: 503,
+    statusMessage: 'CMS unavailable',
+    fatal: true,
+  })
+}
 
-// Watch for route changes and refresh appropriate data
+const entries = isStepRoute.value ? step.value?.data : page.value?.data
+if (!entries?.length) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: 'Page not found',
+    fatal: true,
+  })
+}
+
 watch(fullSlug, async () => {
   if (isStepRoute.value) {
     await refreshNuxtData(`step-${stepSlug.value}`)
@@ -116,7 +118,6 @@ watch(fullSlug, async () => {
   }
 })
 
-// Unified component map (includes both page and step components)
 const componentMap = {
   'pages.image': PageZoneImageComponent,
   'pages.section': PageZoneSectionComponent,
@@ -149,8 +150,6 @@ const title = computed(() => {
   return 'Pfadi Nünenen'
 })
 
-// Anchor ids for each zone, so menu links like /abteilung#das-sind-wir work.
-// Same helper as the menu uses, so ids and links always match.
 const pageAnchors = computed(() =>
   getSectionAnchors(page.value?.data?.[0]?.pageZone)
 )
@@ -166,7 +165,6 @@ const getProps = (
   return {
     zone: zone as any,
     index: index + 1,
-    // Not a declared prop, so it falls through to the zone's root element
     ...(anchors[index] ? { id: anchors[index] } : {}),
   }
 }
@@ -176,7 +174,6 @@ useHead(() => ({
   'Content-Security-Policy': 'upgrade-insecure-requests',
 }))
 
-// Enhanced analytics tracking
 const { trackPageView, setCustomDimension } = useEnhancedAnalytics()
 
 onMounted(() => {
@@ -188,7 +185,6 @@ onMounted(() => {
   setCustomDimension(1, pageType)
   setCustomDimension(4, contentCategory)
 
-  // Track enhanced page view
   trackPageView({
     content_group1: pageType,
     content_group2: fullSlug.value,
