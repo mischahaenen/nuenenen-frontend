@@ -3,10 +3,8 @@ import { vi } from 'vitest'
 import '@testing-library/jest-dom'
 import * as Vue from 'vue'
 
-// Expose Vue core APIs globally so components that use them without importing work
 Object.assign(global, Vue)
 
-// Mock only Nuxt-specific composables (not Vue core — those run for real)
 const mockNuxtComposables = {
   useAsyncData: vi.fn((_key, _fn, opts) => {
     const mockData = null
@@ -34,64 +32,32 @@ const mockNuxtComposables = {
     fullPath: '/',
     meta: {},
   })),
-  useRouter: vi.fn(() => ({
-    push: vi.fn(),
-    replace: vi.fn(),
-    go: vi.fn(),
-    back: vi.fn(),
-    forward: vi.fn(),
-  })),
   navigateTo: vi.fn(),
   useState: vi.fn(),
   createError: vi.fn(),
-  showError: vi.fn(),
-  clearError: vi.fn(),
-  isNuxtError: vi.fn(),
-  useNuxtApp: vi.fn(() => ({
-    $router: {
-      push: vi.fn(),
-      replace: vi.fn(),
-    },
-  })),
-  useRequestHeaders: vi.fn(() => ({})),
-  useCookie: vi.fn(),
-  useLocalStorage: vi.fn(),
-  useSessionStorage: vi.fn(),
-  useNuxtData: vi.fn(),
-  refreshCookie: vi.fn(),
-  callOnce: vi.fn(),
-  useImage: vi.fn(),
-  $img: vi.fn(),
   resolveComponent: vi.fn((name) => ({
     name,
     template: `<div class="${name.toLowerCase()}"></div>`,
   })),
-  useStepsApi: vi.fn(),
-  useBlogApi: vi.fn(),
   useReadingTime: vi.fn(() => ({
     calculateBlocksReadingTime: vi.fn(() => 5),
   })),
-  useContactForm: vi.fn(),
   useColorMode: vi.fn(() => ({ value: 'light' })),
   useScrollY: vi.fn(() => ({ value: 0 })),
 }
 
-// Mock Nuxt Image component
 const NuxtImg = {
   template: '<img :src="src" :alt="alt" />',
   props: ['src', 'alt', 'format', 'provider', 'sizes', 'modifiers'],
 }
 
-// Mock Nuxt Link component
 const NuxtLink = {
   template: '<a :href="to"><slot /></a>',
   props: ['to'],
 }
 
-// Global mocks
 Object.assign(global, mockNuxtComposables)
 
-// Configure Vue Test Utils
 config.global.mocks = {
   ...mockNuxtComposables,
 }
@@ -110,7 +76,6 @@ config.global.stubs = {
   },
 }
 
-// Mock window.matchMedia
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({
@@ -124,17 +89,3 @@ Object.defineProperty(window, 'matchMedia', {
     dispatchEvent: vi.fn(),
   })),
 })
-
-// Mock IntersectionObserver
-global.IntersectionObserver = vi.fn().mockImplementation(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-}))
-
-// Mock ResizeObserver
-global.ResizeObserver = vi.fn().mockImplementation(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-}))

@@ -34,28 +34,3 @@ export type Image = {
   createdAt: string
   updatedAt: string
 }
-
-export type ImageV2 = {
-  id: number
-  name: string
-  alternativeText: string | null
-  caption: string | null
-  width: number
-  height: number
-  formats: {
-    thumbnail: Format
-    small: Format
-    medium: Format
-    large: Format
-  }
-  hash: string
-  ext: string
-  mime: string
-  size: number
-  url: string
-  previewUrl: string | null
-  provider: string
-  provider_metadata: any | null
-  createdAt: string
-  updatedAt: string
-}

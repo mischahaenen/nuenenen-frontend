@@ -3,14 +3,6 @@ import { createQuery, fetchFromApi } from '../core/client'
 import type { LeaderResponse } from '~/types/leader'
 
 export const useLeaderApi = () => {
-  const getLeader = useMemoize(async (id) => {
-    return await fetchFromApi<LeaderResponse>(`teams/${id}`, {
-      params: {
-        populate: '*',
-      },
-    })
-  })
-
   const getLeaders = useMemoize(async () => {
     const query = createQuery({
       populate: '*',
@@ -22,7 +14,6 @@ export const useLeaderApi = () => {
   })
 
   return {
-    getLeader,
     getLeaders,
   }
 }

@@ -7,7 +7,6 @@ export async function createAsyncWrapper(
   component: Component,
   options: any = {}
 ) {
-  // Override useAsyncData globally so <script setup> code picks it up
   ;(globalThis as any).useAsyncData = vi
     .fn()
     .mockImplementation((_key: string, _fn: any, opts: any) => {
@@ -24,7 +23,6 @@ export async function createAsyncWrapper(
       })
     })
 
-  // Override useRoute globally
   if (options.route) {
     ;(globalThis as any).useRoute = vi.fn(() => options.route)
   }
@@ -93,8 +91,4 @@ export async function createAsyncWrapper(
 
   await flushPromises()
   return wrapper
-}
-
-export async function waitForAsyncComponent() {
-  await flushPromises()
 }

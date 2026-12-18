@@ -1,5 +1,23 @@
-@use 'utils';
-@use 'variables';
+.light-mode .bg-accent-50 {
+  background-color: var(--color-accent-50);
+}
+
+.dark-mode .dark\:bg-primary-700 {
+  background-color: var(--color-primary-700);
+}
+
+.mt-medium {
+  margin-top: var(--space-medium);
+}
+
+.pt-medium {
+  padding-top: var(--space-medium);
+}
+
+.pb-medium {
+  padding-bottom: var(--space-medium);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -40,7 +58,6 @@ body {
   --border-radius: 50px;
   --font-family: Lato, Tahoma, Geneva, Verdana, sans-serif;
   --font-heading: Orbitron, Lato, Tahoma, Geneva, Verdana, sans-serif;
-  --animation-duration: 0.6s;
   --transition-ease: cubic-bezier(0.4, 0, 0.2, 1);
   font-family: var(--font-family);
   margin: 0;
@@ -84,35 +101,25 @@ body {
   grid-template-columns: inherit;
 }
 
-.content-grid > .full-width-image {
-  grid-column: full-width;
-}
-
 .content-grid > .full-width.breakout {
   grid-column: full-width-start / full-width-end;
 }
 
-/* img.full-width {
-  width: 100%;
-  max-height: 45vh;
-  object-fit: cover;
-} */
-
 @media screen and (max-width: 1024px) {
-  .container-grid,
   .breakout {
     padding-block: var(--space-medium);
   }
 }
 @media screen and (max-width: 768px) {
-  .container-grid,
   .breakout {
     padding-block: var(--space-small);
   }
 }
 
-// Typography
-.font-body {
+p,
+a,
+ul,
+button {
   font-family: var(--font-family);
   line-height: 1.5;
   font-weight: 400;
@@ -125,13 +132,6 @@ h3,
 h4 {
   font-family: var(--font-heading);
   font-weight: bold;
-}
-
-p,
-a,
-ul,
-button {
-  @extend .font-body;
 }
 
 p {
@@ -158,12 +158,6 @@ img {
   display: block;
   margin-left: auto;
   margin-right: auto;
-}
-
-.label {
-  display: block;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
 }
 
 .btn {
@@ -223,17 +217,6 @@ img {
       color: var(--color-white);
     }
   }
-
-  .btn-accent {
-    @extend .btn;
-    background-color: var(--color-primary-50);
-    color: var(--color-primary-900);
-
-    &:hover {
-      background-color: var(--color-primary-100);
-      color: var(--color-primary-900);
-    }
-  }
 }
 
 .dark-mode {
@@ -243,9 +226,6 @@ img {
   }
   body {
     background-color: var(--color-primary-900);
-  }
-  .colored-section {
-    background-color: var(--color-primary-700);
   }
 
   h1 {
@@ -285,20 +265,8 @@ img {
       color: var(--color-white);
     }
   }
-
-  .btn-accent {
-    background: var(--color-accent-900);
-    color: var(--color-accent-100);
-    outline-color: var(--color-accent-50);
-
-    &:hover {
-      background-color: var(--color-accent-800);
-      color: var(--color-white);
-    }
-  }
 }
 
-// Global keyframe animations
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -307,37 +275,6 @@ img {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
   }
 }
 
@@ -351,12 +288,10 @@ img {
   }
 }
 
-// Anchor link scroll offset for fixed header
 [id] {
   scroll-margin-top: 7rem;
 }
 
-// Reduce inline padding on small screens
 @media screen and (max-width: 480px) {
   .content-grid,
   .full-width {
@@ -364,7 +299,6 @@ img {
   }
 }
 
-// Accessibility: Respect reduced motion preference
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
