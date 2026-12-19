@@ -58,9 +58,12 @@ test('the form shows the reCAPTCHA notice', async ({ page }) => {
   await expect(
     form.getByText('Diese Seite ist durch reCAPTCHA geschützt.')
   ).toBeVisible()
-  for (const [name, href] of [
-    ['Datenschutzerklärung', 'https://policies.google.com/privacy'],
-    ['Nutzungsbedingungen', 'https://policies.google.com/terms'],
+  for (const { name, href } of [
+    {
+      name: 'Datenschutzerklärung',
+      href: 'https://policies.google.com/privacy',
+    },
+    { name: 'Nutzungsbedingungen', href: 'https://policies.google.com/terms' },
   ]) {
     const link = form.getByRole('link', { name })
     await expect(link).toBeVisible()

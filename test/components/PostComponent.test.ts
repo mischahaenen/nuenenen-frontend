@@ -1,8 +1,8 @@
 import { expect, test, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import PostComponent from '~/components/PostComponent.vue'
+import type { Post } from '~/types/post'
 
-// Mock the useReadingTime composable
 vi.mock('~/composables/useReadingTime', () => ({
   useReadingTime: () => ({
     calculateBlocksReadingTime: vi.fn(() => 5),
@@ -10,33 +10,37 @@ vi.mock('~/composables/useReadingTime', () => ({
 }))
 
 const createWrapper = (props = {}) => {
-  const defaultProps = {
-    post: {
-      id: 1,
-      title: 'Test Post Title',
-      slug: 'test-post-slug',
-      description: [
-        {
-          type: 'paragraph',
-          children: [{ type: 'text', text: 'Test post description content' }],
-        },
-      ],
-      createdAt: '2023-01-01T10:00:00.000Z',
-      images: [
-        {
-          hash: 'test-image-hash',
-          ext: '.webp',
-          name: 'test-image.webp',
-          alternativeText: 'Test image alt text',
-        },
-      ],
-      step: {
-        id: 1,
-        Name: 'Test Step',
+  const post: Post = {
+    id: 1,
+    title: 'Test Post Title',
+    slug: 'test-post-slug',
+    description: [
+      {
+        type: 'paragraph',
+        children: [{ type: 'text', text: 'Test post description content' }],
       },
+    ],
+    createdAt: '2023-01-01T10:00:00.000Z',
+    images: [
+      {
+        id: 1,
+        width: 800,
+        height: 600,
+        url: 'https://files.example.org/test-image-hash.webp',
+        hash: 'test-image-hash',
+        ext: '.webp',
+        name: 'test-image.webp',
+        alternativeText: 'Test image alt text',
+      },
+    ],
+    step: {
+      id: 1,
+      Name: 'Test Step',
+      Slug: 'teststep',
+      Description: 'Alles zur Test Step',
     },
-    isFirst: false,
   }
+  const defaultProps = { post, isFirst: false }
 
   return mount(PostComponent, {
     props: { ...defaultProps, ...props },
@@ -196,7 +200,6 @@ test('sets correct image loading attributes for subsequent posts', () => {
 
 test('handles undefined post gracefully', () => {
   const wrapper = createWrapper({ post: undefined })
-  // Component should not render anything when post is undefined
   expect(wrapper.findComponent({ name: 'NuxtLink' }).exists()).toBe(false)
 })
 
@@ -209,7 +212,6 @@ test('renders correct aria-label for accessibility', () => {
 test('has correct card structure', () => {
   const wrapper = createWrapper()
 
-  // Check main structure elements
   expect(wrapper.find('.card').exists()).toBe(true)
   expect(wrapper.find('.card-image-wrapper').exists()).toBe(true)
   expect(wrapper.find('.card-content').exists()).toBe(true)

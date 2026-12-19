@@ -1,4 +1,5 @@
 import { onUnmounted, ref } from 'vue'
+import type { Image } from '~/types/image'
 
 interface AutoplayProps {
   autoplay?: number
@@ -20,7 +21,6 @@ export function useAutoplay(props: AutoplayProps, goToNext: () => void) {
 
   const startAutoplay = () => {
     if (props.autoplay && props.images && props.images.length > 1) {
-      // Respect reduced motion preference
       if (props.respectMotionPreference !== false && prefersReducedMotion()) {
         isAutoplayActive.value = false
         return
@@ -63,7 +63,6 @@ export function useAutoplay(props: AutoplayProps, goToNext: () => void) {
     }
   }
 
-  // Cleanup on unmount
   onUnmounted(() => {
     stopAutoplay()
   })

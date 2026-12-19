@@ -37,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import type { Group } from '~/types/pageZone'
 import { useLeaderApi } from '~/composables/api/modules/leader'
 import type { Leader } from '~/types/leader'
 

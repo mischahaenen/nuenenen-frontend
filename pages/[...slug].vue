@@ -1,31 +1,31 @@
 <template>
   <main class="content-grid">
-    <template v-if="isStepRoute && step?.data && step.data.length > 0">
+    <template v-if="isStepRoute && stepEntry">
       <BaseBanner
         id="main"
-        :title="step.data[0].Name"
-        :description="step.data[0].Description"
-        :image="step.data[0].logo"
+        :title="stepEntry.Name"
+        :description="stepEntry.Description"
+        :image="stepEntry.logo"
       />
       <component
         :is="getZoneComponent(zone.__component)"
-        v-for="(zone, index) in step.data[0].pageZone"
+        v-for="(zone, index) in stepEntry.pageZone"
         :key="`${zone.__component}-${index}`"
         v-bind="getProps(zone, index, stepAnchors)"
       />
     </template>
 
-    <template v-else-if="!isStepRoute && page?.data && page.data.length > 0">
+    <template v-else-if="!isStepRoute && pageEntry">
       <BaseBanner
         id="main"
-        :title="page.data[0].title"
-        :description="page.data[0].description"
-        :action-button-name="page.data[0].ActionButtonName"
-        :action-button-link="page.data[0].ActionButtonLink"
+        :title="pageEntry.title"
+        :description="pageEntry.description"
+        :action-button-name="pageEntry.ActionButtonName"
+        :action-button-link="pageEntry.ActionButtonLink"
       />
       <component
         :is="getZoneComponent(zone.__component)"
-        v-for="(zone, index) in page.data[0].pageZone"
+        v-for="(zone, index) in pageEntry.pageZone"
         :key="`${zone.__component}-${index}`"
         v-bind="getProps(zone, index, pageAnchors)"
       />
@@ -64,32 +64,23 @@ const fullSlug = computed(() => {
   return 'home'
 })
 
-const isStepRoute = computed(() => {
-  const segments = Array.isArray(route.params.slug)
-    ? route.params.slug
-    : [route.params.slug]
-  return segments[0] === 'abteilung' && segments.length === 2
-})
+const segments = computed(() => [route.params.slug].flat())
 
-const stepSlug = computed(() => {
-  if (isStepRoute.value) {
-    const segments = Array.isArray(route.params.slug)
-      ? route.params.slug
-      : [route.params.slug]
-    return segments[1]
-  }
-  return ''
-})
+const isStepRoute = computed(
+  () => segments.value[0] === 'abteilung' && segments.value.length === 2
+)
+
+const stepSlug = computed(() => (isStepRoute.value && segments.value[1]) || '')
 
 const { data: page, error: pageError } = await useAsyncData(
   `page-${fullSlug.value}`,
-  () => (!isStepRoute.value ? getPage(fullSlug.value) : null),
+  async () => (isStepRoute.value ? null : await getPage(fullSlug.value)),
   { server: !isStepRoute.value }
 )
 
 const { data: step, error: stepError } = await useAsyncData(
   `step-${stepSlug.value}`,
-  () => (isStepRoute.value ? getStep(stepSlug.value) : null),
+  async () => (isStepRoute.value ? await getStep(stepSlug.value) : null),
   { server: isStepRoute.value }
 )
 
@@ -101,8 +92,10 @@ if (pageError.value || stepError.value) {
   })
 }
 
-const entries = isStepRoute.value ? step.value?.data : page.value?.data
-if (!entries?.length) {
+const stepEntry = computed(() => step.value?.data[0])
+const pageEntry = computed(() => page.value?.data[0])
+
+if (!(isStepRoute.value ? stepEntry.value : pageEntry.value)) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Page not found',
@@ -136,26 +129,20 @@ const getZoneComponent = (componentType: string) => {
 }
 
 const title = computed(() => {
-  if (isStepRoute.value && step.value?.data && step.value.data.length > 0) {
-    return `Pfadi Nünenen - ${step.value.data[0].Name}`
+  if (isStepRoute.value && stepEntry.value) {
+    return `Pfadi Nünenen - ${stepEntry.value.Name}`
   }
-  if (!isStepRoute.value && page.value?.data && page.value.data.length > 0) {
-    const pageSlug = page.value.data[0]?.slug
-    if (pageSlug) {
-      return `Pfadi Nünenen - ${
-        pageSlug.charAt(0).toUpperCase() + pageSlug.slice(1)
-      }`
-    }
+  const pageSlug = pageEntry.value?.slug
+  if (!isStepRoute.value && pageSlug) {
+    return `Pfadi Nünenen - ${
+      pageSlug.charAt(0).toUpperCase() + pageSlug.slice(1)
+    }`
   }
   return 'Pfadi Nünenen'
 })
 
-const pageAnchors = computed(() =>
-  getSectionAnchors(page.value?.data?.[0]?.pageZone)
-)
-const stepAnchors = computed(() =>
-  getSectionAnchors(step.value?.data?.[0]?.pageZone)
-)
+const pageAnchors = computed(() => getSectionAnchors(pageEntry.value?.pageZone))
+const stepAnchors = computed(() => getSectionAnchors(stepEntry.value?.pageZone))
 
 const getProps = (
   zone: PageZoneItem,

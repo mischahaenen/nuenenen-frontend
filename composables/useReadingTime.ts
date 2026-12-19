@@ -1,65 +1,13 @@
 import type { BlocksContent } from 'vue-strapi-blocks-renderer'
 
-// Extract text from Strapi Blocks format
-const extractTextFromBlocks = (blocks: BlocksContent): string => {
-  if (!blocks || !Array.isArray(blocks)) return ''
+type BlockNode = { text?: string; children?: BlockNode[] }
 
-  const extractTextFromChildren = (children: any[]): string => {
-    if (!children || !Array.isArray(children)) return ''
+const extractText = (nodes: BlockNode[]): string =>
+  nodes.map((node) => node.text ?? extractText(node.children ?? [])).join(' ')
 
-    return children
-      .map((child) => {
-        if (child.type === 'text') {
-          return child.text || ''
-        }
-        // Handle nested children (like in list items)
-        if (child.children && Array.isArray(child.children)) {
-          return extractTextFromChildren(child.children)
-        }
-        return ''
-      })
-      .join(' ')
-  }
+const extractTextFromBlocks = (blocks: BlocksContent): string =>
+  Array.isArray(blocks) ? extractText(blocks) : ''
 
-  return blocks
-    .map((block) => {
-      switch (block.type) {
-        case 'paragraph':
-        case 'heading':
-        case 'quote':
-          return extractTextFromChildren(block.children || [])
-
-        case 'list':
-          // Handle list items
-          if (block.children && Array.isArray(block.children)) {
-            return block.children
-              .map((listItem) =>
-                extractTextFromChildren(listItem.children || [])
-              )
-              .join(' ')
-          }
-          return ''
-
-        case 'code':
-          // Code blocks - count the code content
-          return block.children ? extractTextFromChildren(block.children) : ''
-
-        case 'image':
-          // Images don't contribute to reading time, but alt text might
-          return ''
-
-        default:
-          // Handle any other block types that might have children
-          if (block.children && Array.isArray(block.children)) {
-            return extractTextFromChildren(block.children)
-          }
-          return ''
-      }
-    })
-    .join(' ')
-}
-
-// Alternative: Create a composable for reusability
 export const useReadingTime = () => {
   const calculateBlocksReadingTime = (
     content: BlocksContent | string,
@@ -70,10 +18,8 @@ export const useReadingTime = () => {
     let text = ''
 
     if (typeof content === 'string') {
-      // Handle HTML string format
       text = content.replace(/<[^>]*>/g, '').trim()
     } else if (Array.isArray(content)) {
-      // Handle Strapi Blocks format
       text = extractTextFromBlocks(content)
     }
 

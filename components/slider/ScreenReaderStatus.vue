@@ -24,6 +24,7 @@
 </template>
 
 <script setup lang="ts">
+import type { Image } from '~/types/image'
 defineProps<{
   currentIndex: number
   total: number

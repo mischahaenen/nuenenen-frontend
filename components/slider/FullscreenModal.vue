@@ -8,7 +8,6 @@
     @keydown.escape="$emit('close')"
   >
     <div class="fullscreen-container" @click.stop>
-      <!-- Close button -->
       <button
         class="fullscreen-close"
         aria-label="Vollbildmodus schließen"
@@ -29,23 +28,19 @@
         </svg>
       </button>
 
-      <!-- Fullscreen image -->
       <div class="fullscreen-image-container" @click.stop>
         <NuxtImg
-          v-if="images && images[currentIndex]"
+          v-if="currentImage"
           format="webp"
           provider="strapi"
           class="fullscreen-image"
-          :src="images[currentIndex].hash + images[currentIndex].ext"
-          :alt="
-            images[currentIndex].alternativeText || images[currentIndex].name
-          "
+          :src="currentImage.hash + currentImage.ext"
+          :alt="currentImage.alternativeText || currentImage.name"
           sizes="100vw"
         />
       </div>
 
-      <!-- Fullscreen navigation -->
-      <div v-if="images && images.length > 1" class="fullscreen-nav">
+      <div v-if="images.length > 1" class="fullscreen-nav">
         <button
           class="fullscreen-nav-button fullscreen-nav-button--prev"
           :aria-label="getNavAriaLabel('prev')"
@@ -85,9 +80,8 @@
         </button>
       </div>
 
-      <!-- Fullscreen pagination -->
       <nav
-        v-if="images && images.length > 1"
+        v-if="images.length > 1"
         class="fullscreen-pagination"
         role="tablist"
         aria-label="Bilder-Navigation im Vollbildmodus"
@@ -107,24 +101,22 @@
         />
       </nav>
 
-      <!-- Fullscreen image info -->
       <div class="fullscreen-info" @click.stop>
         <span class="fullscreen-counter">
-          {{ currentIndex + 1 }} / {{ images?.length || 0 }}
+          {{ currentIndex + 1 }} / {{ images.length }}
         </span>
         <span
-          v-if="images && images[currentIndex]?.alternativeText"
+          v-if="currentImage?.alternativeText"
           class="fullscreen-description"
         >
-          {{ images[currentIndex].alternativeText }}
+          {{ currentImage.alternativeText }}
         </span>
       </div>
     </div>
 
-    <!-- Screen reader announcement -->
     <div class="sr-only" aria-live="assertive" aria-atomic="true">
       Vollbildmodus geöffnet. Bild {{ currentIndex + 1 }} von
-      {{ images?.length || 0 }}
+      {{ images.length }}
       wird angezeigt. Verwenden Sie Tab zum Navigieren zwischen Bedienelementen,
       Pfeiltasten zum Wechseln zwischen Bildern, oder Escape zum Schließen.
     </div>
@@ -132,10 +124,13 @@
 </template>
 
 <script setup lang="ts">
+import type { Image } from '~/types/image'
 const props = defineProps<{
   images: Image[]
   currentIndex: number
 }>()
+
+const currentImage = computed(() => props.images[props.currentIndex])
 
 const emit = defineEmits<{
   close: []
@@ -373,7 +368,6 @@ const handleBackdropClick = (event: MouseEvent) => {
   border: 0;
 }
 
-// Mobile fullscreen adjustments
 @include breakpoint-md {
   .fullscreen-close {
     top: 0.75rem;

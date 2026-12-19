@@ -5,9 +5,9 @@ type ScrollPosition = Awaited<ReturnType<RouterScrollBehavior>>
 
 const afterPageRender = () =>
   new Promise<void>((resolve) => {
-    useNuxtApp().hooks.hookOnce('page:finish', () =>
+    useNuxtApp().hooks.hookOnce('page:finish', () => {
       requestAnimationFrame(() => resolve())
-    )
+    })
   })
 
 const anchorPosition = (hash: string): ScrollPosition => {
@@ -26,7 +26,7 @@ const correctAfterScroll = (el: HTMLElement, offset: number) => {
     done = true
     window.removeEventListener('scrollend', correct)
     if (Math.abs(el.getBoundingClientRect().top - offset) > 4) {
-      el.scrollIntoView({ behavior: 'smooth' }) // respects scroll-margin-top
+      el.scrollIntoView({ behavior: 'smooth' })
     }
   }
   window.addEventListener('scrollend', correct, { once: true })

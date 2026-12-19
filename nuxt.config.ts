@@ -68,29 +68,12 @@ export default defineNuxtConfig({
     },
   },
   vite: {
-    build: {
-      chunkSizeWarningLimit: 500,
-      cssCodeSplit: true,
-      minify: 'terser',
-      terserOptions: {
-        compress: {
-          drop_console: true,
-          drop_debugger: true,
-        },
-      },
-      rollupOptions: {},
-    },
     css: {
       preprocessorOptions: {
         scss: {
-          api: 'modern-compiler',
           additionalData: '@use "@/assets/css/mixins.scss" as *;',
         },
       },
-    },
-    optimizeDeps: {
-      include: ['vue', 'date-fns', '@vueuse/core'],
-      exclude: ['vue-demi'],
     },
   },
   image: {
@@ -133,9 +116,6 @@ export default defineNuxtConfig({
   },
   devtools: {
     enabled: true,
-    timeline: {
-      enabled: true,
-    },
   },
   googleFonts: {
     families: {
