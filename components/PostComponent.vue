@@ -8,14 +8,14 @@
     <article :class="cardClasses">
       <div class="card-image-wrapper">
         <NuxtImg
-          v-if="post.images?.length"
+          v-if="coverImage"
           class="card-image"
           format="webp"
           provider="strapi"
-          :src="post.images[0].hash + post.images[0].ext"
+          :src="coverImage.hash + coverImage.ext"
           :alt="
-            post.images[0].alternativeText ||
-            post.images[0].name ||
+            coverImage.alternativeText ||
+            coverImage.name ||
             `Bild für ${post.title}`
           "
           :sizes="imageSizes"
@@ -87,14 +87,10 @@ const formattedDate = computed(() => {
 
 const formattedDateISO = computed(() => {
   if (!post.value?.createdAt) return ''
-
-  const date =
-    typeof post.value.createdAt === 'string'
-      ? new Date(post.value.createdAt)
-      : post.value.createdAt
-
-  return date.toISOString()
+  return new Date(post.value.createdAt).toISOString()
 })
+
+const coverImage = computed(() => post.value?.images?.[0])
 
 const { calculateBlocksReadingTime } = useReadingTime()
 
@@ -134,7 +130,6 @@ const imageSizes = computed(() =>
   }
 }
 
-// Light mode styles (default)
 .card {
   height: 100%;
   display: flex;
@@ -281,7 +276,6 @@ const imageSizes = computed(() =>
   }
 }
 
-// Dark mode styles
 .dark-mode .card {
   background: var(--color-primary-800);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4),
@@ -332,7 +326,6 @@ const imageSizes = computed(() =>
   }
 }
 
-// Mobile optimizations
 @media screen and (max-width: 768px) {
   .card-content {
     padding: var(--space-medium);
@@ -347,7 +340,6 @@ const imageSizes = computed(() =>
   }
 }
 
-// Responsive improvements
 @media screen and (max-width: 480px) {
   .card-content {
     padding: var(--space-small);

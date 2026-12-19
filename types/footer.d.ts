@@ -1,3 +1,5 @@
+import type { Image } from './image'
+
 export type Footer = {
   id: number
   Title: string

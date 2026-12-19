@@ -15,7 +15,7 @@
         :style="{ transform: `translateX(-${currentIndex * 100}%)` }"
       >
         <SliderSlideItem
-          v-for="(image, index) in props.images"
+          v-for="(image, index) in images"
           :key="image.name"
           :image="image"
           :index="index"
@@ -44,14 +44,14 @@
     </div>
 
     <SliderPaginationNav
-      :images="props.images"
+      :images="images"
       :current-index="currentIndex"
       @go-to-slide="goToSlide"
     />
 
     <SliderScreenReaderStatus
       :current-index="currentIndex"
-      :total="props.images?.length || 0"
+      :total="images.length"
       :is-autoplay-active="isAutoplayActive"
       :current-image="currentImage"
     />
@@ -59,7 +59,7 @@
 
   <Suspense v-if="isFullscreen">
     <LazySliderFullscreenModal
-      :images="props.images"
+      :images="images"
       :current-index="currentIndex"
       @close="closeFullscreen"
       @navigate="handleNavigation"
@@ -71,14 +71,15 @@
   </Suspense>
 
   <SliderSingleImage
-    v-else-if="hasSingleImage"
-    :image="props.images[0]"
+    v-else-if="singleImage"
+    :image="singleImage"
     @open-fullscreen="openFullscreen"
   />
 </template>
 
 <script setup lang="ts">
-// Props
+import type { Image } from '~/types/image'
+
 const props = defineProps<{
   images: Image[] | null
   autoplay?: number
@@ -86,7 +87,8 @@ const props = defineProps<{
   respectMotionPreference?: boolean
 }>()
 
-// Composables
+const images = computed(() => props.images ?? [])
+
 const { currentIndex, goToNext, goToPrevious, goToSlide } = useSliderNavigation(
   () => props.images
 )
@@ -114,21 +116,19 @@ const { setupKeyboardNavigation } = useKeyboardNavigation({
   closeFullscreen,
   stopAutoplay,
   isFullscreen,
-  imagesLength: computed(() => props.images?.length || 0),
+  imagesLength: computed(() => images.value.length),
 })
 
-// Computed
-const hasMultipleImages = computed(
-  () => props.images && props.images.length > 1
+const hasMultipleImages = computed(() => images.value.length > 1)
+const singleImage = computed(() =>
+  images.value.length === 1 ? images.value[0] : undefined
 )
-const hasSingleImage = computed(() => props.images && props.images.length === 1)
-const currentImage = computed(() => props.images?.[currentIndex.value])
+const currentImage = computed(() => images.value[currentIndex.value])
 
-// Methods
 const getNavAriaLabel = (direction: 'prev' | 'next') => {
   const action = direction === 'prev' ? 'Vorheriges' : 'Nächstes'
   return `${action} Bild. Aktuell wird Bild ${currentIndex.value + 1} von ${
-    props.images?.length
+    images.value.length
   } angezeigt`
 }
 
@@ -136,7 +136,6 @@ const handleNavigation = (direction: 'prev' | 'next') => {
   direction === 'prev' ? goToPrevious() : goToNext()
 }
 
-// Lifecycle
 onMounted(() => {
   setupKeyboardNavigation()
 })
@@ -312,7 +311,6 @@ onMounted(() => {
   border: 0;
 }
 
-// Light mode styles (default)
 .light-mode {
   .nav-button {
     background-color: var(--color-white);
@@ -349,7 +347,6 @@ onMounted(() => {
   }
 }
 
-// Dark mode styles
 .dark-mode {
   .nav-button {
     background-color: var(--color-accent-900);
@@ -385,10 +382,9 @@ onMounted(() => {
   }
 }
 
-// Responsive breakpoints
 @include breakpoint-md {
   .nav-button {
-    opacity: 1; // Always show on mobile/tablet
+    opacity: 1;
     width: 2.5rem;
     height: 2.5rem;
 
@@ -440,7 +436,6 @@ onMounted(() => {
   }
 }
 
-// Focus indicators for better keyboard navigation
 @media (prefers-reduced-motion: no-preference) {
   .nav-button,
   .pagination-dot {
@@ -451,7 +446,6 @@ onMounted(() => {
   }
 }
 
-// High contrast mode support
 @media (prefers-contrast: high) {
   .nav-button {
     border: 2px solid currentColor;
@@ -466,7 +460,6 @@ onMounted(() => {
   }
 }
 
-// Loading states
 .fullscreen-loading {
   position: fixed;
   top: 0;

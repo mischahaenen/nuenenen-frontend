@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ title: string | undefined; index: number }>()
+const props = defineProps<{ title: string | null; index: number }>()
 
 const words = computed(() => {
   if (!props.title) return []

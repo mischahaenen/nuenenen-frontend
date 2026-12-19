@@ -49,20 +49,14 @@ test('renders all three color options', () => {
 
 test('applies preferred class to current preference', () => {
   const wrapper = createWrapper({ preference: 'dark', unknown: false })
-  const listItems = wrapper.findAll('li')
-
-  // Find the dark mode list item (third item)
-  const darkItem = listItems[2] // dark is the third item
-  expect(darkItem.classes()).toContain('preferred')
+  const darkItem = wrapper.findAll('li')[2]
+  expect(darkItem?.classes()).toContain('preferred')
 })
 
 test('applies selected class to current value', () => {
   const wrapper = createWrapper({ value: 'light', unknown: false })
-  const listItems = wrapper.findAll('li')
-
-  // Find the light mode list item (second item)
-  const lightItem = listItems[1] // light is the second item
-  expect(lightItem.classes()).toContain('selected')
+  const lightItem = wrapper.findAll('li')[1]
+  expect(lightItem?.classes()).toContain('selected')
 })
 
 test('does not apply classes when color mode is unknown', () => {
@@ -90,7 +84,6 @@ test('handles click events on icons', async () => {
   expect(systemIcon.exists()).toBe(true)
 
   await systemIcon.trigger('click')
-  // Icon click should work without errors
   expect(systemIcon.exists()).toBe(true)
 })
 
@@ -103,10 +96,9 @@ test('has correct list structure', () => {
   const listItems = wrapper.findAll('li')
   expect(listItems).toHaveLength(3)
 
-  // Each list item should contain an icon
-  listItems.forEach((item, index) => {
-    const iconClasses = ['.icon-system', '.icon-light', '.icon-dark']
-    expect(item.find(iconClasses[index]).exists()).toBe(true)
+  const iconClasses = ['.icon-system', '.icon-light', '.icon-dark']
+  iconClasses.forEach((iconClass, index) => {
+    expect(listItems[index]?.find(iconClass).exists()).toBe(true)
   })
 })
 
@@ -117,7 +109,6 @@ test('shows correct preference state for each mode', () => {
     const wrapper = createWrapper({ preference: mode, unknown: false })
     const listItems = wrapper.findAll('li')
 
-    // Only the current preference should have the preferred class
     listItems.forEach((item, itemIndex) => {
       if (itemIndex === index) {
         expect(item.classes()).toContain('preferred')
@@ -135,7 +126,6 @@ test('shows correct selected state for each mode', () => {
     const wrapper = createWrapper({ value: mode, unknown: false })
     const listItems = wrapper.findAll('li')
 
-    // Only the current value should have the selected class
     listItems.forEach((item, itemIndex) => {
       if (itemIndex === index) {
         expect(item.classes()).toContain('selected')

@@ -75,6 +75,7 @@
 
 <script lang="ts" setup>
 import { defineProps } from 'vue'
+import type { Image } from '~/types/image'
 const colorMode = useColorMode()
 
 const scrollY = useScrollY()
@@ -95,7 +96,7 @@ const rocketLaunchSvg = computed(() => {
     : 'svg/rocket_launch_white.svg'
 })
 
-const scrollToHash = (e: MouseEvent, hash: string | undefined) => {
+const scrollToHash = (e: MouseEvent, hash?: string | null) => {
   if (!hash) return
   e.preventDefault()
   const el = document.querySelector(hash)
@@ -107,8 +108,8 @@ const scrollToHash = (e: MouseEvent, hash: string | undefined) => {
 const props = defineProps<{
   title: string | null
   description: string | null
-  actionButtonName?: string
-  actionButtonLink?: string
+  actionButtonName?: string | null
+  actionButtonLink?: string | null
   image?: Image
 }>()
 </script>

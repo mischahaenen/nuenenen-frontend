@@ -39,12 +39,14 @@
 </template>
 
 <script setup lang="ts">
+import type { Image } from '~/types/image'
+import type { Section } from '~/types/pageZone'
 const props = defineProps<{
   zone: Section
   index: number
 }>()
 
-const isPortrait = (image) => {
+const isPortrait = (image: Image) => {
   return image.height > image.width
 }
 </script>

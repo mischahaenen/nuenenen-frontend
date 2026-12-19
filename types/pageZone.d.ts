@@ -1,87 +1,58 @@
 import type { BlocksContent } from 'vue-strapi-blocks-renderer'
+import type { IFile } from './file'
+import type { Image } from './image'
+import type { Leader } from './leader'
+import type { Step } from './step'
 
 interface PageZoneComponent {
   id: number
   __component: string
+  Title: string | null
 }
 
-interface Kastenzeddel extends PageZoneComponent {
-  Title: string
-  Description: string
-  StartDate: string
-  EndDate: string
-  Location: string
-  StartTime: string
-  EndTime: string
-}
 interface Section extends PageZoneComponent {
-  Title: string
-  Description: string
-  Image: Image
+  Description: BlocksContent | null
+  Image: Image | null
 }
 
 interface DocumentZone extends PageZoneComponent {
-  Title: string
-  files: IFile[]
+  files: IFile[] | null
 }
 
 interface QPZone extends PageZoneComponent {
-  Title: string
-  Document: IFile
-  Image: Image
+  Document: IFile | null
+  Image: Image | null
 }
 
 interface Group extends PageZoneComponent {
-  Title: string
   leaders: Leader[]
 }
 
 interface ImageZone extends PageZoneComponent {
-  Title: string
-  Description: string
   images: Image[]
-}
-
-interface Testimonial extends PageZoneComponent {
-  Title: string
-  Subtitle: string
-  Description: string
-  testimonials: Testimonial[]
 }
 
 interface IFrame extends PageZoneComponent {
-  Title: string
-  Description: string
+  Description: BlocksContent | null
   iFrame: string
-  images: Image[]
+  images: Image[] | null
 }
 
 interface ContactZone extends PageZoneComponent {
-  Title: string
-  Description: string
+  Description: BlocksContent | null
 }
 
 interface StepZone extends PageZoneComponent {
-  Title: string
-  Description: string
-  steps: Steps
-}
-
-interface SponsorZone extends PageZoneComponent {
-  Title: string
-  Description: string
-  sponsors: Sponsor[]
+  Description: BlocksContent | null
+  steps: Step[]
 }
 
 interface BlogZone extends PageZoneComponent {
-  Title: string
-  Description: BlocksContent
-  posts: Post[]
+  Description: BlocksContent | null
 }
 
 interface KastenzettelZone extends PageZoneComponent {
-  Title: string
-  Description: string
+  Description: BlocksContent | null
   StartDate: string
   EndDate: string
   Location: string
@@ -90,15 +61,13 @@ interface KastenzettelZone extends PageZoneComponent {
 }
 
 type PageZoneItem =
-  | Kastenzeddel
   | Section
   | DocumentZone
   | Group
   | ImageZone
-  | Testimonial
   | IFrame
+  | ContactZone
   | StepZone
-  | SponsorZone
   | BlogZone
   | KastenzettelZone
   | QPZone
