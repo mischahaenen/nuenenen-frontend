@@ -19,7 +19,7 @@
     "test:e2e:ui": "playwright test --ui",
     "start": "node .output/server/index.mjs",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt prepare && vue-tsc --noEmit"
   },
   "lint-staged": {
     "*.{js,ts,vue}": "eslint --cache",

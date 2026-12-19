@@ -7,6 +7,10 @@ const createWrapper = (props = {}) => {
     title: 'Welcome Title',
     description: 'Welcome to our site',
     image: {
+      id: 1,
+      width: 800,
+      height: 600,
+      url: 'https://files.example.org/test-hash.webp',
       hash: 'test-hash',
       ext: '.webp',
       name: 'test-banner.webp',

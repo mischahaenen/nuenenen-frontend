@@ -50,7 +50,6 @@ const { data: allSteps } = await useAsyncData(`steps`, () => getSteps(), {
   },
 })
 
-// TODO: not ideal to hardcode this
 const STEP_ORDER = [
   'biberstufe',
   'wolfsstufe',
@@ -65,26 +64,18 @@ const STEP_ORDER = [
   'roverstufeinfos',
 ]
 
-const filteredSteps = computed(() => {
-  if (!allSteps.value || !props.zone.steps) return []
-  return props.zone.steps
-    .map((zoneStep: StepZone) =>
-      allSteps.value?.find((fullStep: Step) => fullStep.id === zoneStep.id)
+const stepOrder = (step: Step) => STEP_ORDER.indexOf(step.Slug.toLowerCase())
+
+const filteredSteps = computed(() =>
+  (props.zone.steps ?? [])
+    .map((zoneStep) =>
+      allSteps.value?.find((fullStep) => fullStep.id === zoneStep.id)
     )
     .filter(
-      (fullStep: Step): fullStep is NonNullable<typeof Step> =>
-        fullStep !== undefined &&
-        STEP_ORDER.includes(fullStep.Slug?.toLowerCase())
+      (fullStep): fullStep is Step => !!fullStep && stepOrder(fullStep) !== -1
     )
-    .sort((a, b) => {
-      const aIndex = STEP_ORDER.indexOf(a.Slug?.toLowerCase())
-      const bIndex = STEP_ORDER.indexOf(b.Slug?.toLowerCase())
-      return (
-        (aIndex === -1 ? STEP_ORDER.length : aIndex) -
-        (bIndex === -1 ? STEP_ORDER.length : bIndex)
-      )
-    })
-})
+    .sort((a, b) => stepOrder(a) - stepOrder(b))
+)
 </script>
 
 <style scoped lang="scss">

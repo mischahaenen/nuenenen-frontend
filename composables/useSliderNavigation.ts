@@ -1,4 +1,5 @@
 import { nextTick, ref } from 'vue'
+import type { Image } from '~/types/image'
 
 export function useSliderNavigation(getImages: () => Image[] | null) {
   const currentIndex = ref(0)

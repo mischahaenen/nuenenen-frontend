@@ -120,6 +120,7 @@
 <script setup lang="ts" defer>
 import { format, parse } from 'date-fns'
 import { de } from 'date-fns/locale'
+import type { KastenzettelZone } from '~/types/pageZone'
 import { useDeregisterStore } from '~/store/deregister'
 
 const props = defineProps<{
@@ -129,16 +130,10 @@ const props = defineProps<{
 const deregister = async () => {
   const route = useRoute()
   const deregisterStore = useDeregisterStore()
-
-  // Extract step from URL params (gets the step name from /abteilung/stepname)
   const stepSlug = Array.isArray(route.params.slug)
     ? route.params.slug[1]
     : route.params.slug
-
-  // Set the step in the store
-  deregisterStore.setStep(stepSlug)
-
-  // Navigate to contact page
+  deregisterStore.setStep(stepSlug ?? '')
   await navigateTo('/kontakt')
 }
 </script>

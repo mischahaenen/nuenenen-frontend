@@ -13,7 +13,7 @@
     <iframe
       class="iframe-content"
       :src="props.zone.iFrame"
-      :title="props.zone.Title"
+      :title="props.zone.Title ?? undefined"
     ></iframe>
     <h3 v-if="zone.images">Impressionen</h3>
     <Suspense>
@@ -26,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+import type { IFrame } from '~/types/pageZone'
 const props = defineProps<{
   index: number
   zone: IFrame

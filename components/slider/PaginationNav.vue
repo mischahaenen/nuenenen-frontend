@@ -5,7 +5,7 @@
       :key="`dot-${index}`"
       class="pagination-dot"
       :class="{ active: index === currentIndex }"
-      :aria-label="`Zu Bild ${index + 1} von ${images?.length} wechseln`"
+      :aria-label="`Zu Bild ${index + 1} von ${images.length} wechseln`"
       :aria-selected="index === currentIndex"
       :aria-current="index === currentIndex ? 'true' : 'false'"
       role="tab"
@@ -16,6 +16,7 @@
 </template>
 
 <script setup lang="ts">
+import type { Image } from '~/types/image'
 defineProps<{
   images: Image[]
   currentIndex: number

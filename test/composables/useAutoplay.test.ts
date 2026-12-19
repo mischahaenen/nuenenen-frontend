@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { useAutoplay } from '~/composables/useAutoplay'
+import type { Image } from '~/types/image'
 
 const mockImages: Image[] = [
   { id: 1, name: 'img1.jpg', hash: 'hash1', ext: '.jpg' },
@@ -45,7 +46,7 @@ describe('useAutoplay', () => {
 
     it('does not start if only one image', () => {
       const { isAutoplayActive, startAutoplay } = useAutoplay(
-        { autoplay: 1000, images: [mockImages[0]] },
+        { autoplay: 1000, images: mockImages.slice(0, 1) },
         goToNext
       )
       startAutoplay()

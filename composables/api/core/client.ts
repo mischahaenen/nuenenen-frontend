@@ -33,7 +33,6 @@ export const fetchFromApi = async <T>(
       },
     })
   } catch (error: any) {
-    // Enhanced error handling with user-friendly messages
     const apiError = createError({
       statusCode: error?.response?.status || error?.statusCode || 500,
       statusMessage: getErrorMessage(error, endpoint),
@@ -44,7 +43,6 @@ export const fetchFromApi = async <T>(
       },
     })
 
-    // Log detailed error for debugging (only in development)
     if (process.dev) {
       console.error(`API Error for ${endpoint}:`, {
         status: apiError.statusCode,
@@ -83,6 +81,6 @@ function getErrorMessage(error: any, endpoint: string): string {
   }
 }
 
-export const createQuery = (options: any) => {
+export const createQuery = (options: object) => {
   return qs.stringify(options, { encode: false })
 }

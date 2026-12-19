@@ -159,6 +159,7 @@
 
 <script setup lang="ts">
 import { defineProps } from 'vue'
+import type { ContactZone } from '~/types/pageZone'
 import { useContactApi } from '~/composables/api/modules/contact'
 import { useDeregisterStore } from '~/store/deregister'
 import type { ContactSender } from '~/types/contact-sender'
@@ -180,7 +181,7 @@ const form = ref({
 })
 const executeRecaptcha = useRecaptcha()
 const errorMessage = useState(() => '')
-const mailState = useState<'UNKNOWN' | 'SUCCESS'>(() => 'UNKNOWN')
+const mailState = useState((): 'UNKNOWN' | 'SUCCESS' => 'UNKNOWN')
 const { getContactDistributionList, createContactEntry } = useContactApi()
 
 onMounted(async () => {

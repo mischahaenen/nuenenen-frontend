@@ -1,11 +1,11 @@
+import type { Image } from './image'
+import type { PageZone } from './pageZone'
+
 export type Step = {
   id: number
   Name: string
   Slug: string
   Description: string
-  createdAt: Date
-  updatedAt: Date
-  publishedAt: Date
   logo: Image
   pageZone: PageZone
 }

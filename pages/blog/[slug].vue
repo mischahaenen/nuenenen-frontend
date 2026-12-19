@@ -49,15 +49,14 @@ if (error.value) {
   })
 }
 
-if (!posts.value?.length) {
+const post = posts.value?.[0]
+if (!post) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Page not found',
     fatal: true,
   })
 }
-
-const [post] = posts.value
 
 useHead({ title: `Pfadi Nünenen - ${post.slug}` })
 </script>
