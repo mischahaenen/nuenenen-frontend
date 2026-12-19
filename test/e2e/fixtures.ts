@@ -1,5 +1,11 @@
 import { test as base, type Locator, type Route } from '@playwright/test'
 
+declare global {
+  interface Window {
+    useNuxtApp?: () => { isHydrating?: boolean }
+  }
+}
+
 export { expect } from '@playwright/test'
 
 const recaptchaSiteKey = '6Ld0QeYmAAAAAD1IoaQHoqvU7ucRUOwDEn_C0zaA'
