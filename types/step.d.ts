@@ -7,7 +7,6 @@ export type Step = {
   updatedAt: Date
   publishedAt: Date
   logo: Image
-  event: Event
   pageZone: PageZone
 }
 

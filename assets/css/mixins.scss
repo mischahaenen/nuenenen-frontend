@@ -1,11 +1,5 @@
 @use 'variables' as vars;
 
-@mixin breakpoint-xs {
-  @media (max-width: vars.$breakpoint-extra-small) {
-    @content;
-  }
-}
-
 @mixin breakpoint-sm {
   @media (max-width: vars.$breakpoint-small) {
     @content;
