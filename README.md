@@ -1,63 +1,35 @@
-# Nuxt 3 Minimal Starter
+# Pfadi Nünenen frontend
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+The website of Pfadi Nünenen, built with Nuxt 3. Content comes from Strapi, and the site is hosted on Vercel.
+
+## Requirements
+
+- Node 22
+- npm 11
 
 ## Setup
 
-Make sure to install the dependencies:
-
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
 ```
 
-## Development Server
+Create a `.env` file with these variables:
 
-Start the development server on `http://localhost:3000`:
+- `STRAPI_URL`: Strapi API, for example `http://localhost:1337/api`
+- `RECAPTCHA_SITE_KEY`: reCAPTCHA key for the contact form
+- `STRAPI_WEBHOOK_SECRET`: secret the Strapi webhook sends to `/api/revalidate`
+- `VERCEL_DEPLOY_HOOK_URL`: Vercel deploy hook that `/api/revalidate` calls
 
-```bash
-# npm
-npm run dev
+## Scripts
 
-# pnpm
-pnpm run dev
+| Script              | What it does                                               |
+| ------------------- | ---------------------------------------------------------- |
+| `npm run dev`       | Development server on `http://localhost:3000`              |
+| `npm run build`     | Production build; pages are prerendered from Strapi        |
+| `npm run start`     | Starts the built server                                    |
+| `npm run lint`      | ESLint, Stylelint and Prettier                             |
+| `npm run typecheck` | Type check with `vue-tsc`                                  |
+| `npm test`          | Unit tests with Vitest                                     |
+| `npm run test:e2e`  | Playwright tests against a build that uses the fixture CMS |
 
-# yarn
-yarn dev
-```
-
-## Production :rocket:
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+`npm run test:e2e` starts the fixture CMS in `test/fixtures` by itself and needs no `STRAPI_URL`. Install the browser once with `npx playwright install chromium`.

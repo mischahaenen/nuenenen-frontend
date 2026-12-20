@@ -98,6 +98,39 @@ for (const [path, name, href] of [
   })
 }
 
+for (const [scheme, variant] of [
+  ['light', 'white'],
+  ['dark', 'dark'],
+] as const) {
+  test(`/home loads its own images in ${scheme} mode`, async ({ page }) => {
+    const failedImages: string[] = []
+    page.on('response', (response) => {
+      if (response.url().includes('/_ipx/') && response.status() !== 200) {
+        failedImages.push(response.url())
+      }
+    })
+    await page.emulateMedia({ colorScheme: scheme })
+    await page.goto('/home')
+    for (const name of [
+      'img/nuenenen_logo.webp',
+      `svg/rocket_launch_${variant}.svg`,
+      `svg/gantrisch_${variant}.svg`,
+    ]) {
+      const images = page.locator(`img[src*="${name}"]`)
+      await expect(images.first()).toBeAttached()
+      for (const image of await images.all()) {
+        await image.scrollIntoViewIfNeeded()
+        await expect
+          .poll(() =>
+            image.evaluate((element: HTMLImageElement) => element.naturalWidth)
+          )
+          .toBeGreaterThan(0)
+      }
+    }
+    expect(failedImages).toEqual([])
+  })
+}
+
 test('the banner button scrolls to the blog', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveURL('/home')
