@@ -1,21 +1,21 @@
 <template>
   <footer v-if="footer">
     <ClientOnly>
-      <NuxtImg
+      <img
         class="full-width"
-        :src="`svg/gantrisch_${
+        :src="`/svg/gantrisch_${
           colorMode.value === 'dark' ? 'dark' : 'white'
         }.svg`"
         :alt="`Berge in ${colorMode.value === 'dark' ? 'Dunkel' : 'Hell'}`"
         loading="lazy"
-      ></NuxtImg>
+      />
       <template #fallback>
-        <NuxtImg
+        <img
           class="full-width"
-          src="svg/gantrisch_white.svg"
+          src="/svg/gantrisch_white.svg"
           alt="Berge in Hell"
           loading="lazy"
-        ></NuxtImg>
+        />
       </template>
     </ClientOnly>
     <div class="footer-content">
@@ -41,8 +41,8 @@
         <ul class="socialmedia-section">
           <li>
             <a href="https://www.instagram.com/pfadipink" target="_blank">
-              <NuxtImg
-                src="svg/instagram.svg"
+              <img
+                src="/svg/instagram.svg"
                 alt="Instagram Logo"
                 loading="lazy"
                 width="30"
@@ -52,8 +52,8 @@
           </li>
           <li>
             <a href="https://www.facebook.com/PfadiNuenenen/" target="_blank">
-              <NuxtImg
-                src="svg/facebook.svg"
+              <img
+                src="/svg/facebook.svg"
                 alt="Facebook Logo"
                 loading="lazy"
                 width="30"
@@ -66,8 +66,8 @@
               href="https://github.com/mischahaenen/nuenenen-frontend"
               target="_blank"
             >
-              <NuxtImg
-                src="svg/github.svg"
+              <img
+                src="/svg/github.svg"
                 alt="Github Logo"
                 loading="lazy"
                 width="30"

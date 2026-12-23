@@ -8,8 +8,6 @@ export default defineNuxtConfig({
     '@nuxtjs/google-fonts',
   ],
   runtimeConfig: {
-    strapiWebhookSecret: process.env.STRAPI_WEBHOOK_SECRET ?? '',
-    vercelDeployHookUrl: process.env.VERCEL_DEPLOY_HOOK_URL ?? '',
     public: {
       strapiUrl: process.env.STRAPI_URL ?? 'http://localhost:1337/api',
       recaptchaSiteKey:
@@ -43,6 +41,7 @@ export default defineNuxtConfig({
     },
     minify: true,
     routeRules: {
+      '/': { redirect: '/home' },
       '/**': {
         headers: {
           'X-Content-Type-Options': 'nosniff',
@@ -52,15 +51,6 @@ export default defineNuxtConfig({
           'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
           'Cache-Control': 'public, max-age=0, must-revalidate',
         },
-      },
-      '/api/**': {
-        headers: { 'Cache-Control': 'no-store' },
-      },
-      '/static/**': {
-        headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },
-      },
-      '/assets/**': {
-        headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },
       },
       '/_nuxt/**': {
         headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },

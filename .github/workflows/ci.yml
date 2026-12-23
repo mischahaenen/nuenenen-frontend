@@ -89,7 +89,7 @@ jobs:
 
       - name: Build must fail without a CMS
         run: |
-          if STRAPI_URL=http://localhost:1 npm run build > build.log 2>&1; then
+          if STRAPI_URL=http://localhost:1 npm run generate > build.log 2>&1; then
             echo "The build succeeded without a CMS"
             exit 1
           fi

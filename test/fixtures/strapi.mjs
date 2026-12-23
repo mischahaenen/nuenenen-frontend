@@ -105,7 +105,6 @@ const find = (content, params) => {
 const respond = ({ method, url }) => {
   if (method === 'OPTIONS') return [204]
   if (method !== 'GET') return [405, { error: 'The fixture CMS is read-only' }]
-  if (url.includes('cms-fehler')) return [500, { data: null }]
   const { pathname, searchParams } = new URL(url, 'http://localhost')
   const content = collections[pathname.replace('/api/', '')]
   return content ? [200, find(content, searchParams)] : [404, { data: null }]

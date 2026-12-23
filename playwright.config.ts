@@ -28,7 +28,7 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
-      command: 'npm run build && npm run start',
+      command: 'npm run generate && npm run preview',
       url: `${siteUrl}/home`,
       env: { PORT: new URL(siteUrl).port, STRAPI_URL: cmsUrl },
       reuseExistingServer: false,
