@@ -57,11 +57,49 @@ const sort = (entries, params) => {
   )
 }
 
+const requestedFields = (params) =>
+  [...params]
+    .filter(([key]) => key === 'fields' || /^fields\[\d+\]$/.test(key))
+    .flatMap(([, value]) => value.split(','))
+
+const select = (entry, fields) =>
+  fields.length
+    ? Object.fromEntries(
+        Object.entries(entry).filter(
+          ([field]) =>
+            ['id', 'documentId', ...fields].includes(field) ||
+            relations.includes(field)
+        )
+      )
+    : entry
+
+const paginate = (entries, params) => {
+  const page = Number(params.get('pagination[page]') ?? 1)
+  const pageSize = Number(params.get('pagination[pageSize]') ?? 25)
+  const total = entries.length
+  return {
+    entries: entries.slice((page - 1) * pageSize, page * pageSize),
+    pagination: {
+      page,
+      pageSize,
+      pageCount: Math.ceil(total / pageSize),
+      total,
+    },
+  }
+}
+
 const find = (content, params) => {
-  const entries = Array.isArray(content)
-    ? sort(content, params).filter((entry) => matchesFilters(entry, params))
-    : content
-  return { data: populate(entries, populateRequests(params)) }
+  const fields = requestedFields(params)
+  const requests = populateRequests(params)
+  if (!Array.isArray(content)) {
+    return { data: populate(select(content, fields), requests), meta: {} }
+  }
+  const matching = sort(content, params).filter((entry) =>
+    matchesFilters(entry, params)
+  )
+  const { entries, pagination } = paginate(matching, params)
+  const data = entries.map((entry) => populate(select(entry, fields), requests))
+  return { data, meta: { pagination } }
 }
 
 const respond = ({ method, url }) => {

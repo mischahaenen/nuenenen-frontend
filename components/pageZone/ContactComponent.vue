@@ -158,7 +158,6 @@
 </template>
 
 <script setup lang="ts">
-import { defineProps } from 'vue'
 import type { ContactZone } from '~/types/pageZone'
 import { useContactApi } from '~/composables/api/modules/contact'
 import { useDeregisterStore } from '~/store/deregister'
@@ -170,7 +169,6 @@ const props = defineProps<{
 }>()
 const deregisterStore = useDeregisterStore()
 const isOdd = computed(() => (props.index ? props.index % 2 === 0 : true))
-const contactDistributionList = useState<ContactSender[] | null>(() => null)
 const form = ref({
   Firstname: '',
   Lastname: '',
@@ -184,22 +182,30 @@ const errorMessage = useState(() => '')
 const mailState = useState((): 'UNKNOWN' | 'SUCCESS' => 'UNKNOWN')
 const { getContactDistributionList, createContactEntry } = useContactApi()
 
-onMounted(async () => {
-  try {
-    const response = await getContactDistributionList()
-    contactDistributionList.value = response.data
-    form.value.contactOption = getDefaultContactOption()
-    form.value.Message = deregisterStore.step ? deregisterStore.message : ''
-  } catch (error) {
-    errorMessage.value =
-      'Ein Fehler trat beim Laden der Kontaktverteilung auf. Bitte versuche es später erneut.'
-  }
+const { data: recipients, error: recipientsError } = await useAsyncData(
+  'contact-recipients',
+  () => getContactDistributionList()
+)
+
+if (recipientsError.value) {
+  throw createError({
+    statusCode: 503,
+    statusMessage: 'CMS unavailable',
+    fatal: true,
+  })
+}
+
+const contactDistributionList = computed(() => recipients.value?.data ?? [])
+
+onMounted(() => {
+  form.value.contactOption = getDefaultContactOption()
+  form.value.Message = deregisterStore.step ? deregisterStore.message : ''
 })
 
 const getDefaultContactOption = () => {
   const step = deregisterStore.step
   return (
-    contactDistributionList.value?.find((sender: ContactSender) =>
+    contactDistributionList.value.find((sender: ContactSender) =>
       step
         ? sender.Name.toLocaleLowerCase() === step
         : sender.Name.toLocaleLowerCase() === 'abteilung'

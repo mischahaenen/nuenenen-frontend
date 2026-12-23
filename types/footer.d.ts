@@ -8,15 +8,7 @@ export type Footer = {
 }
 
 export type FooterResonse = {
-  data: Footer[]
-  meta: {
-    pagination: {
-      page: number
-      pageSize: number
-      pageCount: number
-      total: number
-    }
-  }
+  data: Footer
 }
 
 export type Link = {

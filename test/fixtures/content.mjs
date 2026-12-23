@@ -203,6 +203,11 @@ export const collections = {
     }),
   ],
   'contact-distribution-lists': ['Abteilung', 'Wolfsstufe', 'Pfadistufe'].map(
-    (Name) => entry({ documentId: `list-${Name.toLowerCase()}`, Name })
+    (Name) =>
+      entry({
+        documentId: `list-${Name.toLowerCase()}`,
+        Name,
+        Email: `${Name.toLowerCase()}@example.org`,
+      })
   ),
 }

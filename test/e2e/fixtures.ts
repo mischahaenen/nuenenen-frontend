@@ -8,6 +8,8 @@ declare global {
 
 export { expect } from '@playwright/test'
 
+export const cmsOrigin = 'http://localhost:41337'
+
 const recaptchaSiteKey = '6Ld0QeYmAAAAAD1IoaQHoqvU7ucRUOwDEn_C0zaA'
 
 const recaptcha = `window.grecaptcha = {
@@ -50,6 +52,10 @@ export const isShown = (locator: Locator) =>
 export const test = base.extend({
   page: async ({ context, page, javaScriptEnabled }, use) => {
     await context.route((url) => url.hostname !== 'localhost', stubThirdParty)
+    await context.route(
+      (url) => url.origin === cmsOrigin,
+      (route) => route.abort()
+    )
     const goto = page.goto.bind(page)
     page.goto = async (...options) => {
       const response = await goto(...options)

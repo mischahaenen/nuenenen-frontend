@@ -18,8 +18,9 @@ export const fetchFromApi = async <T>(
     const BASE_URL = getBaseUrl()
     return await $fetch<T>(`${BASE_URL}/api/${endpoint}`, {
       ...fetchOptions,
+      retry: 2,
+      retryDelay: 1000,
       ...options,
-      retry: 0,
       timeout: 7000,
       onRequestError({ error }) {
         console.error(`Request failed for ${endpoint}:`, error)

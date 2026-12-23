@@ -1,4 +1,4 @@
-import { fetchFromApi, fetchOptions } from '../core/client'
+import { createQuery, fetchFromApi, fetchOptions } from '../core/client'
 import type { ContactSenderResponse } from '~/types/contact-sender'
 
 export const useContactApi = () => {
@@ -8,6 +8,7 @@ export const useContactApi = () => {
   ) => {
     return await fetchFromApi<any>('contacts', {
       method: 'POST',
+      retry: 0,
       body: {
         data: {
           formData,
@@ -22,12 +23,7 @@ export const useContactApi = () => {
 
   const getContactDistributionList = async () => {
     return await fetchFromApi<ContactSenderResponse>(
-      'contact-distribution-lists',
-      {
-        params: {
-          populate: '*',
-        },
-      }
+      `contact-distribution-lists?${createQuery({ fields: ['Name'] })}`
     )
   }
 

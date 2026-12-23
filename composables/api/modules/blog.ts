@@ -4,20 +4,10 @@ import type { PostsResponse } from '~/types/post'
 
 export const useBlogApi = () => {
   const getBlogPosts = useMemoize(async () => {
-    return await fetchFromApi<PostsResponse>('blogs', {
-      params: {
-        populate: '*',
-        sort: 'createdAt:desc',
-      },
-    })
-  })
-
-  const getBlogPostsByStep = useMemoize(async (step: string) => {
     const query = createQuery({
       populate: '*',
-      filters: {
-        step: { Name: { $eq: step } },
-      },
+      sort: 'createdAt:desc',
+      pagination: { pageSize: 100 },
     })
 
     return await fetchFromApi<PostsResponse>(`blogs?${query}`)
@@ -36,7 +26,6 @@ export const useBlogApi = () => {
 
   return {
     getBlogPosts,
-    getBlogPostsByStep,
     getBlogPost,
   }
 }
