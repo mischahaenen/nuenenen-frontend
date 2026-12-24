@@ -58,6 +58,7 @@
     "happy-dom": "^15.11.7",
     "husky": "^8.0.3",
     "lint-staged": "^13.3.0",
+    "nuxt-security": "2.4.0",
     "postcss-html": "^1.8.1",
     "prettier": "^2.8.8",
     "sass": "^1.109.0",

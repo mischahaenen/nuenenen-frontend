@@ -148,8 +148,5 @@ const getProps = (
   }
 }
 
-useHead(() => ({
-  title: title.value,
-  'Content-Security-Policy': 'upgrade-insecure-requests',
-}))
+useHead(() => ({ title: title.value }))
 </script>

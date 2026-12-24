@@ -1,6 +1,7 @@
 import { defineNuxtModule } from 'nuxt/kit'
 
 const notFoundRoute = '/404-seite-nicht-gefunden'
+const skippedRoutes = new Set(['/404.html', '/200.html'])
 
 const withoutRenderedPath = (html: string) => {
   const payloadStart = html.indexOf('id="__NUXT_DATA__"')
@@ -18,7 +19,7 @@ export default defineNuxtModule({
         routes.add(notFoundRoute)
       })
       nitro.hooks.hook('prerender:generate', (route) => {
-        if (route.route === '/404.html') route.skip = true
+        if (skippedRoutes.has(route.route)) route.skip = true
         if (route.route !== notFoundRoute || route.error?.statusCode !== 404)
           return
         route.error = undefined

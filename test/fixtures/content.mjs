@@ -143,7 +143,7 @@ const pages = [
     'pfadiheim',
     [
       zone('pfadiheim', 'Unser Heim', {
-        iFrame: 'https://reservation.example.org/',
+        iFrame: 'https://pfadiheim.ch/de/cottages/206/occupancies/calendar',
         images: null,
       }),
     ],
