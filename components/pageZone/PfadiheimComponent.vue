@@ -14,6 +14,9 @@
       class="iframe-content"
       :src="props.zone.iFrame"
       :title="props.zone.Title ?? undefined"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+      referrerpolicy="strict-origin-when-cross-origin"
+      loading="lazy"
     ></iframe>
     <h3 v-if="zone.images">Impressionen</h3>
     <Suspense>

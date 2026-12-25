@@ -1,3 +1,12 @@
+import { createHash } from 'node:crypto'
+
+const sha256 = (source: string) =>
+  `'sha256-${createHash('sha256').update(source).digest('base64')}'`
+const nuxtImageErrorHandler = "this.setAttribute('data-error', 1)"
+const strapiUrl = process.env.STRAPI_URL ?? 'http://localhost:1337/api'
+const imageHost =
+  'nuenenen-strapi-aws-s3-images-bucket.s3.eu-central-1.amazonaws.com'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-15',
   css: ['@/assets/css/main.scss'],
@@ -6,10 +15,11 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
     '@nuxt/image',
     '@nuxtjs/google-fonts',
+    'nuxt-security',
   ],
   runtimeConfig: {
     public: {
-      strapiUrl: process.env.STRAPI_URL ?? 'http://localhost:1337/api',
+      strapiUrl,
       recaptchaSiteKey:
         process.env.RECAPTCHA_SITE_KEY ??
         '6Ld0QeYmAAAAAD1IoaQHoqvU7ucRUOwDEn_C0zaA',
@@ -44,12 +54,8 @@ export default defineNuxtConfig({
       '/': { redirect: '/home' },
       '/**': {
         headers: {
-          'X-Content-Type-Options': 'nosniff',
-          'X-Frame-Options': 'DENY',
-          'X-XSS-Protection': '1; mode=block',
-          'Referrer-Policy': 'strict-origin-when-cross-origin',
-          'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
           'Cache-Control': 'public, max-age=0, must-revalidate',
+          'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
         },
       },
       '/_nuxt/**': {
@@ -66,10 +72,56 @@ export default defineNuxtConfig({
       },
     },
   },
+  security: {
+    corsHandler: false,
+    removeLoggers: false,
+    headers: {
+      crossOriginEmbedderPolicy: false,
+      strictTransportSecurity: false,
+      xFrameOptions: 'DENY',
+      referrerPolicy: 'strict-origin-when-cross-origin',
+      permissionsPolicy: {
+        camera: [],
+        microphone: [],
+        geolocation: [],
+        'display-capture': false,
+        fullscreen: false,
+      },
+      xDNSPrefetchControl: false,
+      contentSecurityPolicy: {
+        'default-src': ["'self'"],
+        'script-src': [
+          "'self'",
+          'https://www.google.com/recaptcha/',
+          'https://www.gstatic.com/recaptcha/',
+        ],
+        'script-src-attr': ["'unsafe-hashes'", sha256(nuxtImageErrorHandler)],
+        'style-src': ["'self'", "'unsafe-inline'"],
+        'img-src': ["'self'", 'data:', `https://${imageHost}`],
+        'font-src': ["'self'"],
+        'connect-src': [
+          "'self'",
+          new URL(strapiUrl).origin,
+          'https://www.google.com/recaptcha/',
+        ],
+        'frame-src': [
+          'https://pfadiheime.ch',
+          'https://www.google.com/recaptcha/',
+          'https://recaptcha.google.com/recaptcha/',
+        ],
+        'frame-ancestors': ["'none'"],
+        'form-action': ["'self'"],
+        'base-uri': ["'none'"],
+        'object-src': ["'none'"],
+        'upgrade-insecure-requests': true,
+      },
+    },
+  },
+  $development: {
+    security: { headers: { contentSecurityPolicy: false } },
+  },
   image: {
-    domains: [
-      'nuenenen-strapi-aws-s3-images-bucket.s3.eu-central-1.amazonaws.com',
-    ],
+    domains: [imageHost],
     formats: ['webp', 'png'],
     quality: 85,
     densities: [1, 2],
@@ -82,8 +134,7 @@ export default defineNuxtConfig({
       xxl: 1536,
     },
     strapi: {
-      baseURL:
-        'https://nuenenen-strapi-aws-s3-images-bucket.s3.eu-central-1.amazonaws.com/',
+      baseURL: `https://${imageHost}/`,
     },
     presets: {
       avatar: {
@@ -112,7 +163,7 @@ export default defineNuxtConfig({
       Orbitron: [400, 500, 700],
     },
     display: 'swap',
-    preconnect: true,
+    preconnect: false,
     prefetch: true,
     download: true,
     inject: true,
@@ -120,18 +171,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'de' },
-      link: [
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        {
-          rel: 'preconnect',
-          href: 'https://fonts.gstatic.com',
-          crossorigin: '',
-        },
-        {
-          rel: 'dns-prefetch',
-          href: '//nuenenen-strapi-aws-s3-images-bucket.s3.eu-central-1.amazonaws.com',
-        },
-      ],
+      link: [{ rel: 'dns-prefetch', href: `//${imageHost}` }],
     },
   },
 })

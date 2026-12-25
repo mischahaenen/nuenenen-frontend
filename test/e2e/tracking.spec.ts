@@ -80,3 +80,16 @@ test('Kontakt loads reCAPTCHA once', async ({ page }) => {
     expect.stringMatching(/\/recaptcha\/api\.js\?render=[\w-]{20,}$/),
   ])
 })
+
+test('Kontakt loads reCAPTCHA after navigating from Home', async ({ page }) => {
+  const recaptchaRequests = recordRecaptchaRequests(page)
+
+  await visit(page, '/home')
+  await menuLink(page, 'Kontakt').click()
+  await expect(page).toHaveURL('/kontakt')
+  await page.waitForLoadState('networkidle')
+
+  expect(recaptchaRequests).toEqual([
+    expect.stringMatching(/\/recaptcha\/api\.js\?render=[\w-]{20,}$/),
+  ])
+})
