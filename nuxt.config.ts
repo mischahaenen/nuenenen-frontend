@@ -105,7 +105,7 @@ export default defineNuxtConfig({
           'https://www.google.com/recaptcha/',
         ],
         'frame-src': [
-          'https://pfadiheim.ch',
+          'https://pfadiheime.ch',
           'https://www.google.com/recaptcha/',
           'https://recaptcha.google.com/recaptcha/',
         ],
