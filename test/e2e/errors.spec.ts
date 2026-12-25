@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, test } from './fixtures'
+import { cmsOrigin, expect, test } from './fixtures'
 
 const expectError = async (page: Page, title: string) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
@@ -29,10 +29,27 @@ for (const path of [
   })
 }
 
-test('a CMS error shows the general error page', async ({ page }) => {
-  const response = await page.goto('/cms-fehler')
-  expect(response?.status()).toBe(503)
-  await expectError(page, 'Etwas ist schiefgelaufen')
-  await expect(page.getByRole('navigation')).toHaveCount(0)
-  await expectWayHome(page)
+test('the not-found page makes no CMS request', async ({ page }) => {
+  const cmsRequests: string[] = []
+  page.on('request', (request) => {
+    if (request.url().startsWith(cmsOrigin)) cmsRequests.push(request.url())
+  })
+  await page.goto('/gibt-es-nicht')
+  await expect(page).toHaveURL('/gibt-es-nicht')
+  await expectError(page, 'Seite nicht gefunden')
+  await expect(page.getByRole('contentinfo')).toBeVisible()
+  expect(cmsRequests).toEqual([])
+})
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('the not-found page is visible', async ({ page }) => {
+    const response = await page.goto('/gibt-es-nicht')
+    expect(response?.status()).toBe(404)
+    await expectError(page, 'Seite nicht gefunden')
+    await expect(
+      page.getByRole('link', { name: 'Zur Startseite' })
+    ).toBeVisible()
+  })
 })

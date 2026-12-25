@@ -17,19 +17,21 @@ Create a `.env` file with these variables:
 
 - `STRAPI_URL`: Strapi API, for example `http://localhost:1337/api`
 - `RECAPTCHA_SITE_KEY`: reCAPTCHA key for the contact form
-- `STRAPI_WEBHOOK_SECRET`: secret the Strapi webhook sends to `/api/revalidate`
-- `VERCEL_DEPLOY_HOOK_URL`: Vercel deploy hook that `/api/revalidate` calls
 
 ## Scripts
 
 | Script              | What it does                                               |
 | ------------------- | ---------------------------------------------------------- |
 | `npm run dev`       | Development server on `http://localhost:3000`              |
-| `npm run build`     | Production build; pages are prerendered from Strapi        |
-| `npm run start`     | Starts the built server                                    |
+| `npm run generate`  | Static build; every page is prerendered from Strapi        |
+| `npm run preview`   | Serves the static build on `http://localhost:3000`         |
 | `npm run lint`      | ESLint, Stylelint and Prettier                             |
 | `npm run typecheck` | Type check with `vue-tsc`                                  |
 | `npm test`          | Unit tests with Vitest                                     |
 | `npm run test:e2e`  | Playwright tests against a build that uses the fixture CMS |
 
 `npm run test:e2e` starts the fixture CMS in `test/fixtures` by itself and needs no `STRAPI_URL`. Install the browser once with `npx playwright install chromium`.
+
+## Publishing
+
+The site is static: Vercel serves only the files that `npm run generate` writes, and there is no server code. When content changes, the Strapi webhook calls the Vercel deploy hook, which starts a new build. If Strapi is unreachable or a link is broken, the build fails and the previous deployment stays online.

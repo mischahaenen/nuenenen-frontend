@@ -105,7 +105,11 @@ for (const [scheme, variant] of [
   test(`/home loads its own images in ${scheme} mode`, async ({ page }) => {
     const failedImages: string[] = []
     page.on('response', (response) => {
-      if (response.url().includes('/_ipx/') && response.status() !== 200) {
+      const request = response.request()
+      const isOwnImage =
+        request.resourceType() === 'image' &&
+        new URL(request.url()).hostname === 'localhost'
+      if (isOwnImage && response.status() !== 200) {
         failedImages.push(response.url())
       }
     })

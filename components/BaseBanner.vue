@@ -51,23 +51,23 @@
       />
     </section>
     <ClientOnly>
-      <NuxtImg
+      <img
         class="woods full-width"
         :src="rocketLaunchSvg"
         loading="lazy"
         width="1920"
         height="400"
         alt="Scout camp illustration with tents and campfire"
-      ></NuxtImg>
+      />
       <template #fallback>
-        <NuxtImg
+        <img
           class="woods full-width"
-          src="svg/rocket_launch_white.svg"
+          src="/svg/rocket_launch_white.svg"
           loading="lazy"
           width="1920"
           height="400"
           alt="Illustration eines Pfadfinderlagers mit zwei Zelten, einer Feuerstelle mit brennendem Lagerfeuer, einem Holzpodest in der Mitte, Baumstämmen, einer Fahne und dem schweizerischen Pfadfinderlogo, das über dem Podest schwebt. Im Hintergrund sind Hügel, fliegende Vögel und eine rosa Farbpalette zu sehen.“"
-        ></NuxtImg>
+        />
       </template>
     </ClientOnly>
   </div>
@@ -92,8 +92,8 @@ const rocketLaunchSvg = computed(() => {
       : colorMode.value
 
   return resolvedMode === 'dark'
-    ? 'svg/rocket_launch_dark.svg'
-    : 'svg/rocket_launch_white.svg'
+    ? '/svg/rocket_launch_dark.svg'
+    : '/svg/rocket_launch_white.svg'
 })
 
 const scrollToHash = (e: MouseEvent, hash?: string | null) => {

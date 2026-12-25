@@ -41,6 +41,14 @@ test('browsing never queries the CMS', async ({ page }) => {
   expect(cmsRequests).toEqual([])
 })
 
+test('/ leads to /home', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveURL('/home')
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Willkommen bei Home' })
+  ).toBeVisible()
+})
+
 test('every CMS URL is prerendered', () => {
   expect(cmsRoutes).toContain('/haddock')
   for (const route of cmsRoutes) {
