@@ -28,8 +28,8 @@ export default defineNuxtConfig({
     analyze: process.env.ANALYZE === 'true',
   },
   experimental: {
-    payloadExtraction: false,
     treeshakeClientOnly: true,
+    sharedPrerenderData: true,
   },
   nitro: {
     prerender: {

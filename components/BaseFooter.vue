@@ -1,13 +1,23 @@
 <template>
   <footer v-if="footer">
-    <NuxtImg
-      class="full-width"
-      :src="`svg/gantrisch_${
-        colorMode.value === 'dark' ? 'dark' : 'white'
-      }.svg`"
-      :alt="`Berge in ${colorMode.value === 'dark' ? 'Dunkel' : 'Hell'}`"
-      loading="lazy"
-    ></NuxtImg>
+    <ClientOnly>
+      <NuxtImg
+        class="full-width"
+        :src="`svg/gantrisch_${
+          colorMode.value === 'dark' ? 'dark' : 'white'
+        }.svg`"
+        :alt="`Berge in ${colorMode.value === 'dark' ? 'Dunkel' : 'Hell'}`"
+        loading="lazy"
+      ></NuxtImg>
+      <template #fallback>
+        <NuxtImg
+          class="full-width"
+          src="svg/gantrisch_white.svg"
+          alt="Berge in Hell"
+          loading="lazy"
+        ></NuxtImg>
+      </template>
+    </ClientOnly>
     <div class="footer-content">
       <div>
         <h2>{{ footer.data.Title }}</h2>
@@ -21,7 +31,9 @@
         </ul>
       </div>
       <div>
-        <h2>{{ modeHeader }}</h2>
+        <ClientOnly fallback-tag="h2" fallback="Dunkel-Modus gefällig?">
+          <h2>{{ modeHeader }}</h2>
+        </ClientOnly>
         <BaseColorSwitch></BaseColorSwitch>
       </div>
       <div>
@@ -79,13 +91,21 @@
   </footer>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useFooterApi } from '~/composables/api/modules/footer'
 
 const { getFooter } = useFooterApi()
 const colorMode = useColorMode()
-const footerRes = await getFooter()
-const footer = footerRes || null
+const { data: footer, error } = await useAsyncData('footer', () => getFooter())
+
+if (error.value) {
+  throw createError({
+    statusCode: 503,
+    statusMessage: 'CMS unavailable',
+    fatal: true,
+  })
+}
+
 const modeHeader = computed(() => {
   return colorMode.value === 'dark'
     ? 'Hell-Modus gefällig?'

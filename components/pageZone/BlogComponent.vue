@@ -22,7 +22,7 @@
         class="btn btn-primary"
         :aria-pressed="activeButton === 'all'"
         aria-label="Alle Posts anzeigen"
-        @click="getPosts()"
+        @click="activeButton = 'all'"
       >
         Alle
       </button>
@@ -32,7 +32,7 @@
         class="btn btn-primary"
         :aria-pressed="activeButton === step.Name"
         :aria-label="`Posts für die ${step.Name} anzeigen`"
-        @click="getPostsByStep(step.Name)"
+        @click="activeButton = step.Name"
       >
         {{ step.Name }}
       </button>
@@ -80,14 +80,12 @@
 </template>
 
 <script lang="ts" setup>
-import { defineProps } from 'vue'
 import { useBlogApi } from '~/composables/api/modules/blog'
 import { useStepsApi } from '~/composables/api/modules/steps'
 import type { BlogZone } from '~/types/pageZone'
-import type { Post } from '~/types/post'
 import type { Step } from '~/types/step'
 
-const { getBlogPosts, getBlogPostsByStep } = useBlogApi()
+const { getBlogPosts } = useBlogApi()
 const { getStepNames } = useStepsApi()
 
 const props = defineProps<{
@@ -112,7 +110,13 @@ const { data: stepsData } = await useAsyncData('blog-steps', () =>
 
 const activeButton = ref<string>('all')
 
-const posts = ref<Post[]>(postsData.value?.data?.filter((p) => !!p.slug) ?? [])
+const posts = computed(() =>
+  (postsData.value?.data ?? []).filter(
+    (post) =>
+      !!post.slug &&
+      (activeButton.value === 'all' || post.step?.Name === activeButton.value)
+  )
+)
 
 const steps = computed<Step[]>(() =>
   (stepsData.value?.data ?? [])
@@ -123,17 +127,6 @@ const steps = computed<Step[]>(() =>
         STEP_ORDER.indexOf(b.Slug?.toLowerCase())
     )
 )
-
-const getPostsByStep = async (step: string) => {
-  const res = await getBlogPostsByStep(step)
-  posts.value = res.data.filter((post) => !!post.slug)
-  activeButton.value = step
-}
-
-const getPosts = () => {
-  posts.value = postsData.value?.data?.filter((p) => !!p.slug) ?? []
-  activeButton.value = 'all'
-}
 </script>
 <style scoped lang="scss">
 .post-grid.wrapper {

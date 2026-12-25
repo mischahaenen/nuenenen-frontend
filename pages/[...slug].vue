@@ -103,14 +103,6 @@ if (!(isStepRoute.value ? stepEntry.value : pageEntry.value)) {
   })
 }
 
-watch(fullSlug, async () => {
-  if (isStepRoute.value) {
-    await refreshNuxtData(`step-${stepSlug.value}`)
-  } else {
-    await refreshNuxtData(`page-${fullSlug.value}`)
-  }
-})
-
 const componentMap = {
   'pages.image': PageZoneImageComponent,
   'pages.section': PageZoneSectionComponent,

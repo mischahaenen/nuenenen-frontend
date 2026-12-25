@@ -60,6 +60,15 @@ test('the blog filters posts by Stufe', async ({ page }) => {
   await expectPosts(page, allPosts)
 })
 
+test('the filter shows the chosen Stufe after quick clicks', async ({
+  page,
+}) => {
+  await page.goto('/home#Blog')
+  await page.getByRole('button', { name: 'Pfadistufe' }).click()
+  await page.getByRole('button', { name: 'Wolfsstufe' }).click()
+  await expectPosts(page, ['Waldtag der Wölfe'])
+})
+
 test('the chosen filter is announced as pressed', async ({ page }) => {
   await page.goto('/home#Blog')
   const filters = (pressed: boolean) =>

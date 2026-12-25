@@ -93,4 +93,4 @@ jobs:
             echo "The build succeeded without a CMS"
             exit 1
           fi
-          grep -F '[503]' build.log || { cat build.log; exit 1; }
+          grep -F 'CMS unavailable' build.log || { cat build.log; exit 1; }

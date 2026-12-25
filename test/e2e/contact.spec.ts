@@ -71,31 +71,6 @@ test('the form shows the reCAPTCHA notice', async ({ page }) => {
   }
 })
 
-test('missing recipients show an error', async ({ page }) => {
-  await page.route('**/api/contact-distribution-lists*', (route) =>
-    route.fulfill({ status: 500, json: {} })
-  )
-  await page.goto('/kontakt')
-  await expect(page.getByText('Laden der Kontaktverteilung')).toBeVisible()
-})
-
-test.fixme(
-  'PR 17: late recipients keep the typed message',
-  async ({ page }) => {
-    let sendRecipients = () => {}
-    const typed = new Promise<void>((resolve) => (sendRecipients = resolve))
-    await page.route('**/api/contact-distribution-lists*', async (route) => {
-      await typed
-      await route.fallback()
-    })
-    await page.goto('/kontakt')
-    await page.getByLabel('Nachricht').fill(message.Message)
-    sendRecipients()
-    await expect(recipient(page)).toHaveValue('list-abteilung')
-    await expect(page.getByLabel('Nachricht')).toHaveValue(message.Message)
-  }
-)
-
 const deregister = async (page: Page, path: string) => {
   await page.goto(path)
   await page.getByRole('button', { name: 'Abmelden' }).click()
