@@ -4,9 +4,9 @@ import type { ContactSenderResponse } from '~/types/contact-sender'
 export const useContactApi = () => {
   const createContactEntry = async (
     token: string | undefined,
-    formData: any
+    formData: Record<string, string | number>,
   ) => {
-    return await fetchFromApi<any>('contacts', {
+    return await fetchFromApi<unknown>('contacts', {
       method: 'POST',
       retry: 0,
       body: {
@@ -23,7 +23,7 @@ export const useContactApi = () => {
 
   const getContactDistributionList = async () => {
     return await fetchFromApi<ContactSenderResponse>(
-      `contact-distribution-lists?${createQuery({ fields: ['Name'] })}`
+      `contact-distribution-lists?${createQuery({ fields: ['Name'] })}`,
     )
   }
 

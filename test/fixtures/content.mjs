@@ -118,7 +118,7 @@ const pages = [
       }),
       zone('blog', 'Neuigkeiten', { Description: text('Aus den Stufen') }),
     ],
-    { ActionButtonName: 'Zum Blog', ActionButtonLink: '#Blog' }
+    { ActionButtonName: 'Zum Blog', ActionButtonLink: '#Blog' },
   ),
   page(
     'Abteilung',
@@ -131,7 +131,7 @@ const pages = [
       }),
       zone('group', 'Abteilungsleitung', { leaders: [] }),
     ],
-    { ShowSectionsInMenu: true }
+    { ShowSectionsInMenu: true },
   ),
   page('Aktivitäten', 'infos', [
     zone('steps', 'Infos der Stufen', { steps: infos }),
@@ -150,7 +150,7 @@ const pages = [
     {
       ActionButtonName: 'Heim reservieren',
       ActionButtonLink: 'https://reservation.example.org/',
-    }
+    },
   ),
   page(
     'Mitmachen',
@@ -162,7 +162,7 @@ const pages = [
       }),
       zone('document', 'Ohne Unterlagen', { files: null }),
     ],
-    { ActionButtonName: 'Schreib uns', ActionButtonLink: '/kontakt' }
+    { ActionButtonName: 'Schreib uns', ActionButtonLink: '/kontakt' },
   ),
   page('Kontakt', 'kontakt', [
     zone('contact', 'Nachricht schreiben', {
@@ -208,6 +208,6 @@ export const collections = {
         documentId: `list-${Name.toLowerCase()}`,
         Name,
         Email: `${Name.toLowerCase()}@example.org`,
-      })
+      }),
   ),
 }

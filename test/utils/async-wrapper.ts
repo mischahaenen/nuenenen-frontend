@@ -2,16 +2,26 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { defineComponent, ref } from 'vue'
 import { vi } from 'vitest'
 import type { Component } from 'vue'
+import type { MountingOptions } from '@vue/test-utils'
+
+type AsyncWrapperOptions = {
+  asyncData?: { data?: unknown; error?: unknown }
+  route?: unknown
+  props?: Record<string, unknown>
+  global?: MountingOptions<unknown>['global']
+}
+
+type AsyncDataOptions = { transform?: (input: { data: unknown }) => unknown }
 
 export async function createAsyncWrapper(
   component: Component,
-  options: any = {}
+  options: AsyncWrapperOptions = {},
 ) {
-  ;(globalThis as any).useAsyncData = vi
-    .fn()
-    .mockImplementation((_key: string, _fn: any, opts: any) => {
+  vi.stubGlobal(
+    'useAsyncData',
+    vi.fn((_key: string, _fn: unknown, opts?: AsyncDataOptions) => {
       const rawData = options.asyncData?.data ?? null
-      let data = rawData
+      let data: unknown = rawData
       if (opts?.transform && rawData !== null) {
         data = opts.transform({ data: rawData })
       }
@@ -21,10 +31,14 @@ export async function createAsyncWrapper(
         pending: ref(false),
         refresh: vi.fn(),
       })
-    })
+    }),
+  )
 
   if (options.route) {
-    ;(globalThis as any).useRoute = vi.fn(() => options.route)
+    vi.stubGlobal(
+      'useRoute',
+      vi.fn(() => options.route),
+    )
   }
 
   const Wrapper = defineComponent({

@@ -99,7 +99,7 @@ test('shows default logo when no image is provided', () => {
   const imgs = wrapper.findAllComponents({ name: 'NuxtImg' })
   expect(imgs.length).toBeGreaterThan(0)
   const logoImg = imgs.find((i) =>
-    (i.props('src') as string)?.includes('nuenenen_logo')
+    (i.props('src') as string)?.includes('nuenenen_logo'),
   )
   expect(logoImg).toBeTruthy()
 })
@@ -144,7 +144,7 @@ test('shows custom-background-image class when image is provided', () => {
   const wrapper = createWrapper()
   const imgs = wrapper.findAllComponents({ name: 'NuxtImg' })
   const customImg = imgs.find((i) =>
-    (i.props('src') as string)?.includes('test-hash')
+    (i.props('src') as string)?.includes('test-hash'),
   )
   expect(customImg).toBeTruthy()
 })

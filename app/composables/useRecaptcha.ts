@@ -35,7 +35,7 @@ export const useRecaptcha = () => {
 
   onMounted(() => {
     scriptSettled ??= loadScript(
-      `https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`
+      `https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`,
     )
   })
 

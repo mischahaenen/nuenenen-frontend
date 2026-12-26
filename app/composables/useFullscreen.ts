@@ -3,7 +3,7 @@ import { nextTick, onUnmounted, ref, type Ref } from 'vue'
 export function useFullscreen(
   isAutoplayActive: Ref<boolean>,
   startAutoplay: () => void,
-  stopAutoplay: () => void
+  stopAutoplay: () => void,
 ) {
   const isFullscreen = ref(false)
   const autoplayWasPaused = ref(false)
@@ -30,7 +30,7 @@ export function useFullscreen(
     nextTick(() => {
       // Focus the close button initially
       const closeButton = document.querySelector(
-        '.fullscreen-close'
+        '.fullscreen-close',
       ) as HTMLElement
       if (closeButton) {
         closeButton.focus()
@@ -59,7 +59,7 @@ export function useFullscreen(
       } else {
         // Fallback: focus the current slide image
         const currentSlideImage = document.querySelector(
-          '.slide.active .slide-image'
+          '.slide.active .slide-image',
         ) as HTMLElement
         if (currentSlideImage) {
           currentSlideImage.focus()

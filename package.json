@@ -8,12 +8,9 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "node test/fixtures/static-site.mjs",
-    "lint:js": "eslint --ext \".js,.ts,.vue\" --ignore-path .gitignore .",
-    "lint:style": "stylelint \"**/*.{css,scss,sass,html,vue}\" --ignore-path .gitignore",
-    "lint:prettier": "prettier --check .",
-    "lint": "npm run lint:js && npm run lint:style && npm run lint:prettier",
-    "lintfix": "prettier --write --list-different . && npm run lint:js -- --fix && npm run lint:style -- --fix",
-    "prepare": "husky install",
+    "lint": "eslint . && prettier --check .",
+    "lint:fix": "eslint . --fix && prettier --write .",
+    "prepare": "husky",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -23,9 +20,11 @@
     "typecheck": "nuxt prepare && vue-tsc -b --noEmit"
   },
   "lint-staged": {
-    "*.{js,ts,vue}": "eslint --cache",
-    "*.{css,scss,sass,html,vue}": "stylelint",
-    "*.**": "prettier --check --ignore-unknown"
+    "*.{js,mjs,ts,vue}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "!(*.{js,mjs,ts,vue})": "prettier --write --ignore-unknown"
   },
   "dependencies": {
     "@pinia/nuxt": "^0.9.0",
@@ -40,35 +39,26 @@
     "vue-strapi-blocks-renderer": "^0.2.2"
   },
   "devDependencies": {
-    "@commitlint/cli": "^17.8.1",
-    "@commitlint/config-conventional": "^17.8.1",
+    "@nuxt/eslint": "^1.17.0",
     "@nuxt/image": "^2.2.1",
     "@nuxtjs/color-mode": "^4.2.0",
-    "@nuxtjs/eslint-config-typescript": "^12.1.0",
     "@nuxtjs/google-fonts": "^3.2.0",
     "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@types/node": "^18.19.130",
-    "@typescript-eslint/eslint-plugin": "^5.62.0",
-    "@typescript-eslint/parser": "^5.62.0",
     "@vitejs/plugin-vue": "^5.2.4",
     "@vitest/coverage-v8": "^2.1.9",
     "@vue/test-utils": "~2.5.1",
-    "eslint": "^8.57.1",
-    "eslint-config-prettier": "^8.10.2",
-    "eslint-plugin-nuxt": "^4.0.0",
-    "eslint-plugin-vue": "^9.33.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "happy-dom": "^15.11.7",
-    "husky": "^8.0.3",
-    "lint-staged": "^13.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "nuxt-security": "~2.7.0",
-    "postcss-html": "^1.8.1",
-    "prettier": "^2.8.8",
+    "prettier": "^3.10.3",
     "sass": "^1.109.0",
-    "stylelint": "^16.26.1",
     "typescript": "^5.9.3",
     "vitest": "^2.1.9",
-    "vue-eslint-parser": "^9.4.3",
     "vue-tsc": "^3.4.3"
   }
 }

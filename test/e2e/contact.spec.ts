@@ -56,7 +56,7 @@ test('the form shows the reCAPTCHA notice', async ({ page }) => {
   await page.goto('/kontakt')
   const form = page.locator('form')
   await expect(
-    form.getByText('Diese Seite ist durch reCAPTCHA geschützt.')
+    form.getByText('Diese Seite ist durch reCAPTCHA geschützt.'),
   ).toBeVisible()
   for (const { name, href } of [
     {
@@ -83,5 +83,4 @@ test('Abmelden on a Stufe prefills the form', ({ page }) =>
   deregister(page, '/abteilung/pfadistufe'))
 
 test.fixme('PR 17: Abmelden on an Infos page prefills the form', ({ page }) =>
-  deregister(page, '/abteilung/pfadistufeinfos')
-)
+  deregister(page, '/abteilung/pfadistufeinfos'))

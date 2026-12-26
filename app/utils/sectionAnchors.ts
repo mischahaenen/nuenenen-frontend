@@ -17,7 +17,7 @@ export const slugifyTitle = (title: string): string =>
     .replace(/^-+|-+$/g, '')
 
 export const getSectionAnchors = (
-  zones: AnchorZone[] | null | undefined
+  zones: AnchorZone[] | null | undefined,
 ): (string | null)[] => {
   const used = new Set<string>()
 
@@ -42,7 +42,7 @@ export const getSectionAnchors = (
 export type MenuSection = { title: string; anchor: string }
 
 export const getMenuSections = (
-  zones: AnchorZone[] | null | undefined
+  zones: AnchorZone[] | null | undefined,
 ): MenuSection[] => {
   const anchors = getSectionAnchors(zones)
   return (zones ?? []).flatMap((zone, i) => {

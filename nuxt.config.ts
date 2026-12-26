@@ -11,6 +11,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-25',
   css: ['@/assets/css/main.scss'],
   modules: [
+    '@nuxt/eslint',
     '@pinia/nuxt',
     '@nuxtjs/color-mode',
     '@nuxt/image',

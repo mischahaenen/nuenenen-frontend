@@ -24,7 +24,9 @@ const fetchList = async (url: string, endpoint: string): Promise<CmsList> => {
       return (await response.json()) as CmsList
     } catch (error) {
       if (attempt === attempts) {
-        throw new Error(`CMS unavailable: ${endpoint} (${error})`)
+        throw new Error(`CMS unavailable: ${endpoint} (${error})`, {
+          cause: error,
+        })
       }
       await wait(retryDelay)
     }
@@ -33,14 +35,14 @@ const fetchList = async (url: string, endpoint: string): Promise<CmsList> => {
 
 const listRoutes = async (
   baseUrl: string,
-  { endpoint, field, prefix }: (typeof collections)[number]
+  { endpoint, field, prefix }: (typeof collections)[number],
 ) => {
   const routes: string[] = []
   for (let page = 1, pageCount = 1; page <= pageCount; page++) {
     const query = `fields[0]=${field}&pagination[page]=${page}&pagination[pageSize]=100`
     const list = await fetchList(
       `${baseUrl}/api/${endpoint}?${query}`,
-      endpoint
+      endpoint,
     )
     pageCount = list.meta?.pagination?.pageCount ?? 1
     for (const entry of list.data) {
@@ -54,7 +56,7 @@ const listRoutes = async (
 export const listCmsRoutes = async (baseUrl: string) =>
   (
     await Promise.all(
-      collections.map((collection) => listRoutes(baseUrl, collection))
+      collections.map((collection) => listRoutes(baseUrl, collection)),
     )
   ).flat()
 
