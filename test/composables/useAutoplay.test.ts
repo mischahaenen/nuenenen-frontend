@@ -2,10 +2,10 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { useAutoplay } from '~/composables/useAutoplay'
 import type { Image } from '~/types/image'
 
-const mockImages: Image[] = [
+const mockImages = [
   { id: 1, name: 'img1.jpg', hash: 'hash1', ext: '.jpg' },
   { id: 2, name: 'img2.jpg', hash: 'hash2', ext: '.jpg' },
-] as any
+] as Image[]
 
 describe('useAutoplay', () => {
   let goToNext: ReturnType<typeof vi.fn>

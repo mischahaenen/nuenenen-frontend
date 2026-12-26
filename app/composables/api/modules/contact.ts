@@ -4,9 +4,9 @@ import type { ContactSenderResponse } from '~/types/contact-sender'
 export const useContactApi = () => {
   const createContactEntry = async (
     token: string | undefined,
-    formData: any
+    formData: Record<string, string | number>
   ) => {
-    return await fetchFromApi<any>('contacts', {
+    return await fetchFromApi<unknown>('contacts', {
       method: 'POST',
       retry: 0,
       body: {

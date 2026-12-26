@@ -133,7 +133,11 @@ const getNavAriaLabel = (direction: 'prev' | 'next') => {
 }
 
 const handleNavigation = (direction: 'prev' | 'next') => {
-  direction === 'prev' ? goToPrevious() : goToNext()
+  if (direction === 'prev') {
+    goToPrevious()
+  } else {
+    goToNext()
+  }
 }
 
 onMounted(() => {

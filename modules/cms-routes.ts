@@ -24,7 +24,9 @@ const fetchList = async (url: string, endpoint: string): Promise<CmsList> => {
       return (await response.json()) as CmsList
     } catch (error) {
       if (attempt === attempts) {
-        throw new Error(`CMS unavailable: ${endpoint} (${error})`)
+        throw new Error(`CMS unavailable: ${endpoint} (${error})`, {
+          cause: error,
+        })
       }
       await wait(retryDelay)
     }

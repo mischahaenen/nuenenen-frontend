@@ -142,7 +142,7 @@ const getProps = (
   anchors: (string | null)[]
 ) => {
   return {
-    zone: zone as any,
+    zone: zone as never,
     index: index + 1,
     ...(anchors[index] ? { id: anchors[index] } : {}),
   }

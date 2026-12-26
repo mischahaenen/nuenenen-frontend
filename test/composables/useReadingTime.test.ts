@@ -6,8 +6,8 @@ describe('useReadingTime', () => {
 
   describe('calculateBlocksReadingTime', () => {
     it('returns 1 for null/undefined content', () => {
-      expect(calculateBlocksReadingTime(null as any)).toBe(1)
-      expect(calculateBlocksReadingTime(undefined as any)).toBe(1)
+      expect(calculateBlocksReadingTime(null as never)).toBe(1)
+      expect(calculateBlocksReadingTime(undefined as never)).toBe(1)
     })
 
     it('returns 1 for empty string', () => {
@@ -40,22 +40,22 @@ describe('useReadingTime', () => {
           type: 'paragraph',
           children: [{ type: 'text', text: Array(200).fill('word').join(' ') }],
         },
-      ] as any
+      ] as never
       expect(calculateBlocksReadingTime(content)).toBe(1)
     })
 
     it('returns minimum 1 for very short content', () => {
       const content = [
         { type: 'paragraph', children: [{ type: 'text', text: 'Hi' }] },
-      ] as any
+      ] as never
       expect(calculateBlocksReadingTime(content)).toBe(1)
     })
   })
 
   describe('extractTextFromBlocks', () => {
     it('returns empty string for null/undefined', () => {
-      expect(extractTextFromBlocks(null as any)).toBe('')
-      expect(extractTextFromBlocks(undefined as any)).toBe('')
+      expect(extractTextFromBlocks(null as never)).toBe('')
+      expect(extractTextFromBlocks(undefined as never)).toBe('')
     })
 
     it('extracts text from paragraph blocks', () => {
@@ -67,7 +67,7 @@ describe('useReadingTime', () => {
             { type: 'text', text: 'world' },
           ],
         },
-      ] as any
+      ] as never
       expect(extractTextFromBlocks(blocks)).toContain('Hello')
       expect(extractTextFromBlocks(blocks)).toContain('world')
     })
@@ -78,7 +78,7 @@ describe('useReadingTime', () => {
           type: 'heading',
           children: [{ type: 'text', text: 'My Heading' }],
         },
-      ] as any
+      ] as never
       expect(extractTextFromBlocks(blocks)).toContain('My Heading')
     })
 
@@ -91,14 +91,14 @@ describe('useReadingTime', () => {
             { children: [{ type: 'text', text: 'Item two' }] },
           ],
         },
-      ] as any
+      ] as never
       const result = extractTextFromBlocks(blocks)
       expect(result).toContain('Item one')
       expect(result).toContain('Item two')
     })
 
     it('returns empty string for image blocks', () => {
-      const blocks = [{ type: 'image', url: 'test.jpg' }] as any
+      const blocks = [{ type: 'image', url: 'test.jpg' }] as never
       expect(extractTextFromBlocks(blocks).trim()).toBe('')
     })
 
@@ -108,7 +108,7 @@ describe('useReadingTime', () => {
           type: 'code',
           children: [{ type: 'text', text: 'const x = 1' }],
         },
-      ] as any
+      ] as never
       expect(extractTextFromBlocks(blocks)).toContain('const x = 1')
     })
   })
