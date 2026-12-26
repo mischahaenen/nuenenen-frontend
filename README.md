@@ -1,10 +1,10 @@
 # Pfadi Nünenen frontend
 
-The website of Pfadi Nünenen, built with Nuxt 3. Content comes from Strapi, and the site is hosted on Vercel.
+The website of Pfadi Nünenen, built with Nuxt 4. Content comes from Strapi, and the site is hosted on Vercel.
 
 ## Requirements
 
-- Node 22
+- Node 26 (see `.nvmrc`)
 - npm 11
 
 ## Setup

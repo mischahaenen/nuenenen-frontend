@@ -8,7 +8,9 @@ const imageHost =
   'nuenenen-strapi-aws-s3-images-bucket.s3.eu-central-1.amazonaws.com'
 
 export default defineNuxtConfig({
-  compatibilityDate: '2025-05-15',
+  srcDir: '.',
+  dir: { app: 'app' },
+  compatibilityDate: '2026-12-25',
   css: ['@/assets/css/main.scss'],
   modules: [
     '@pinia/nuxt',
@@ -25,19 +27,18 @@ export default defineNuxtConfig({
         '6Ld0QeYmAAAAAD1IoaQHoqvU7ucRUOwDEn_C0zaA',
     },
   },
-  imports: {
-    autoImport: true,
-  },
   typescript: {
     strict: true,
-    typeCheck: false,
+    tsConfig: {
+      compilerOptions: {
+        noImplicitReturns: true,
+        noFallthroughCasesInSwitch: true,
+      },
+    },
   },
   build: {
     analyze: process.env.ANALYZE === 'true',
-  },
-  experimental: {
-    treeshakeClientOnly: true,
-    sharedPrerenderData: true,
+    transpile: ['@vercel/speed-insights'],
   },
   nitro: {
     prerender: {
@@ -122,7 +123,6 @@ export default defineNuxtConfig({
   },
   image: {
     domains: [imageHost],
-    formats: ['webp', 'png'],
     quality: 85,
     densities: [1, 2],
     screens: {
@@ -153,6 +153,9 @@ export default defineNuxtConfig({
         },
       },
     },
+  },
+  colorMode: {
+    classSuffix: '-mode',
   },
   devtools: {
     enabled: true,

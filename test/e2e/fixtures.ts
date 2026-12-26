@@ -8,7 +8,6 @@ import {
 
 declare global {
   interface Window {
-    useNuxtApp?: () => { isHydrating?: boolean }
     reportCspViolation?: (violation: string) => void
   }
 }
