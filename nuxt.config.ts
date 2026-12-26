@@ -8,8 +8,6 @@ const imageHost =
   'nuenenen-strapi-aws-s3-images-bucket.s3.eu-central-1.amazonaws.com'
 
 export default defineNuxtConfig({
-  srcDir: '.',
-  dir: { app: 'app' },
   compatibilityDate: '2026-12-25',
   css: ['@/assets/css/main.scss'],
   modules: [
@@ -30,6 +28,7 @@ export default defineNuxtConfig({
   typescript: {
     strict: true,
     tsConfig: {
+      include: ['../test/**/*'],
       compilerOptions: {
         noImplicitReturns: true,
         noFallthroughCasesInSwitch: true,
