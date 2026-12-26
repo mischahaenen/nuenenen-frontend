@@ -67,7 +67,7 @@ const fullSlug = computed(() => {
 const segments = computed(() => [route.params.slug].flat())
 
 const isStepRoute = computed(
-  () => segments.value[0] === 'abteilung' && segments.value.length === 2
+  () => segments.value[0] === 'abteilung' && segments.value.length === 2,
 )
 
 const stepSlug = computed(() => (isStepRoute.value && segments.value[1]) || '')
@@ -75,13 +75,13 @@ const stepSlug = computed(() => (isStepRoute.value && segments.value[1]) || '')
 const { data: page, error: pageError } = await useAsyncData(
   `page-${fullSlug.value}`,
   async () => (isStepRoute.value ? null : await getPage(fullSlug.value)),
-  { server: !isStepRoute.value }
+  { server: !isStepRoute.value },
 )
 
 const { data: step, error: stepError } = await useAsyncData(
   `step-${stepSlug.value}`,
   async () => (isStepRoute.value ? await getStep(stepSlug.value) : null),
-  { server: isStepRoute.value }
+  { server: isStepRoute.value },
 )
 
 if (pageError.value || stepError.value) {
@@ -139,7 +139,7 @@ const stepAnchors = computed(() => getSectionAnchors(stepEntry.value?.pageZone))
 const getProps = (
   zone: PageZoneItem,
   index: number,
-  anchors: (string | null)[]
+  anchors: (string | null)[],
 ) => {
   return {
     zone: zone as never,

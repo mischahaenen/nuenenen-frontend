@@ -55,7 +55,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "nuxt-security": "~2.7.0",
-    "prettier": "^2.8.8",
+    "prettier": "^3.10.3",
     "sass": "^1.109.0",
     "typescript": "^5.9.3",
     "vitest": "^2.1.9",

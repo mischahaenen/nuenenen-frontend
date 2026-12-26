@@ -100,7 +100,7 @@ const readingTime = computed(() => {
 })
 
 const timeUnit = computed(() =>
-  readingTime.value === 1 ? 'Minute' : 'Minuten'
+  readingTime.value === 1 ? 'Minute' : 'Minuten',
 )
 
 const cardClasses = computed(() => ({
@@ -112,7 +112,7 @@ const cardClasses = computed(() => ({
 const imageSizes = computed(() =>
   isFirst.value
     ? '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px'
-    : '(max-width: 768px) 100vw, 350px'
+    : '(max-width: 768px) 100vw, 350px',
 )
 </script>
 
@@ -137,13 +137,15 @@ const imageSizes = computed(() =>
   background: var(--color-white);
   border-radius: var(--border-radius);
   overflow: hidden;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
       0 10px 10px -5px rgba(0, 0, 0, 0.04);
 
     .card-image {
@@ -278,11 +280,13 @@ const imageSizes = computed(() =>
 
 .dark-mode .card {
   background: var(--color-primary-800);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4),
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.4),
     0 2px 4px -1px rgba(0, 0, 0, 0.3);
 
   &:hover {
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6),
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.6),
       0 10px 10px -5px rgba(0, 0, 0, 0.4);
   }
 

@@ -21,7 +21,7 @@ export const fetchOptions = {
 
 export const fetchFromApi = async <T>(
   endpoint: string,
-  options: FetchOptions = {}
+  options: FetchOptions = {},
 ): Promise<T> => {
   try {
     const BASE_URL = getBaseUrl()
@@ -38,7 +38,7 @@ export const fetchFromApi = async <T>(
         console.error(
           `Response error for ${endpoint}:`,
           response.status,
-          response.statusText
+          response.statusText,
         )
       },
     })

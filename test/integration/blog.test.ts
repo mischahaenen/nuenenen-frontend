@@ -71,7 +71,7 @@ test('renders SliderComponent with images', async () => {
 test('renders RichTextComponent with content', async () => {
   const wrapper = await createWrapper()
   expect(wrapper.findComponent({ name: 'RichTextComponent' }).exists()).toBe(
-    true
+    true,
   )
 })
 
@@ -87,7 +87,7 @@ test('renders article content', async () => {
   expect(wrapper.find('article').exists()).toBe(true)
   expect(wrapper.find('h1').exists()).toBe(true)
   expect(wrapper.findComponent({ name: 'RichTextComponent' }).exists()).toBe(
-    true
+    true,
   )
 })
 

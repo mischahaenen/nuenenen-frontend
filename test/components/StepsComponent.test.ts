@@ -62,7 +62,7 @@ const createWrapper = async (props = {}) => {
           },
         },
       },
-    }
+    },
   )
 
   // Wait for async setup and all promises to resolve
@@ -166,7 +166,7 @@ test('has correct section structure', async () => {
   // Check that all main elements are present
   expect(wrapper.findComponent({ name: 'TitleComponent' }).exists()).toBe(true)
   expect(wrapper.findComponent({ name: 'RichTextComponent' }).exists()).toBe(
-    true
+    true,
   )
   expect(wrapper.find('.step-grid').exists()).toBe(true)
 })

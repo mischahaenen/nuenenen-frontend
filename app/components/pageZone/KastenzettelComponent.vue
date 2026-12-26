@@ -53,14 +53,14 @@
                 <b>{{
                   format(
                     parse(props.zone.StartTime, 'HH:mm:ss', new Date()),
-                    'HH:mm'
+                    'HH:mm',
                   )
                 }}</b>
                 bis
                 <b>{{
                   format(
                     parse(props.zone.EndTime, 'HH:mm:ss', new Date()),
-                    'HH:mm'
+                    'HH:mm',
                   )
                 }}</b>
                 Uhr
@@ -75,7 +75,7 @@
                 <b>{{
                   format(
                     parse(props.zone.StartTime, 'HH:mm:ss', new Date()),
-                    'HH:mm'
+                    'HH:mm',
                   )
                 }}</b>
                 Uhr bis
@@ -88,7 +88,7 @@
                 <b>{{
                   format(
                     parse(props.zone.EndTime, 'HH:mm:ss', new Date()),
-                    'HH:mm'
+                    'HH:mm',
                   )
                 }}</b>
                 Uhr

@@ -15,7 +15,7 @@ type AsyncDataOptions = { transform?: (input: { data: unknown }) => unknown }
 
 export async function createAsyncWrapper(
   component: Component,
-  options: AsyncWrapperOptions = {}
+  options: AsyncWrapperOptions = {},
 ) {
   vi.stubGlobal(
     'useAsyncData',
@@ -31,13 +31,13 @@ export async function createAsyncWrapper(
         pending: ref(false),
         refresh: vi.fn(),
       })
-    })
+    }),
   )
 
   if (options.route) {
     vi.stubGlobal(
       'useRoute',
-      vi.fn(() => options.route)
+      vi.fn(() => options.route),
     )
   }
 

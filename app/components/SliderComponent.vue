@@ -90,7 +90,7 @@ const props = defineProps<{
 const images = computed(() => props.images ?? [])
 
 const { currentIndex, goToNext, goToPrevious, goToSlide } = useSliderNavigation(
-  () => props.images
+  () => props.images,
 )
 
 const {
@@ -105,7 +105,7 @@ const {
 const { isFullscreen, openFullscreen, closeFullscreen } = useFullscreen(
   isAutoplayActive,
   startAutoplay,
-  stopAutoplay
+  stopAutoplay,
 )
 
 const { setupKeyboardNavigation } = useKeyboardNavigation({
@@ -121,7 +121,7 @@ const { setupKeyboardNavigation } = useKeyboardNavigation({
 
 const hasMultipleImages = computed(() => images.value.length > 1)
 const singleImage = computed(() =>
-  images.value.length === 1 ? images.value[0] : undefined
+  images.value.length === 1 ? images.value[0] : undefined,
 )
 const currentImage = computed(() => images.value[currentIndex.value])
 

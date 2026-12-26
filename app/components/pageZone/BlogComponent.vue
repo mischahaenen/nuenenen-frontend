@@ -48,7 +48,7 @@
       <div class="grid left">
         <PostComponent
           v-for="post in posts.filter(
-            (p, i) => i % 2 !== 0 && i !== 0 && !!p.slug
+            (p, i) => i % 2 !== 0 && i !== 0 && !!p.slug,
           )"
           :key="post.id"
           :post="post"
@@ -59,7 +59,7 @@
       <div class="grid right">
         <PostComponent
           v-for="post in posts.filter(
-            (p, i) => i % 2 === 0 && i !== 0 && !!p.slug
+            (p, i) => i % 2 === 0 && i !== 0 && !!p.slug,
           )"
           :key="post.id"
           :post="post"
@@ -101,10 +101,10 @@ const STEP_ORDER = [
 ]
 
 const { data: postsData } = await useAsyncData('blog-posts', () =>
-  getBlogPosts()
+  getBlogPosts(),
 )
 const { data: stepsData } = await useAsyncData('blog-steps', () =>
-  getStepNames()
+  getStepNames(),
 )
 
 const activeButton = ref<string>('all')
@@ -113,8 +113,8 @@ const posts = computed(() =>
   (postsData.value?.data ?? []).filter(
     (post) =>
       !!post.slug &&
-      (activeButton.value === 'all' || post.step?.Name === activeButton.value)
-  )
+      (activeButton.value === 'all' || post.step?.Name === activeButton.value),
+  ),
 )
 
 const steps = computed<Step[]>(() =>
@@ -123,8 +123,8 @@ const steps = computed<Step[]>(() =>
     .sort(
       (a, b) =>
         STEP_ORDER.indexOf(a.Slug?.toLowerCase()) -
-        STEP_ORDER.indexOf(b.Slug?.toLowerCase())
-    )
+        STEP_ORDER.indexOf(b.Slug?.toLowerCase()),
+    ),
 )
 </script>
 <style scoped lang="scss">

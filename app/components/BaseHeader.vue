@@ -117,7 +117,7 @@ const navExpanded = useState(() => false)
 const { getNavigation } = useNavigationApi()
 
 const { data: navigation, error } = await useAsyncData('navigation', () =>
-  getNavigation()
+  getNavigation(),
 )
 
 const toggleNav = () => {
@@ -140,7 +140,7 @@ const closeMenus = () => {
 const route = useRoute()
 watch(
   () => route.fullPath,
-  () => (openDropdown.value = null)
+  () => (openDropdown.value = null),
 )
 </script>
 
@@ -183,14 +183,19 @@ a.skip-main:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: background-color 0.3s ease, height 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    height 0.3s ease;
 }
 
 .header-scrolled {
   background-color: rgba(255, 255, 255, 0.88);
   height: 4rem;
   color: var(--color-black);
-  transition: background-color 0.3s ease, height 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    height 0.3s ease,
+    box-shadow 0.3s ease;
   box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -277,7 +282,10 @@ a.skip-main:active {
   visibility: hidden;
   pointer-events: none;
   transform: translate(-50%, -4px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
 
   // Invisible bridge so the dropdown does not close when moving the mouse down
   &::before {
@@ -444,7 +452,10 @@ a.skip-main:active {
     visibility: hidden;
     pointer-events: none;
     transform: translateY(-8px) scale(0.97);
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s;
   }
 
   .nav-item {

@@ -28,7 +28,7 @@ describe('useAutoplay', () => {
     it('sets isAutoplayActive to true', () => {
       const { isAutoplayActive, startAutoplay } = useAutoplay(
         { autoplay: 3000, images: mockImages },
-        goToNext
+        goToNext,
       )
       startAutoplay()
       expect(isAutoplayActive.value).toBe(true)
@@ -37,7 +37,7 @@ describe('useAutoplay', () => {
     it('calls goToNext on each interval', () => {
       const { startAutoplay } = useAutoplay(
         { autoplay: 1000, images: mockImages },
-        goToNext
+        goToNext,
       )
       startAutoplay()
       vi.advanceTimersByTime(3000)
@@ -47,7 +47,7 @@ describe('useAutoplay', () => {
     it('does not start if only one image', () => {
       const { isAutoplayActive, startAutoplay } = useAutoplay(
         { autoplay: 1000, images: mockImages.slice(0, 1) },
-        goToNext
+        goToNext,
       )
       startAutoplay()
       expect(isAutoplayActive.value).toBe(false)
@@ -56,7 +56,7 @@ describe('useAutoplay', () => {
     it('does not start without autoplay prop', () => {
       const { isAutoplayActive, startAutoplay } = useAutoplay(
         { images: mockImages },
-        goToNext
+        goToNext,
       )
       startAutoplay()
       expect(isAutoplayActive.value).toBe(false)
@@ -67,7 +67,7 @@ describe('useAutoplay', () => {
     it('sets isAutoplayActive to false and stops calling goToNext', () => {
       const { isAutoplayActive, startAutoplay, stopAutoplay } = useAutoplay(
         { autoplay: 1000, images: mockImages },
-        goToNext
+        goToNext,
       )
       startAutoplay()
       stopAutoplay()
@@ -81,7 +81,7 @@ describe('useAutoplay', () => {
     it('starts autoplay when inactive', () => {
       const { isAutoplayActive, toggleAutoplay } = useAutoplay(
         { autoplay: 1000, images: mockImages },
-        goToNext
+        goToNext,
       )
       toggleAutoplay()
       expect(isAutoplayActive.value).toBe(true)
@@ -90,7 +90,7 @@ describe('useAutoplay', () => {
     it('stops autoplay when active', () => {
       const { isAutoplayActive, startAutoplay, toggleAutoplay } = useAutoplay(
         { autoplay: 1000, images: mockImages },
-        goToNext
+        goToNext,
       )
       startAutoplay()
       toggleAutoplay()
@@ -112,7 +112,7 @@ describe('useAutoplay', () => {
     it('does not resume if autoplay was never paused', () => {
       const { isAutoplayActive, resumeAutoplay } = useAutoplay(
         { autoplay: 1000, images: mockImages },
-        goToNext
+        goToNext,
       )
       resumeAutoplay()
       expect(isAutoplayActive.value).toBe(false)

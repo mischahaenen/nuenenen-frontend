@@ -48,7 +48,7 @@ const props = defineProps<{
 }>()
 
 const { data: allLeaders } = await useAsyncData('all-leaders', () =>
-  getLeaders()
+  getLeaders(),
 )
 
 const sortedLeaders = computed(() => {
@@ -57,7 +57,7 @@ const sortedLeaders = computed(() => {
   }
   const zoneLeaderIds = props.zone.leaders.map((leader: Leader) => leader.id)
   const filteredLeaders = allLeaders.value.data.filter((leader: Leader) =>
-    zoneLeaderIds.includes(leader.id)
+    zoneLeaderIds.includes(leader.id),
   )
 
   return filteredLeaders.sort((a, b) => {
@@ -86,7 +86,9 @@ const sortedLeaders = computed(() => {
   border-radius: 50%;
   cursor: pointer;
   border: none;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 
   .image,
   .user-card__content {
