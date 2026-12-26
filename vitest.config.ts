@@ -13,9 +13,9 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
       include: [
-        'components/**/*.vue',
-        'composables/**/*.{js,ts}',
-        'pages/**/*.vue',
+        'app/components/**/*.vue',
+        'app/composables/**/*.{js,ts}',
+        'app/pages/**/*.vue',
       ],
       exclude: [
         'node_modules/**',
@@ -27,8 +27,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': resolve(__dirname, '.'),
-      '~': resolve(__dirname, '.'),
+      '@': resolve(__dirname, 'app'),
+      '~': resolve(__dirname, 'app'),
       '#': resolve(__dirname, '.nuxt'),
     },
   },

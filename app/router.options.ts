@@ -1,7 +1,8 @@
-import type { RouterConfig } from '@nuxt/schema'
-import type { RouterScrollBehavior } from 'vue-router'
+import type { RouterConfig } from 'nuxt/schema'
 
-type ScrollPosition = Awaited<ReturnType<RouterScrollBehavior>>
+type ScrollPosition = Awaited<
+  ReturnType<NonNullable<RouterConfig['scrollBehavior']>>
+>
 
 const afterPageRender = () =>
   new Promise<void>((resolve) => {

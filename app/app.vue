@@ -10,6 +10,13 @@ const route = useRoute()
 
 useHead({
   title: 'Pfadi Nünenen',
+  meta: [
+    {
+      name: 'keywords',
+      content:
+        'Pfadi, Nünenen, Nuenenen, Pink, Pfadfinder, Abenteuer, Gemeinschaft, Veranstaltungen',
+    },
+  ],
 })
 useSeoMeta({
   title: 'Pfadi Nünenen - Entdecke Abenteuer und Gemeinschaft',
@@ -25,7 +32,5 @@ useSeoMeta({
   ogType: 'website',
   ogLocale: 'de_DE',
   ogSiteName: 'Pfadi Nünenen',
-  keywords:
-    'Pfadi, Nünenen, Nuenenen, Pink, Pfadfinder, Abenteuer, Gemeinschaft, Veranstaltungen',
 })
 </script>

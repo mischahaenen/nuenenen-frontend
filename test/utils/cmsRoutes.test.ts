@@ -1,7 +1,7 @@
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterAll, beforeAll, expect, test } from 'vitest'
-import { listCmsRoutes } from '~/modules/cms-routes'
+import { listCmsRoutes } from '../../modules/cms-routes'
 
 const results: Record<string, Record<string, string | null>[][]> = {
   pages: [[{ url: 'home' }], [{ url: 'haddock' }]],
