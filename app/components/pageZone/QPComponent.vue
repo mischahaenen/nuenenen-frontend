@@ -51,7 +51,6 @@
 </template>
 
 <script setup lang="ts">
-import type { QPZone } from '~/types/pageZone'
 const props = defineProps<{
   zone: QPZone
   index: number

@@ -39,10 +39,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Image } from '~/types/image'
-import type { Section } from '~/types/pageZone'
 const props = defineProps<{
-  zone: Section
+  zone: SectionZone
   index: number
 }>()
 

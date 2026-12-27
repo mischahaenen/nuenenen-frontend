@@ -33,7 +33,6 @@
 
 <script setup lang="ts">
 import { defineProps } from 'vue'
-import type { DocumentZone } from '~/types/pageZone'
 
 const props = defineProps<{
   zone: DocumentZone

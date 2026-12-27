@@ -124,7 +124,6 @@
 </template>
 
 <script setup lang="ts">
-import type { Image } from '~/types/image'
 const props = defineProps<{
   images: Image[]
   currentIndex: number

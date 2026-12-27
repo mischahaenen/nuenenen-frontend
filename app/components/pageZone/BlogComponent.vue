@@ -79,9 +79,6 @@
 </template>
 
 <script lang="ts" setup>
-import type { Post } from '~/types/post'
-import type { BlogZone } from '~/types/pageZone'
-import type { Step } from '~/types/step'
 import { MAIN_STEPS, orderSteps, stepListQuery } from '~/utils/steps'
 
 const props = defineProps<{

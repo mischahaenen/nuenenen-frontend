@@ -120,7 +120,6 @@
 <script setup lang="ts" defer>
 import { format, parse } from 'date-fns'
 import { de } from 'date-fns/locale'
-import type { KastenzettelZone } from '~/types/pageZone'
 import { useDeregisterStore } from '~/store/deregister'
 
 const props = defineProps<{

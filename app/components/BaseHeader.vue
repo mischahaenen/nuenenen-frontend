@@ -95,7 +95,6 @@
 </template>
 
 <script lang="ts" setup>
-import type { Page } from '~/types/page'
 import { getMenuSections } from '~/utils/sectionAnchors'
 
 const scroll = useScrollY()

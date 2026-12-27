@@ -37,11 +37,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Group } from '~/types/pageZone'
-import type { Leader } from '~/types/leader'
-
 const props = defineProps<{
-  zone: Group
+  zone: GroupZone
   index: number
 }>()
 

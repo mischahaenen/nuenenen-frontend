@@ -29,10 +29,9 @@
 </template>
 
 <script setup lang="ts">
-import type { IFrame } from '~/types/pageZone'
 const props = defineProps<{
   index: number
-  zone: IFrame
+  zone: IFrameZone
 }>()
 </script>
 

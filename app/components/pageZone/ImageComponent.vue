@@ -15,7 +15,6 @@
 </template>
 
 <script setup lang="ts">
-import type { ImageZone } from '~/types/pageZone'
 const props = defineProps<{
   zone: ImageZone
   index: number

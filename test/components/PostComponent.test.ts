@@ -1,7 +1,6 @@
 import { expect, test, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import PostComponent from '~/components/PostComponent.vue'
-import type { Post } from '~/types/post'
 
 vi.mock('~/composables/useReadingTime', () => ({
   useReadingTime: () => ({

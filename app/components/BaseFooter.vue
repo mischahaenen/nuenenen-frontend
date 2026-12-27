@@ -92,8 +92,6 @@
 </template>
 
 <script setup lang="ts">
-import type { Footer } from '~/types/footer'
-
 const colorMode = useColorMode()
 const footer = await useStrapi<Footer>('footer', { populate: '*' })
 

@@ -66,7 +66,6 @@
 
 <script lang="ts" setup>
 import { defineProps } from 'vue'
-import type { Post } from '~/types/post'
 
 const props = defineProps<{
   post: Post | undefined

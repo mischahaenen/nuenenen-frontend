@@ -75,7 +75,6 @@
 
 <script lang="ts" setup>
 import { defineProps } from 'vue'
-import type { Image } from '~/types/image'
 const colorMode = useColorMode()
 
 const scrollY = useScrollY()

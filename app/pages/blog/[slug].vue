@@ -25,7 +25,6 @@
 </template>
 
 <script lang="ts" setup>
-import type { Post } from '~/types/post'
 import { getExcerpt } from '~/utils/excerpt'
 
 const route = useRoute()
