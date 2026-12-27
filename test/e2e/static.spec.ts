@@ -58,6 +58,21 @@ test('every CMS URL is prerendered', () => {
   }
 })
 
+test('the sitemap lists every CMS URL', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  const paths = [
+    ...sitemap.matchAll(
+      /<loc>https:\/\/www\.pfadi-nuenenen\.ch(\/[^<]*)<\/loc>/g,
+    ),
+  ].map(([, path]) => path)
+  expect(paths.toSorted()).toEqual(cmsRoutes.toSorted())
+})
+
+test('robots.txt points to the sitemap', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text()
+  expect(robots).toContain('Sitemap: https://www.pfadi-nuenenen.ch/sitemap.xml')
+})
+
 test('the contact page carries no recipient address', async ({ request }) => {
   for (const file of ['/kontakt', '/kontakt/_payload.json']) {
     const body = await (await request.get(file)).text()
