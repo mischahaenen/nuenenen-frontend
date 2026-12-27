@@ -27,7 +27,9 @@ export default defineNuxtConfig({
     },
   },
   typescript: {
-    strict: true,
+    nodeTsConfig: {
+      include: ['../vitest.config.ts', '../playwright.config.ts'],
+    },
     tsConfig: {
       include: ['../test/**/*'],
       compilerOptions: {

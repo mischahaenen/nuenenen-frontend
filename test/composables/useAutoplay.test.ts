@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import type { Mock } from 'vitest'
 import { useAutoplay } from '~/composables/useAutoplay'
 import type { Image } from '~/types/image'
 
@@ -8,7 +9,7 @@ const mockImages = [
 ] as Image[]
 
 describe('useAutoplay', () => {
-  let goToNext: ReturnType<typeof vi.fn>
+  let goToNext: Mock<() => void>
 
   beforeEach(() => {
     vi.useFakeTimers()

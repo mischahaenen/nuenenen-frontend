@@ -27,9 +27,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'app'),
-      '~': resolve(__dirname, 'app'),
-      '#': resolve(__dirname, '.nuxt'),
+      '@': resolve(import.meta.dirname, 'app'),
+      '~': resolve(import.meta.dirname, 'app'),
+      '#': resolve(import.meta.dirname, '.nuxt'),
     },
   },
 })
