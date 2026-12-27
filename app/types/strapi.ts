@@ -1,53 +1,53 @@
 import type { BlocksContent } from 'vue-strapi-blocks-renderer'
 
-interface PageZoneComponent {
+interface PageZoneComponent<Type extends string> {
   id: number
-  __component: string
+  __component: Type
   Title: string | null
 }
 
-export interface SectionZone extends PageZoneComponent {
+export interface SectionZone extends PageZoneComponent<'pages.section'> {
   Description: BlocksContent | null
   Image: Image | null
 }
 
-export interface DocumentZone extends PageZoneComponent {
+export interface DocumentZone extends PageZoneComponent<'pages.document'> {
   files: CmsFile[] | null
 }
 
-export interface QPZone extends PageZoneComponent {
+export interface QPZone extends PageZoneComponent<'pages.quartalsprogramm'> {
   Document: CmsFile | null
   Image: Image | null
 }
 
-export interface GroupZone extends PageZoneComponent {
+export interface GroupZone extends PageZoneComponent<'pages.group'> {
   leaders: Leader[]
 }
 
-export interface ImageZone extends PageZoneComponent {
+export interface ImageZone extends PageZoneComponent<'pages.image'> {
   images: Image[]
 }
 
-export interface IFrameZone extends PageZoneComponent {
+export interface IFrameZone extends PageZoneComponent<'pages.pfadiheim'> {
   Description: BlocksContent | null
   iFrame: string
   images: Image[] | null
 }
 
-export interface ContactZone extends PageZoneComponent {
+export interface ContactZone extends PageZoneComponent<'pages.contact'> {
   Description: BlocksContent | null
 }
 
-export interface StepZone extends PageZoneComponent {
+export interface StepZone extends PageZoneComponent<'pages.steps'> {
   Description: BlocksContent | null
   steps: Step[]
 }
 
-export interface BlogZone extends PageZoneComponent {
+export interface BlogZone extends PageZoneComponent<'pages.blog'> {
   Description: BlocksContent | null
 }
 
-export interface KastenzettelZone extends PageZoneComponent {
+export interface KastenzettelZone extends PageZoneComponent<'pages.kastenzeddel'> {
   Description: BlocksContent | null
   StartDate: string
   EndDate: string
