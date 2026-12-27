@@ -62,8 +62,8 @@ test('renders spacers between words', () => {
   expect(spacers.length).toBe(2)
 })
 
-test('handles undefined title gracefully', () => {
-  const wrapper = createWrapper({ title: undefined, index: 0 })
+test('handles missing title gracefully', () => {
+  const wrapper = createWrapper({ title: null, index: 0 })
   expect(wrapper.exists()).toBe(true)
 
   const h2 = wrapper.find('h2')

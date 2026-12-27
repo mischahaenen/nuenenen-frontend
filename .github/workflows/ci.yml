@@ -18,7 +18,7 @@ jobs:
           node-version: 26
           cache: npm
 
-      - run: npm install -g npm@11
+      - run: npm install -g npm@11.21.3
 
       - run: npm ci
 
@@ -35,7 +35,7 @@ jobs:
           node-version: 26
           cache: npm
 
-      - run: npm install -g npm@11
+      - run: npm install -g npm@11.21.3
 
       - run: npm ci
 
@@ -52,11 +52,25 @@ jobs:
           node-version: 26
           cache: npm
 
-      - run: npm install -g npm@11
+      - run: npm install -g npm@11.21.3
 
       - run: npm ci
 
       - run: npm run test
+
+  audit:
+    name: Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - run: npm install -g npm@11.21.3
+
+      - run: npx -y audit-ci@8.1.1 --config audit-ci.jsonc
 
   e2e:
     name: E2E Tests
@@ -69,7 +83,7 @@ jobs:
           node-version: 26
           cache: npm
 
-      - run: npm install -g npm@11
+      - run: npm install -g npm@11.21.3
 
       - run: npm ci
 

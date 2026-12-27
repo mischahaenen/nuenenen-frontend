@@ -3,7 +3,11 @@ import { vi } from 'vitest'
 import '@testing-library/jest-dom'
 import * as Vue from 'vue'
 
-Object.assign(global, Vue)
+const vueApisWithoutDomNames = Object.entries(Vue).filter(
+  ([name]) => !(name in globalThis),
+)
+
+Object.assign(globalThis, Object.fromEntries(vueApisWithoutDomNames))
 
 const mockNuxtComposables = {
   useAsyncData: vi.fn((_key, _fn, opts) => {
@@ -56,7 +60,7 @@ const NuxtLink = {
   props: ['to'],
 }
 
-Object.assign(global, mockNuxtComposables)
+Object.assign(globalThis, mockNuxtComposables)
 
 config.global.mocks = {
   ...mockNuxtComposables,
@@ -65,8 +69,6 @@ config.global.mocks = {
 config.global.stubs = {
   NuxtImg,
   NuxtLink,
-  'nuxt-img': NuxtImg,
-  'nuxt-link': NuxtLink,
   ReadingTime: true,
   RichTextComponent: true,
   TitleComponent: true,
@@ -75,17 +77,3 @@ config.global.stubs = {
     template: '<div class="client-only"><slot /></div>',
   },
 }
-
-Object.defineProperty(window, 'matchMedia', {
-  writable: true,
-  value: vi.fn().mockImplementation((query) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-})

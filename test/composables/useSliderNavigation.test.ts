@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import type { Mock } from 'vitest'
 import { useSliderNavigation } from '~/composables/useSliderNavigation'
 import type { Image } from '~/types/image'
 
@@ -27,7 +28,7 @@ const mockImages = [
 ] as Image[]
 
 describe('useSliderNavigation', () => {
-  let getImages: ReturnType<typeof vi.fn>
+  let getImages: Mock<() => Image[] | null>
 
   beforeEach(() => {
     getImages = vi.fn(() => mockImages)
