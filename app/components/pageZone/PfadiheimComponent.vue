@@ -1,31 +1,22 @@
 <template>
-  <section
-    :class="[
-      'full-width content-grid pt-medium pb-medium',
-      {
-        'bg-accent-50 dark:bg-primary-700': props.index % 2 === 1,
-      },
-    ]"
-  >
-    <TitleComponent :title="zone.Title" :index="index"></TitleComponent>
-    <RichTextComponent :content="zone.Description"></RichTextComponent>
-    <h3>Reserviere das Pfadiheim</h3>
-    <iframe
-      class="iframe-content"
-      :src="props.zone.iFrame"
-      :title="props.zone.Title ?? undefined"
-      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-      referrerpolicy="strict-origin-when-cross-origin"
-      loading="lazy"
-    ></iframe>
-    <h3 v-if="zone.images">Impressionen</h3>
-    <Suspense>
-      <LazySliderComponent :images="zone.images" />
-      <template #fallback>
-        <div class="slider-skeleton">Loading images...</div>
-      </template>
-    </Suspense>
-  </section>
+  <TitleComponent :title="zone.Title" :index="index"></TitleComponent>
+  <RichTextComponent :content="zone.Description"></RichTextComponent>
+  <h3>Reserviere das Pfadiheim</h3>
+  <iframe
+    class="iframe-content"
+    :src="props.zone.iFrame"
+    :title="props.zone.Title ?? undefined"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+    referrerpolicy="strict-origin-when-cross-origin"
+    loading="lazy"
+  ></iframe>
+  <h3 v-if="zone.images">Impressionen</h3>
+  <Suspense>
+    <LazySliderComponent :images="zone.images" />
+    <template #fallback>
+      <div class="slider-skeleton">Loading images...</div>
+    </template>
+  </Suspense>
 </template>
 
 <script setup lang="ts">

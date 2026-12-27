@@ -7,14 +7,23 @@
       :action-button-name="content.actionButtonName"
       :action-button-link="content.actionButtonLink"
     />
-    <component
-      :is="zoneComponents[zone.__component]"
+    <template
       v-for="(zone, index) in content.zones"
-      :id="anchors[index] ?? undefined"
       :key="`${zone.__component}-${index}`"
-      :zone
-      :index="index + 1"
-    />
+    >
+      <section
+        v-if="!isEmptyDocument(zone)"
+        :id="anchors[index] ?? undefined"
+        class="full-width content-grid pt-medium pb-medium"
+        :class="{ 'bg-accent-50 dark:bg-primary-700': index % 2 === 0 }"
+      >
+        <component
+          :is="zoneComponents[zone.__component]"
+          :zone
+          :index="index + 1"
+        />
+      </section>
+    </template>
   </main>
 </template>
 
@@ -94,6 +103,9 @@ if (!result.value) {
 
 const content = result.value
 const anchors = getSectionAnchors(content.zones)
+
+const isEmptyDocument = (zone: PageZoneItem) =>
+  zone.__component === 'pages.document' && !zone.files
 
 const zoneComponents: Record<PageZoneItem['__component'], Component> = {
   'pages.image': PageZoneImageComponent,

@@ -63,28 +63,6 @@ const createWrapper = async (props = {}) => {
   return wrapper
 }
 
-test('renders the component correctly', async () => {
-  const wrapper = await createWrapper()
-  expect(wrapper.exists()).toBe(true)
-  expect(wrapper.find('section').exists()).toBe(true)
-})
-
-test('applies correct CSS classes based on index', async () => {
-  const evenWrapper = await createWrapper({ index: 0 })
-  const oddWrapper = await createWrapper({ index: 1 })
-
-  const evenSection = evenWrapper.find('section')
-  const oddSection = oddWrapper.find('section')
-
-  expect(evenSection.classes()).toContain('pt-medium')
-  expect(evenSection.classes()).toContain('pb-medium')
-  expect(evenSection.classes()).toContain('full-width')
-  expect(evenSection.classes()).toContain('content-grid')
-
-  expect(oddSection.classes()).toContain('bg-accent-50')
-  expect(oddSection.classes()).toContain('dark:bg-primary-700')
-})
-
 test('renders TitleComponent with correct props', async () => {
   const zone = {
     Title: 'Custom Title',
@@ -150,11 +128,8 @@ test('passes zone data correctly to child components', async () => {
   expect(richTextComponent.props('content')).toBe(customZone.Description)
 })
 
-test('has correct section structure', async () => {
+test('renders the title, text and step grid', async () => {
   const wrapper = await createWrapper()
-
-  const section = wrapper.find('section')
-  expect(section.exists()).toBe(true)
 
   expect(wrapper.findComponent({ name: 'TitleComponent' }).exists()).toBe(true)
   expect(wrapper.findComponent({ name: 'RichTextComponent' }).exists()).toBe(

@@ -1,41 +1,34 @@
 <template>
-  <div
+  <section
+    class="fade-in-on-scroll"
     :class="[
-      'pt-medium pb-medium full-width content-grid',
-      props.index % 2 === 0 ? '' : ' bg-accent-50 dark:bg-primary-700',
+      { 'flex breakout': props.zone.Image },
+      { 'row-reverse': index % 2 === 0 },
     ]"
   >
-    <section
-      class="fade-in-on-scroll"
-      :class="[
-        { 'flex breakout': props.zone.Image },
-        { 'row-reverse': index % 2 === 0 },
-      ]"
-    >
-      <div>
-        <TitleComponent
-          :title="props.zone.Title"
-          :index="props.index"
-        ></TitleComponent>
-        <RichTextComponent :content="props.zone.Description" />
-      </div>
-      <NuxtImg
-        v-if="props.zone.Image?.url"
-        class="image"
-        :class="{
-          portrait: isPortrait(props.zone.Image),
-          landscape: !isPortrait(props.zone.Image),
-        }"
-        provider="strapi"
-        format="webp"
-        loading="lazy"
-        :src="props.zone.Image.hash + props.zone.Image.ext"
-        :alt="props.zone.Image.alternativeText ?? props.zone.Image.name"
-        sizes="100vw sm:50vw md:400px"
-        :modifiers="{ breakpoint: 'large' }"
-      ></NuxtImg>
-    </section>
-  </div>
+    <div>
+      <TitleComponent
+        :title="props.zone.Title"
+        :index="props.index"
+      ></TitleComponent>
+      <RichTextComponent :content="props.zone.Description" />
+    </div>
+    <NuxtImg
+      v-if="props.zone.Image?.url"
+      class="image"
+      :class="{
+        portrait: isPortrait(props.zone.Image),
+        landscape: !isPortrait(props.zone.Image),
+      }"
+      provider="strapi"
+      format="webp"
+      loading="lazy"
+      :src="props.zone.Image.hash + props.zone.Image.ext"
+      :alt="props.zone.Image.alternativeText ?? props.zone.Image.name"
+      sizes="100vw sm:50vw md:400px"
+      :modifiers="{ breakpoint: 'large' }"
+    ></NuxtImg>
+  </section>
 </template>
 
 <script setup lang="ts">
