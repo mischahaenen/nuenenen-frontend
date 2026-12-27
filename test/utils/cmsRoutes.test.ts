@@ -60,6 +60,6 @@ test('lists every page, step and post with a slug, across result pages', async (
 
 test('fails the build when the CMS stays unavailable', async () => {
   await expect(listCmsRoutes('http://localhost:1')).rejects.toThrow(
-    'CMS unavailable'
+    'CMS unavailable',
   )
 }, 10000)

@@ -53,8 +53,8 @@ export const ignoringSpaces = (text: string) =>
 export const isShown = (locator: Locator) =>
   locator.evaluateAll((elements) =>
     elements.map((element) =>
-      element.checkVisibility({ opacityProperty: true })
-    )
+      element.checkVisibility({ opacityProperty: true }),
+    ),
   )
 
 const recordCspViolations = async (context: BrowserContext) => {
@@ -63,13 +63,13 @@ const recordCspViolations = async (context: BrowserContext) => {
     'reportCspViolation',
     (_source, violation: string) => {
       if (!violation.startsWith(fixtureImages)) violations.push(violation)
-    }
+    },
   )
   await context.addInitScript(() => {
     document.addEventListener(
       'securitypolicyviolation',
       ({ effectiveDirective, blockedURI }) =>
-        window.reportCspViolation?.(`${effectiveDirective} ${blockedURI}`)
+        window.reportCspViolation?.(`${effectiveDirective} ${blockedURI}`),
     )
   })
   return violations
@@ -81,14 +81,14 @@ export const test = base.extend({
     await context.route((url) => url.hostname !== 'localhost', stubThirdParty)
     await context.route(
       (url) => url.origin === cmsOrigin,
-      (route) => route.abort()
+      (route) => route.abort(),
     )
     const goto = page.goto.bind(page)
     page.goto = async (...options) => {
       const response = await goto(...options)
       if (javaScriptEnabled === false) return response
       await page.waitForFunction(
-        () => window.useNuxtApp?.().isHydrating === false
+        () => window.useNuxtApp?.().isHydrating === false,
       )
       return response
     }

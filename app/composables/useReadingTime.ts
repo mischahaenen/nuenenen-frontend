@@ -11,7 +11,7 @@ const extractTextFromBlocks = (blocks: BlocksContent): string =>
 export const useReadingTime = () => {
   const calculateBlocksReadingTime = (
     content: BlocksContent | string,
-    wordsPerMinute = 200
+    wordsPerMinute = 200,
   ): number => {
     if (!content) return 1
 

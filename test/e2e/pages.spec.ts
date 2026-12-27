@@ -56,7 +56,10 @@ for (const [path, [title, ...content]] of Object.entries(pages)) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
     for (const text of content) {
       await expect(
-        main.getByText(ignoringSpaces(text)).or(main.getByAltText(text)).first()
+        main
+          .getByText(ignoringSpaces(text))
+          .or(main.getByAltText(text))
+          .first(),
       ).toBeVisible()
     }
     await expect(main).not.toContainText(/undefined|null|Invalid Date/)
@@ -126,7 +129,7 @@ for (const [scheme, variant] of [
         await image.scrollIntoViewIfNeeded()
         await expect
           .poll(() =>
-            image.evaluate((element: HTMLImageElement) => element.naturalWidth)
+            image.evaluate((element: HTMLImageElement) => element.naturalWidth),
           )
           .toBeGreaterThan(0)
       }

@@ -11,7 +11,7 @@ const expectWayHome = async (page: Page) => {
   await page.getByRole('link', { name: 'Zur Startseite' }).click()
   await expect(page).toHaveURL('/home')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Willkommen bei Home'
+    'Willkommen bei Home',
   )
 }
 
@@ -49,7 +49,7 @@ test.describe('without JavaScript', () => {
     expect(response?.status()).toBe(404)
     await expectError(page, 'Seite nicht gefunden')
     await expect(
-      page.getByRole('link', { name: 'Zur Startseite' })
+      page.getByRole('link', { name: 'Zur Startseite' }),
     ).toBeVisible()
   })
 })

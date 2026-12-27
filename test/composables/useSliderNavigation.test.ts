@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { useSliderNavigation } from '~/composables/useSliderNavigation'
 import type { Image } from '~/types/image'
 
-const mockImages: Image[] = [
+const mockImages = [
   {
     id: 1,
     name: 'img1.jpg',
@@ -24,7 +24,7 @@ const mockImages: Image[] = [
     ext: '.jpg',
     alternativeText: 'Image 3',
   },
-] as any
+] as Image[]
 
 describe('useSliderNavigation', () => {
   let getImages: ReturnType<typeof vi.fn>

@@ -69,12 +69,12 @@ const stepOrder = (step: Step) => STEP_ORDER.indexOf(step.Slug.toLowerCase())
 const filteredSteps = computed(() =>
   (props.zone.steps ?? [])
     .map((zoneStep) =>
-      allSteps.value?.find((fullStep) => fullStep.id === zoneStep.id)
+      allSteps.value?.find((fullStep) => fullStep.id === zoneStep.id),
     )
     .filter(
-      (fullStep): fullStep is Step => !!fullStep && stepOrder(fullStep) !== -1
+      (fullStep): fullStep is Step => !!fullStep && stepOrder(fullStep) !== -1,
     )
-    .sort((a, b) => stepOrder(a) - stepOrder(b))
+    .sort((a, b) => stepOrder(a) - stepOrder(b)),
 )
 </script>
 
@@ -96,7 +96,9 @@ a:hover h3 {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 
   &:hover {
     transform: scale(1.05);

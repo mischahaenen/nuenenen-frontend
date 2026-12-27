@@ -14,8 +14,8 @@
             color === 'system'
               ? IconSystem
               : color === 'light'
-              ? IconLight
-              : IconDark
+                ? IconLight
+                : IconDark
           "
           @click="$colorMode.preference = color"
         />

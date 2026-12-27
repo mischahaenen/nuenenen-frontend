@@ -21,7 +21,7 @@ const contentTypes = {
 const isFile = (path) =>
   stat(path).then(
     (stats) => stats.isFile(),
-    () => false
+    () => false,
   )
 
 const resolveFile = async (pathname) => {

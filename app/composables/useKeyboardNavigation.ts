@@ -112,7 +112,7 @@ export function useKeyboardNavigation(options: KeyboardNavigationOptions) {
       if (activeEl?.classList.contains('pagination-dot')) {
         event.preventDefault()
         const dotIndex = Array.from(
-          document.querySelectorAll('.pagination-dot')
+          document.querySelectorAll('.pagination-dot'),
         ).indexOf(activeEl)
         if (dotIndex !== -1) {
           options.goToSlide(dotIndex)

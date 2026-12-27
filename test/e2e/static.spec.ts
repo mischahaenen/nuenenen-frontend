@@ -45,7 +45,7 @@ test('/ leads to /home', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveURL('/home')
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Willkommen bei Home' })
+    page.getByRole('heading', { level: 1, name: 'Willkommen bei Home' }),
   ).toBeVisible()
 })
 
@@ -75,7 +75,7 @@ test.describe('without JavaScript', () => {
     await page.goto('/home')
     const footer = page.getByRole('contentinfo')
     await expect(
-      footer.getByRole('link', { name: 'Dachverband' })
+      footer.getByRole('link', { name: 'Dachverband' }),
     ).toBeVisible()
     await expect(footer.getByAltText('sponsor.webp')).toBeVisible()
   })

@@ -21,11 +21,11 @@ const backgrounds = (buttons: Locator) =>
     Promise.all(
       elements.map(async (element) => {
         await Promise.all(
-          element.getAnimations().map((animation) => animation.finished)
+          element.getAnimations().map((animation) => animation.finished),
         )
         return getComputedStyle(element).backgroundColor
-      })
-    )
+      }),
+    ),
   )
 
 test('every post is visible without scrolling', async ({ page }) => {

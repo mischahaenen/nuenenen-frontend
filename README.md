@@ -25,7 +25,8 @@ Create a `.env` file with these variables:
 | `npm run dev`       | Development server on `http://localhost:3000`              |
 | `npm run generate`  | Static build; every page is prerendered from Strapi        |
 | `npm run preview`   | Serves the static build on `http://localhost:3000`         |
-| `npm run lint`      | ESLint, Stylelint and Prettier                             |
+| `npm run lint`      | ESLint and Prettier                                        |
+| `npm run lint:fix`  | Fixes what ESLint and Prettier can fix                     |
 | `npm run typecheck` | Type check with `vue-tsc`                                  |
 | `npm test`          | Unit tests with Vitest                                     |
 | `npm run test:e2e`  | Playwright tests against a build that uses the fixture CMS |

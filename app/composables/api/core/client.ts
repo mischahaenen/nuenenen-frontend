@@ -1,4 +1,13 @@
 import qs from 'qs'
+
+type FetchOptions = NonNullable<Parameters<typeof $fetch>[1]>
+type ApiError = {
+  response?: { status?: number }
+  statusCode?: number
+  name?: string
+  message?: string
+}
+
 export const getBaseUrl = () => {
   const config = useRuntimeConfig()
   return config.public.strapiUrl
@@ -12,7 +21,7 @@ export const fetchOptions = {
 
 export const fetchFromApi = async <T>(
   endpoint: string,
-  options: any = {}
+  options: FetchOptions = {},
 ): Promise<T> => {
   try {
     const BASE_URL = getBaseUrl()
@@ -29,11 +38,12 @@ export const fetchFromApi = async <T>(
         console.error(
           `Response error for ${endpoint}:`,
           response.status,
-          response.statusText
+          response.statusText,
         )
       },
     })
-  } catch (error: any) {
+  } catch (caught) {
+    const error = caught as ApiError
     const apiError = createError({
       statusCode: error?.response?.status || error?.statusCode || 500,
       statusMessage: getErrorMessage(error, endpoint),
@@ -44,7 +54,7 @@ export const fetchFromApi = async <T>(
       },
     })
 
-    if (process.dev) {
+    if (import.meta.dev) {
       console.error(`API Error for ${endpoint}:`, {
         status: apiError.statusCode,
         message: apiError.statusMessage,
@@ -56,7 +66,7 @@ export const fetchFromApi = async <T>(
   }
 }
 
-function getErrorMessage(error: any, endpoint: string): string {
+function getErrorMessage(error: ApiError, endpoint: string): string {
   const status = error?.response?.status || error?.statusCode
 
   switch (status) {

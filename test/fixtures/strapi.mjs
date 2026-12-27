@@ -31,13 +31,13 @@ const populate = (value, requests) => {
     Object.entries(value).flatMap(([field, child]) => {
       if (!relations.includes(field)) return [[field, child]]
       const matching = requests.filter(({ path, value }) =>
-        ['*', field].includes(path[0] ?? value)
+        ['*', field].includes(path[0] ?? value),
       )
       const nested = matching
         .filter(({ path }) => path.length)
         .map(({ path, value }) => ({ path: path.slice(1), value }))
       return matching.length ? [[field, populate(child, nested)]] : []
-    })
+    }),
   )
 }
 
@@ -53,7 +53,7 @@ const sort = (entries, params) => {
   const [field, order] = (params.get('sort') ?? 'id:asc').split(':')
   const direction = order === 'desc' ? -1 : 1
   return entries.toSorted((a, b) =>
-    a[field] > b[field] ? direction : -direction
+    a[field] > b[field] ? direction : -direction,
   )
 }
 
@@ -68,8 +68,8 @@ const select = (entry, fields) =>
         Object.entries(entry).filter(
           ([field]) =>
             ['id', 'documentId', ...fields].includes(field) ||
-            relations.includes(field)
-        )
+            relations.includes(field),
+        ),
       )
     : entry
 
@@ -95,7 +95,7 @@ const find = (content, params) => {
     return { data: populate(select(content, fields), requests), meta: {} }
   }
   const matching = sort(content, params).filter((entry) =>
-    matchesFilters(entry, params)
+    matchesFilters(entry, params),
   )
   const { entries, pagination } = paginate(matching, params)
   const data = entries.map((entry) => populate(select(entry, fields), requests))

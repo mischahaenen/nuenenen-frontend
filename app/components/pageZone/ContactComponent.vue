@@ -184,7 +184,7 @@ const { getContactDistributionList, createContactEntry } = useContactApi()
 
 const { data: recipients, error: recipientsError } = await useAsyncData(
   'contact-recipients',
-  () => getContactDistributionList()
+  () => getContactDistributionList(),
 )
 
 if (recipientsError.value) {
@@ -208,7 +208,7 @@ const getDefaultContactOption = () => {
     contactDistributionList.value.find((sender: ContactSender) =>
       step
         ? sender.Name.toLocaleLowerCase() === step
-        : sender.Name.toLocaleLowerCase() === 'abteilung'
+        : sender.Name.toLocaleLowerCase() === 'abteilung',
     )?.documentId ?? ''
   )
 }
@@ -329,7 +329,9 @@ select {
 }
 
 .forminput {
-  transition: outline 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    outline 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .forminput:focus {

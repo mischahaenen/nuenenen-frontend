@@ -19,7 +19,7 @@ test('the menu opens every page', async ({ page }) => {
     await menuLink(page, name).click()
     await expect(page).toHaveURL(path)
     await expect(
-      page.getByRole('heading', { name: `Willkommen bei ${name}` })
+      page.getByRole('heading', { name: `Willkommen bei ${name}` }),
     ).toBeVisible()
   }
 })

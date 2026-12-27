@@ -38,7 +38,7 @@ const { data: posts, error } = await useAsyncData(
       if (!data) return []
       return data.data ?? []
     },
-  }
+  },
 )
 
 if (error.value) {
