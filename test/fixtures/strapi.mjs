@@ -102,11 +102,15 @@ const find = (content, params) => {
   return { data, meta: { pagination } }
 }
 
+const failing = process.env.FIXTURE_FAIL?.split(',') ?? []
+
 const respond = ({ method, url }) => {
   if (method === 'OPTIONS') return [204]
   if (method !== 'GET') return [405, { error: 'The fixture CMS is read-only' }]
   const { pathname, searchParams } = new URL(url, 'http://localhost')
-  const content = collections[pathname.replace('/api/', '')]
+  const name = pathname.replace('/api/', '')
+  if (failing.includes(name)) return [500, { error: 'FIXTURE_FAIL' }]
+  const content = collections[name]
   return content ? [200, find(content, searchParams)] : [404, { data: null }]
 }
 

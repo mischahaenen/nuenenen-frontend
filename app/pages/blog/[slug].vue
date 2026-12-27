@@ -25,30 +25,15 @@
 </template>
 
 <script lang="ts" setup>
-import { useBlogApi } from '~/composables/api/modules/blog'
+import type { Post } from '~/types/post'
 import { getExcerpt } from '~/utils/excerpt'
 
 const route = useRoute()
-const { getBlogPost } = useBlogApi()
 
-const { data: posts, error } = await useAsyncData(
-  `post-${route.params.slug}`,
-  () => getBlogPost(route.params.slug as string),
-  {
-    transform: (data) => {
-      if (!data) return []
-      return data.data ?? []
-    },
-  },
-)
-
-if (error.value) {
-  throw createError({
-    statusCode: 503,
-    statusMessage: 'CMS unavailable',
-    fatal: true,
-  })
-}
+const posts = await useStrapi<Post[]>('blogs', {
+  populate: '*',
+  'filters[slug][$eq]': String(route.params.slug),
+})
 
 const post = posts.value?.[0]
 if (!post) {

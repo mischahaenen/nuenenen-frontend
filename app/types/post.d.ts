@@ -6,20 +6,8 @@ export type Post = {
   id: number
   title: string
   description: BlocksContent | null
-  step: Omit<Step, 'logo' | 'pageZone'> | null
+  step: Step | null
   createdAt: string
   slug: string | null
   images: Image[] | null
-}
-
-export type PostsResponse = {
-  data: Post[]
-  meta: {
-    pagination: {
-      page: number
-      pageSize: number
-      pageCount: number
-      total: number
-    }
-  }
 }

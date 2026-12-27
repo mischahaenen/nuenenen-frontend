@@ -6,12 +6,6 @@ afterEach(() => {
   vi.clearAllMocks()
 })
 
-vi.mock('~/composables/api/modules/blog', () => ({
-  useBlogApi: () => ({
-    getBlogPost: vi.fn(),
-  }),
-}))
-
 const defaultRoute = {
   params: { slug: 'test-blog-post' },
   query: {},
@@ -44,11 +38,8 @@ const defaultPost = {
   createdAt: '2023-01-01T10:00:00.000Z',
 }
 
-const createWrapper = (asyncData = {}) =>
-  createAsyncWrapper(BlogPost, {
-    route: defaultRoute,
-    asyncData: { data: [defaultPost], error: null, ...asyncData },
-  })
+const createWrapper = (data: unknown[] = [defaultPost]) =>
+  createAsyncWrapper(BlogPost, { route: defaultRoute, data })
 
 test('renders blog post page correctly', async () => {
   const wrapper = await createWrapper()
@@ -100,7 +91,7 @@ test('handles different blog post data', async () => {
     images: [],
     createdAt: '2023-02-01T10:00:00.000Z',
   }
-  const wrapper = await createWrapper({ data: [customPost] })
+  const wrapper = await createWrapper([customPost])
   expect(wrapper.find('h1').text()).toBe('Custom Blog Post Title')
 })
 

@@ -159,7 +159,6 @@
 
 <script setup lang="ts">
 import type { ContactZone } from '~/types/pageZone'
-import { useContactApi } from '~/composables/api/modules/contact'
 import { useDeregisterStore } from '~/store/deregister'
 import type { ContactSender } from '~/types/contact-sender'
 
@@ -180,22 +179,13 @@ const form = ref({
 const executeRecaptcha = useRecaptcha()
 const errorMessage = useState(() => '')
 const mailState = useState((): 'UNKNOWN' | 'SUCCESS' => 'UNKNOWN')
-const { getContactDistributionList, createContactEntry } = useContactApi()
 
-const { data: recipients, error: recipientsError } = await useAsyncData(
-  'contact-recipients',
-  () => getContactDistributionList(),
+const recipients = await useStrapi<ContactSender[]>(
+  'contact-distribution-lists',
+  { 'fields[0]': 'Name' },
 )
 
-if (recipientsError.value) {
-  throw createError({
-    statusCode: 503,
-    statusMessage: 'CMS unavailable',
-    fatal: true,
-  })
-}
-
-const contactDistributionList = computed(() => recipients.value?.data ?? [])
+const contactDistributionList = computed(() => recipients.value ?? [])
 
 onMounted(() => {
   form.value.contactOption = getDefaultContactOption()
@@ -226,7 +216,11 @@ const recaptcha = async () => {
 const submitForm = async () => {
   try {
     const token = await recaptcha()
-    await createContactEntry(token, form.value)
+    await strapiFetch('contacts', {
+      method: 'POST',
+      retry: 0,
+      body: { data: { formData: form.value, token } },
+    })
     mailState.value = 'SUCCESS'
   } catch {
     errorMessage.value =

@@ -7,15 +7,3 @@ export type Leader = {
   Email: string
   Image: Image | null
 }
-
-export type LeaderResponse = {
-  data: Leader[]
-  meta: {
-    pagination: {
-      page: number
-      pageSize: number
-      pageCount: number
-      total: number
-    }
-  }
-}

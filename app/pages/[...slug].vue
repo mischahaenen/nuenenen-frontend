@@ -5,7 +5,6 @@
         id="main"
         :title="stepEntry.Name"
         :description="stepEntry.Description"
-        :image="stepEntry.logo"
       />
       <component
         :is="getZoneComponent(zone.__component)"
@@ -34,8 +33,6 @@
 </template>
 
 <script setup lang="ts">
-import { usePagesApi } from '~/composables/api/modules/pages'
-import { useStepsApi } from '~/composables/api/modules/steps'
 import { getSectionAnchors } from '~/utils/sectionAnchors'
 import {
   PageZoneImageComponent,
@@ -49,10 +46,10 @@ import {
   PageZoneKastenzettelComponent,
   PageZoneQPComponent,
 } from '#components'
-import type { PageZoneItem } from '~/types/pageZone'
+import type { Page } from '~/types/page'
+import type { PageZone, PageZoneItem } from '~/types/pageZone'
+import type { Step } from '~/types/step'
 
-const { getPage } = usePagesApi()
-const { getStep } = useStepsApi()
 const route = useRoute()
 
 const fullSlug = computed(() => {
@@ -72,28 +69,24 @@ const isStepRoute = computed(
 
 const stepSlug = computed(() => (isStepRoute.value && segments.value[1]) || '')
 
-const { data: page, error: pageError } = await useAsyncData(
-  `page-${fullSlug.value}`,
-  async () => (isStepRoute.value ? null : await getPage(fullSlug.value)),
-  { server: !isStepRoute.value },
-)
+const zoneQuery = { 'populate[pageZone][populate]': '*' }
 
-const { data: step, error: stepError } = await useAsyncData(
-  `step-${stepSlug.value}`,
-  async () => (isStepRoute.value ? await getStep(stepSlug.value) : null),
-  { server: isStepRoute.value },
-)
+const steps = isStepRoute.value
+  ? await useStrapi<(Step & { pageZone: PageZone })[]>('steps', {
+      ...zoneQuery,
+      'filters[Slug][$eq]': stepSlug.value,
+    })
+  : undefined
 
-if (pageError.value || stepError.value) {
-  throw createError({
-    statusCode: 503,
-    statusMessage: 'CMS unavailable',
-    fatal: true,
-  })
-}
+const pages = isStepRoute.value
+  ? undefined
+  : await useStrapi<Page[]>('pages', {
+      ...zoneQuery,
+      'filters[url][$eq]': fullSlug.value,
+    })
 
-const stepEntry = computed(() => step.value?.data[0])
-const pageEntry = computed(() => page.value?.data[0])
+const stepEntry = computed(() => steps?.value?.[0])
+const pageEntry = computed(() => pages?.value?.[0])
 
 if (!(isStepRoute.value ? stepEntry.value : pageEntry.value)) {
   throw createError({

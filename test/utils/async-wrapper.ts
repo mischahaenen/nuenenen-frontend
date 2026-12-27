@@ -5,33 +5,19 @@ import type { Component } from 'vue'
 import type { MountingOptions } from '@vue/test-utils'
 
 type AsyncWrapperOptions = {
-  asyncData?: { data?: unknown; error?: unknown }
+  data?: unknown
   route?: unknown
   props?: Record<string, unknown>
   global?: MountingOptions<unknown>['global']
 }
-
-type AsyncDataOptions = { transform?: (input: { data: unknown }) => unknown }
 
 export async function createAsyncWrapper(
   component: Component,
   options: AsyncWrapperOptions = {},
 ) {
   vi.stubGlobal(
-    'useAsyncData',
-    vi.fn((_key: string, _fn: unknown, opts?: AsyncDataOptions) => {
-      const rawData = options.asyncData?.data ?? null
-      let data: unknown = rawData
-      if (opts?.transform && rawData !== null) {
-        data = opts.transform({ data: rawData })
-      }
-      return Promise.resolve({
-        data: ref(data),
-        error: ref(options.asyncData?.error ?? null),
-        pending: ref(false),
-        refresh: vi.fn(),
-      })
-    }),
+    'useStrapi',
+    vi.fn(async () => ref(options.data)),
   )
 
   if (options.route) {
