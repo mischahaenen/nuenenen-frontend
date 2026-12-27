@@ -17,7 +17,9 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxtjs/google-fonts',
     'nuxt-security',
+    '@nuxtjs/sitemap',
   ],
+  site: { url: 'https://www.pfadi-nuenenen.ch' },
   runtimeConfig: {
     public: {
       strapiUrl,
@@ -176,6 +178,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'de' },
+      titleTemplate: 'Pfadi Nünenen - %s',
       link: [{ rel: 'dns-prefetch', href: `//${imageHost}` }],
     },
   },

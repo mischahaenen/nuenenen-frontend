@@ -54,6 +54,7 @@
     "@nuxt/image": "^2.2.1",
     "@nuxtjs/color-mode": "^4.2.0",
     "@nuxtjs/google-fonts": "^3.2.0",
+    "@nuxtjs/sitemap": "^9.4.1",
     "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@types/node": "^26.6.12",

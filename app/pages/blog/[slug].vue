@@ -26,6 +26,7 @@
 
 <script lang="ts" setup>
 import { useBlogApi } from '~/composables/api/modules/blog'
+import { getExcerpt } from '~/utils/excerpt'
 
 const route = useRoute()
 const { getBlogPost } = useBlogApi()
@@ -58,7 +59,15 @@ if (!post) {
   })
 }
 
-useHead({ title: `Pfadi Nünenen - ${post.slug}` })
+const description = getExcerpt(post.description)
+
+useSeoMeta({
+  title: post.title,
+  ogTitle: post.title,
+  description,
+  ogDescription: description,
+  ogImage: post.images?.[0]?.url,
+})
 </script>
 
 <style scoped lang="scss">

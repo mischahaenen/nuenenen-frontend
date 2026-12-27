@@ -121,17 +121,14 @@ const getZoneComponent = (componentType: string) => {
 }
 
 const title = computed(() => {
-  if (isStepRoute.value && stepEntry.value) {
-    return `Pfadi Nünenen - ${stepEntry.value.Name}`
-  }
-  const pageSlug = pageEntry.value?.slug
-  if (!isStepRoute.value && pageSlug) {
-    return `Pfadi Nünenen - ${
-      pageSlug.charAt(0).toUpperCase() + pageSlug.slice(1)
-    }`
-  }
-  return 'Pfadi Nünenen'
+  if (isStepRoute.value) return stepEntry.value?.Name
+  const pageSlug = pageEntry.value?.slug ?? ''
+  return pageSlug.charAt(0).toUpperCase() + pageSlug.slice(1)
 })
+
+const description = computed(() =>
+  isStepRoute.value ? undefined : pageEntry.value?.description || undefined,
+)
 
 const pageAnchors = computed(() => getSectionAnchors(pageEntry.value?.pageZone))
 const stepAnchors = computed(() => getSectionAnchors(stepEntry.value?.pageZone))
@@ -148,5 +145,10 @@ const getProps = (
   }
 }
 
-useHead(() => ({ title: title.value }))
+useSeoMeta({
+  title,
+  ogTitle: title,
+  description,
+  ogDescription: description,
+})
 </script>

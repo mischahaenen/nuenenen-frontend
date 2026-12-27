@@ -23,5 +23,5 @@ const description = isNotFound
   ? 'Diese Seite gibt es nicht oder nicht mehr.'
   : 'Bitte versuche es später noch einmal.'
 
-useHead({ title: `Pfadi Nünenen - ${title}` })
+useHead({ title })
 </script>

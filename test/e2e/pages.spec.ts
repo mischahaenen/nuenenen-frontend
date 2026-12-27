@@ -67,7 +67,7 @@ for (const [path, [title, ...content]] of Object.entries(pages)) {
   })
 }
 
-for (const path of ['/home', '/abteilung/pfadistufe', '/blog/sommerlager']) {
+for (const path of ['/home', '/abteilung/pfadistufe', '/blog/papiersammlung']) {
   test(`${path} has a working social preview`, async ({ page, request }) => {
     await page.goto(path)
     const meta = (property: string) =>
@@ -77,6 +77,33 @@ for (const path of ['/home', '/abteilung/pfadistufe', '/blog/sommerlager']) {
     expect(await meta('og:url')).toBe(`https://www.pfadi-nuenenen.ch${path}`)
     expect(image.origin).toBe('https://www.pfadi-nuenenen.ch')
     expect(response.headers()['content-type']).toBe('image/webp')
+  })
+}
+
+const logo = 'https://www.pfadi-nuenenen.ch/img/nuenenen_logo.webp'
+const defaultDescription =
+  'Willkommen auf der Webseite der Pfadi Nünenen. Hier findest du alle Informationen über unsere Pfadfindergruppe, kommende Veranstaltungen, Mitgliedschaft und mehr.'
+
+for (const [path, name, description, image] of [
+  ['/home', 'Home', 'Beschreibung von Home', logo],
+  ['/abteilung/pfadistufe', 'Pfadistufe', defaultDescription, logo],
+  [
+    '/blog/sommerlager',
+    'Sommerlager im Testwald',
+    'Zwei Wochen im Zelt',
+    'https://files.example.org/sarasani.webp',
+  ],
+  ['/blog/papiersammlung', 'Papiersammlung', defaultDescription, logo],
+] as const) {
+  test(`${path} has its own title and preview`, async ({ page }) => {
+    await page.goto(path)
+    const meta = (attribute: string) =>
+      page.locator(`meta[${attribute}]`).getAttribute('content')
+    await expect(page).toHaveTitle(`Pfadi Nünenen - ${name}`)
+    expect(await meta('property="og:title"')).toBe(name)
+    expect(await meta('name="description"')).toBe(description)
+    expect(await meta('property="og:description"')).toBe(description)
+    expect(await meta('property="og:image"')).toBe(image)
   })
 }
 
