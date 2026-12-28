@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import type { Mock } from 'vitest'
-import { useSliderNavigation } from '~/composables/useSliderNavigation'
+import { useSliderNavigation } from '../../../app/composables/useSliderNavigation'
 
 const mockImages = [
   {

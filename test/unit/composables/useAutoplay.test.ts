@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import type { Mock } from 'vitest'
-import { useAutoplay } from '~/composables/useAutoplay'
+import { useAutoplay } from '../../../app/composables/useAutoplay'
 
 const mockImages = [
   { id: 1, name: 'img1.jpg', hash: 'hash1', ext: '.jpg' },

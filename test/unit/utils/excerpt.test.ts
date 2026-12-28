@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { BlocksContent } from 'vue-strapi-blocks-renderer'
-import { getExcerpt } from '~/utils/excerpt'
+import { getExcerpt } from '../../../app/utils/excerpt'
 
 const paragraph = (...texts: string[]): BlocksContent[number] => ({
   type: 'paragraph',
