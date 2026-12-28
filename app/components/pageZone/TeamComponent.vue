@@ -7,16 +7,11 @@
       class="user-card"
       :aria-label="leader.Name + ', ' + leader.Position"
     >
-      <NuxtImg
+      <StrapiImage
         v-if="leader.Image"
         class="image"
-        format="webp"
-        loading="lazy"
-        provider="strapi"
-        :src="leader.Image.hash + leader.Image.ext"
-        :alt="leader.Image.alternativeText || leader.Image.name"
-        sizes="100vw sm:50vw md:400px"
-        :modifiers="{ breakpoint: 'small' }"
+        :image="leader.Image"
+        sizes="xs:100vw sm:50vw md:400px"
       />
       <article class="user-card__content">
         <h3>{{ leader.Name }}</h3>

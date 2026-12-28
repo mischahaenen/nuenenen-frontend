@@ -63,7 +63,7 @@
       <p>Hier wurde noch nichts veröffentlicht.</p>
       <img
         src="/svg/not_found.svg"
-        alt="Illustration of an alien indicating that nothing has been found"
+        alt="Ein Ausserirdischer zeigt, dass hier nichts gefunden wurde"
       />
     </div>
   </div>

@@ -5,13 +5,11 @@
     :aria-label="image.alternativeText || image.name"
   >
     <div class="image-container">
-      <NuxtImg
+      <StrapiImage
         class="slide-image"
-        format="webp"
-        provider="strapi"
-        :src="image.hash + image.ext"
-        :alt="image.alternativeText || image.name"
-        sizes="100vw sm:50vw md:400px"
+        :image="image"
+        loading="eager"
+        sizes="xs:100vw md:768px"
         role="button"
         :aria-label="`${
           image.alternativeText || image.name

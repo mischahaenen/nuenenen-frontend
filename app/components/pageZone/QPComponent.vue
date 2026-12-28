@@ -21,22 +21,18 @@
     </li>
   </ul>
   <a v-if="props.zone.Document" :href="props.zone.Document.url" download=""
-    ><NuxtImg
+    ><StrapiImage
       v-if="props.zone.Image"
       class="qp-image"
-      format="webp"
-      provider="strapi"
-      :src="props.zone.Image.hash + props.zone.Image.ext"
-      :alt="props.zone.Image.alternativeText || props.zone.Image.name"
-      sizes="100vw sm:50vw md:400px"
-      :modifiers="{ breakpoint: 'large' }"
+      :image="props.zone.Image"
+      sizes="xs:100vw sm:50vw md:400px"
     />
   </a>
-  <NuxtImg
+  <StrapiImage
     v-else-if="props.zone.Image"
     class="qp-image"
-    :src="props.zone.Image.url"
-    :alt="props.zone.Image.alternativeText || props.zone.Image.name"
+    :image="props.zone.Image"
+    sizes="xs:100vw sm:50vw md:400px"
   />
 </template>
 

@@ -29,14 +29,12 @@
       </button>
 
       <div class="fullscreen-image-container" @click.stop>
-        <NuxtImg
+        <StrapiImage
           v-if="currentImage"
-          format="webp"
-          provider="strapi"
           class="fullscreen-image"
-          :src="currentImage.hash + currentImage.ext"
-          :alt="currentImage.alternativeText || currentImage.name"
-          sizes="100vw"
+          :image="currentImage"
+          loading="eager"
+          sizes="xs:100vw md:100vw xxl:100vw"
         />
       </div>
 

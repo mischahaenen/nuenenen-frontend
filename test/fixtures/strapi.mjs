@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { collections } from './content.mjs'
 
@@ -114,7 +115,13 @@ const respond = ({ method, url }) => {
   return content ? [200, find(content, searchParams)] : [404, { data: null }]
 }
 
+const photo = readFileSync(new URL('photo.webp', import.meta.url))
+
 createServer((request, response) => {
+  if (request.url.startsWith('/uploads/')) {
+    response.writeHead(200, { 'Content-Type': 'image/webp' })
+    return response.end(photo)
+  }
   const [status, body] = respond(request)
   response.writeHead(status, {
     'Access-Control-Allow-Origin': '*',

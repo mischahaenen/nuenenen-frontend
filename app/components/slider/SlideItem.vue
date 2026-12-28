@@ -1,13 +1,11 @@
 <template>
   <figure class="slide" :class="{ active: isActive }" :aria-hidden="!isActive">
     <div class="image-container">
-      <NuxtImg
-        format="webp"
-        provider="strapi"
+      <StrapiImage
         class="slide-image"
-        :src="image.hash + image.ext"
-        :alt="image.alternativeText || image.name"
-        sizes="100vw sm:50vw md:400px"
+        :image="image"
+        :loading="index === 0 ? 'eager' : 'lazy'"
+        sizes="xs:100vw md:768px"
         :tabindex="isActive ? 0 : -1"
         role="button"
         :aria-label="`${

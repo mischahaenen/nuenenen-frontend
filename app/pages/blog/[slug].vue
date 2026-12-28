@@ -44,13 +44,17 @@ if (!post) {
 }
 
 const description = getExcerpt(post.description)
+const previewImage = post.images?.[0]
 
 useSeoMeta({
   title: post.title,
   ogTitle: post.title,
   description,
   ogDescription: description,
-  ogImage: post.images?.[0]?.url,
+  ogImage:
+    previewImage?.formats?.large?.url ??
+    previewImage?.formats?.medium?.url ??
+    previewImage?.url,
 })
 </script>
 

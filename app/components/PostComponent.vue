@@ -7,12 +7,10 @@
   >
     <article :class="cardClasses">
       <div class="card-image-wrapper">
-        <NuxtImg
+        <StrapiImage
           v-if="coverImage"
           class="card-image"
-          format="webp"
-          provider="strapi"
-          :src="coverImage.hash + coverImage.ext"
+          :image="coverImage"
           :alt="
             coverImage.alternativeText ||
             coverImage.name ||
@@ -65,8 +63,6 @@
 </template>
 
 <script lang="ts" setup>
-import { defineProps } from 'vue'
-
 const props = defineProps<{
   post: Post | undefined
   isFirst: boolean

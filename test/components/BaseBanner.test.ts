@@ -33,13 +33,11 @@ const createWrapper = (props = {}) => {
             'src',
             'alt',
             'format',
-            'provider',
             'sizes',
             'quality',
             'loading',
             'width',
             'height',
-            'modifiers',
           ],
         },
         NuxtLink: {
@@ -63,8 +61,9 @@ test('renders the component with banner image and text', () => {
 
 test('renders NuxtImg with correct props when image is provided', () => {
   const image = {
-    hash: 'custom-hash',
-    ext: '.jpg',
+    url: 'https://files.example.org/custom-hash.jpg',
+    width: 3072,
+    height: 4096,
     name: 'custom-banner.jpg',
     alternativeText: 'Custom banner alt text',
   }
@@ -73,11 +72,12 @@ test('renders NuxtImg with correct props when image is provided', () => {
   const imgs = wrapper.findAllComponents({ name: 'NuxtImg' })
 
   expect(imgs.length).toBeGreaterThan(0)
-  const bannerImg = imgs.find((i) => i.props('src') === 'custom-hash.jpg')
+  const bannerImg = imgs.find((i) => i.props('src') === image.url)
   expect(bannerImg).toBeTruthy()
   expect(bannerImg!.props('alt')).toContain('Custom banner alt text')
-  expect(bannerImg!.props('format')).toBe('webp')
-  expect(bannerImg!.props('provider')).toBe('strapi')
+  expect(bannerImg!.props('width')).toBe(3072)
+  expect(bannerImg!.props('height')).toBe(4096)
+  expect(bannerImg!.props('loading')).toBe('eager')
 })
 
 test('renders banner title and description correctly', () => {
@@ -177,4 +177,11 @@ test('does not render action button when props are missing', () => {
   })
   const btn = wrapper.find('.btn-link')
   expect(btn.exists()).toBe(false)
+})
+
+test('loads the camp illustration first, described in German', () => {
+  const camp = createWrapper({ image: null }).find('img[alt^="Illustration"]')
+  expect(camp.attributes('alt')).toContain('Pfadfinderlagers')
+  expect(camp.attributes('loading')).toBe('eager')
+  expect(camp.attributes('fetchpriority')).toBe('high')
 })

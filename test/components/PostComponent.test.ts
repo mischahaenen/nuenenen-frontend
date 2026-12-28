@@ -57,10 +57,11 @@ const createWrapper = (props = {}) => {
             'src',
             'alt',
             'format',
-            'provider',
             'sizes',
             'loading',
             'fetchpriority',
+            'width',
+            'height',
           ],
         },
         ReadingTime: {
@@ -101,10 +102,12 @@ test('renders post image with correct props', () => {
   const wrapper = createWrapper()
   const image = wrapper.findComponent({ name: 'NuxtImg' })
   expect(image.exists()).toBe(true)
-  expect(image.props('src')).toBe('test-image-hash.webp')
+  expect(image.props('src')).toBe(
+    'https://files.example.org/test-image-hash.webp',
+  )
   expect(image.props('alt')).toBe('Test image alt text')
-  expect(image.props('format')).toBe('webp')
-  expect(image.props('provider')).toBe('strapi')
+  expect(image.props('width')).toBe(800)
+  expect(image.props('height')).toBe(600)
 })
 
 test('renders placeholder when no images are available', () => {

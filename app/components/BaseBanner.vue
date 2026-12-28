@@ -31,42 +31,39 @@
         format="webp"
         loading="eager"
         src="img/nuenenen_logo.webp"
-        alt="Nünenen Logo which shows a rocket"
+        alt="Rakete aus dem Logo der Pfadi Nünenen"
         width="250"
         height="250"
         sizes="(max-width: 768px) 150px, (max-width: 1200px) 200px, 250px"
       />
-      <NuxtImg
+      <StrapiImage
         v-else
         class="custom-background-image"
-        format="webp"
         loading="eager"
-        provider="strapi"
-        :src="props.image.hash + props.image.ext"
+        :image="props.image"
         :alt="props.image.alternativeText || props.image.name + ' Logo'"
-        width="400"
-        height="400"
         sizes="(max-width: 768px) 300px, (max-width: 1200px) 350px, 400px"
-        :modifiers="{ breakpoint: 'medium' }"
       />
     </section>
     <ClientOnly>
       <img
         class="woods full-width"
         :src="rocketLaunchSvg"
-        loading="lazy"
+        loading="eager"
+        fetchpriority="high"
         width="1920"
         height="400"
-        alt="Scout camp illustration with tents and campfire"
+        :alt="campAlt"
       />
       <template #fallback>
         <img
           class="woods full-width"
           src="/svg/rocket_launch_white.svg"
-          loading="lazy"
+          loading="eager"
+          fetchpriority="high"
           width="1920"
           height="400"
-          alt="Illustration eines Pfadfinderlagers mit zwei Zelten, einer Feuerstelle mit brennendem Lagerfeuer, einem Holzpodest in der Mitte, Baumstämmen, einer Fahne und dem schweizerischen Pfadfinderlogo, das über dem Podest schwebt. Im Hintergrund sind Hügel, fliegende Vögel und eine rosa Farbpalette zu sehen.“"
+          :alt="campAlt"
         />
       </template>
     </ClientOnly>
@@ -74,8 +71,10 @@
 </template>
 
 <script lang="ts" setup>
-import { defineProps } from 'vue'
 const colorMode = useColorMode()
+
+const campAlt =
+  'Illustration eines Pfadfinderlagers mit zwei Zelten, einer Feuerstelle mit brennendem Lagerfeuer, einem Holzpodest in der Mitte, Baumstämmen, einer Fahne und dem schweizerischen Pfadfinderlogo, das über dem Podest schwebt. Im Hintergrund sind Hügel, fliegende Vögel und eine rosa Farbpalette zu sehen.'
 
 const scrollY = useScrollY()
 const rocketSpeed = computed(() => 20 + scrollY.value * -0.5)
