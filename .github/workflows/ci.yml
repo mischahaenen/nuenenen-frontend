@@ -108,3 +108,12 @@ jobs:
             exit 1
           fi
           grep -F 'CMS unavailable' build.log || { cat build.log; exit 1; }
+
+      - name: Build must fail when one CMS endpoint fails
+        run: |
+          FIXTURE_FAIL=navigation,footer,teams PORT=41337 node test/fixtures/strapi.mjs &
+          if STRAPI_URL=http://localhost:41337 npm run generate > build.log 2>&1; then
+            echo "The build succeeded although the CMS failed"
+            exit 1
+          fi
+          grep -E 'CMS unavailable: (navigation|footer|teams)' build.log || { cat build.log; exit 1; }

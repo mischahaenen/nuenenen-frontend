@@ -7,10 +7,6 @@ export type Footer = {
   Images: Image[]
 }
 
-export type FooterResonse = {
-  data: Footer
-}
-
 export type Link = {
   Name: string
   Link: string

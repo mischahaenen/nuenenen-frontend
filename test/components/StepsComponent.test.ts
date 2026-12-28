@@ -1,13 +1,7 @@
 import { expect, test, vi } from 'vitest'
+import { ref } from 'vue'
 import { mount, flushPromises } from '@vue/test-utils'
 import StepsComponent from '~/components/pageZone/StepsComponent.vue'
-
-// Mock the API composable
-vi.mock('~/composables/api/modules/steps', () => ({
-  useStepsApi: () => ({
-    getSteps: vi.fn(),
-  }),
-}))
 
 const createWrapper = async (props = {}) => {
   const defaultProps = {
@@ -65,7 +59,6 @@ const createWrapper = async (props = {}) => {
     },
   )
 
-  // Wait for async setup and all promises to resolve
   await flushPromises()
   return wrapper
 }
@@ -163,10 +156,29 @@ test('has correct section structure', async () => {
   const section = wrapper.find('section')
   expect(section.exists()).toBe(true)
 
-  // Check that all main elements are present
   expect(wrapper.findComponent({ name: 'TitleComponent' }).exists()).toBe(true)
   expect(wrapper.findComponent({ name: 'RichTextComponent' }).exists()).toBe(
     true,
   )
   expect(wrapper.find('.step-grid').exists()).toBe(true)
+})
+
+test('shows the zone steps that are in the step order, in that order', async () => {
+  const logo = { hash: 'logo', ext: '.webp', name: 'Logo' }
+  vi.mocked(useStrapi).mockResolvedValueOnce(
+    ref([
+      { id: 1, Name: 'Pfadistufe', Slug: 'pfadistufe', logo },
+      { id: 2, Name: 'Biberstufe', Slug: 'biberstufe', logo },
+      { id: 3, Name: 'Archiv', Slug: 'archiv', logo },
+      { id: 4, Name: 'Wolfsstufe', Slug: 'wolfsstufe', logo },
+    ]),
+  )
+  const wrapper = await createWrapper({
+    zone: { Title: 'Stufen', steps: [{ id: 1 }, { id: 2 }, { id: 3 }] },
+  })
+
+  expect(wrapper.findAll('h3').map((heading) => heading.text())).toEqual([
+    'Biberstufe',
+    'Pfadistufe',
+  ])
 })

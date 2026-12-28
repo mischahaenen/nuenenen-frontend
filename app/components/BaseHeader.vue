@@ -1,8 +1,4 @@
 <template>
-  <template v-if="error">
-    <p>{{ error }}</p>
-    <p>{{ navigation }}</p>
-  </template>
   <template v-if="navigation">
     <header class="header" :class="{ 'header-scrolled': scroll > 50 }">
       <a class="skip-main" href="#main">Zum Hauptinhalt</a>
@@ -23,7 +19,6 @@
       </nuxt-link>
 
       <nav
-        v-if="navigation"
         class="nav"
         :class="{ 'nav-expanded': navExpanded }"
         aria-label="Navigation"
@@ -46,7 +41,7 @@
         </button>
         <ul class="nav-links">
           <li
-            v-for="page in navigation.data.pages"
+            v-for="page in navigation"
             :key="page.slug"
             class="nav-item"
             :class="{
@@ -95,37 +90,33 @@
           </li>
         </ul>
       </nav>
-      <nav v-else aria-label="Navigation">
-        <ul class="nav-links">
-          <li class="nav-item">
-            <nuxt-link to="/home">Home</nuxt-link>
-          </li>
-          <li class="nav-item">
-            <nuxt-link to="/kontakt">Kontakt</nuxt-link>
-          </li>
-        </ul>
-      </nav>
     </header>
   </template>
 </template>
 
 <script lang="ts" setup>
-import { useNavigationApi } from '~/composables/api/modules/navigation'
+import type { Page } from '~/types/page'
+import { getMenuSections } from '~/utils/sectionAnchors'
 
 const scroll = useScrollY()
 const navExpanded = useState(() => false)
-const { getNavigation } = useNavigationApi()
 
-const { data: navigation, error } = await useAsyncData('navigation', () =>
-  getNavigation(),
+const navigation = await useStrapi(
+  'navigation',
+  { 'populate[pages][populate][pageZone]': 'true' },
+  ({ pages }: { pages: Page[] }) =>
+    pages.map((page) => ({
+      id: page.id,
+      slug: page.slug,
+      url: page.url,
+      sections: page.ShowSectionsInMenu ? getMenuSections(page.pageZone) : [],
+    })),
 )
 
 const toggleNav = () => {
   navExpanded.value = !navExpanded.value
 }
 
-// Which page's section dropdown is open (desktop). Opens on hover/focus via
-// CSS too; this state is for click/touch and keyboard users.
 const openDropdown = ref<number | null>(null)
 
 const toggleDropdown = (id: number) => {
@@ -242,7 +233,6 @@ a.skip-main:active {
   text-decoration: none;
 }
 
-// Section dropdown (desktop)
 .nav-item--has-dropdown {
   position: relative;
   display: flex;
@@ -287,7 +277,6 @@ a.skip-main:active {
     transform 0.2s ease,
     visibility 0.2s;
 
-  // Invisible bridge so the dropdown does not close when moving the mouse down
   &::before {
     content: '';
     position: absolute;
@@ -479,7 +468,6 @@ a.skip-main:active {
     display: none;
   }
 
-  // Inside the mobile menu the sections are always listed, indented
   .nav-dropdown,
   .nav-item--has-dropdown:hover .nav-dropdown,
   .nav-item--has-dropdown:focus-within .nav-dropdown,

@@ -14,15 +14,3 @@ export type Page = {
   updatedAt: string
   publishedAt: string
 }
-
-export type PageResponse = {
-  data: Page[]
-  meta: {
-    pagination: {
-      page: number
-      pageSize: number
-      pageCount: number
-      total: number
-    }
-  }
-}

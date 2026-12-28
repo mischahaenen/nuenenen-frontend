@@ -15,7 +15,7 @@ npm install
 
 Create a `.env` file with these variables:
 
-- `STRAPI_URL`: Strapi API, for example `http://localhost:1337/api`
+- `STRAPI_URL`: Strapi origin, for example `http://localhost:1337`
 - `RECAPTCHA_SITE_KEY`: reCAPTCHA key for the contact form
 
 ## Scripts

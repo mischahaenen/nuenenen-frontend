@@ -31,50 +31,28 @@
 </template>
 
 <script setup lang="ts">
-import { useStepsApi } from '~/composables/api/modules/steps'
+import type { Image } from '~/types/image'
 import type { StepZone } from '~/types/pageZone'
 import type { Step } from '~/types/step'
-
-const { getSteps } = useStepsApi()
+import { STEP_ORDER, orderSteps, stepListQuery } from '~/utils/steps'
 
 const props = defineProps<{
   zone: StepZone
   index: number
 }>()
 
-const { data: allSteps } = await useAsyncData(`steps`, () => getSteps(), {
-  server: true,
-  transform: (data) => {
-    if (!data) return []
-    return data.data ?? []
-  },
-})
-
-const STEP_ORDER = [
-  'biberstufe',
-  'wolfsstufe',
-  'pfadistufe',
-  'piostufe',
-  'roverstufe',
-  'elternrat',
-  'biberstufeinfos',
-  'wolfsstufeinfos',
-  'pfadistufeinfos',
-  'piostufeinfos',
-  'roverstufeinfos',
-]
-
-const stepOrder = (step: Step) => STEP_ORDER.indexOf(step.Slug.toLowerCase())
+const allSteps = await useStrapi<(Step & { logo: Image })[]>(
+  'steps',
+  stepListQuery,
+)
 
 const filteredSteps = computed(() =>
-  (props.zone.steps ?? [])
-    .map((zoneStep) =>
-      allSteps.value?.find((fullStep) => fullStep.id === zoneStep.id),
-    )
-    .filter(
-      (fullStep): fullStep is Step => !!fullStep && stepOrder(fullStep) !== -1,
-    )
-    .sort((a, b) => stepOrder(a) - stepOrder(b)),
+  orderSteps(
+    (props.zone.steps ?? []).flatMap((zoneStep) =>
+      (allSteps.value ?? []).filter((step) => step.id === zoneStep.id),
+    ),
+    STEP_ORDER,
+  ),
 )
 </script>
 

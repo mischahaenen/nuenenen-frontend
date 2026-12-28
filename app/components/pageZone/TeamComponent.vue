@@ -38,25 +38,24 @@
 
 <script setup lang="ts">
 import type { Group } from '~/types/pageZone'
-import { useLeaderApi } from '~/composables/api/modules/leader'
 import type { Leader } from '~/types/leader'
 
-const { getLeaders } = useLeaderApi()
 const props = defineProps<{
   zone: Group
   index: number
 }>()
 
-const { data: allLeaders } = await useAsyncData('all-leaders', () =>
-  getLeaders(),
-)
+const allLeaders = await useStrapi<Leader[]>('teams', {
+  populate: '*',
+  'pagination[pageSize]': 100,
+})
 
 const sortedLeaders = computed(() => {
-  if (!allLeaders.value?.data || !props.zone.leaders) {
+  if (!allLeaders.value || !props.zone.leaders) {
     return []
   }
   const zoneLeaderIds = props.zone.leaders.map((leader: Leader) => leader.id)
-  const filteredLeaders = allLeaders.value.data.filter((leader: Leader) =>
+  const filteredLeaders = allLeaders.value.filter((leader: Leader) =>
     zoneLeaderIds.includes(leader.id),
   )
 

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 const sha256 = (source: string) =>
   `'sha256-${createHash('sha256').update(source).digest('base64')}'`
 const nuxtImageErrorHandler = "this.setAttribute('data-error', 1)"
-const strapiUrl = process.env.STRAPI_URL ?? 'http://localhost:1337/api'
+const strapiUrl = process.env.STRAPI_URL ?? 'http://localhost:1337'
 const imageHost =
   'nuenenen-strapi-aws-s3-images-bucket.s3.eu-central-1.amazonaws.com'
 

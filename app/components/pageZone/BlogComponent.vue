@@ -79,53 +79,34 @@
 </template>
 
 <script lang="ts" setup>
-import { useBlogApi } from '~/composables/api/modules/blog'
-import { useStepsApi } from '~/composables/api/modules/steps'
+import type { Post } from '~/types/post'
 import type { BlogZone } from '~/types/pageZone'
 import type { Step } from '~/types/step'
-
-const { getBlogPosts } = useBlogApi()
-const { getStepNames } = useStepsApi()
+import { MAIN_STEPS, orderSteps, stepListQuery } from '~/utils/steps'
 
 const props = defineProps<{
   zone: BlogZone
   index: number
 }>()
 
-const STEP_ORDER = [
-  'biberstufe',
-  'wolfsstufe',
-  'pfadistufe',
-  'piostufe',
-  'roverstufe',
-]
-
-const { data: postsData } = await useAsyncData('blog-posts', () =>
-  getBlogPosts(),
-)
-const { data: stepsData } = await useAsyncData('blog-steps', () =>
-  getStepNames(),
-)
+const allPosts = await useStrapi<Post[]>('blogs', {
+  populate: '*',
+  sort: 'createdAt:desc',
+  'pagination[pageSize]': 100,
+})
+const allSteps = await useStrapi<Step[]>('steps', stepListQuery)
 
 const activeButton = ref<string>('all')
 
 const posts = computed(() =>
-  (postsData.value?.data ?? []).filter(
+  (allPosts.value ?? []).filter(
     (post) =>
       !!post.slug &&
       (activeButton.value === 'all' || post.step?.Name === activeButton.value),
   ),
 )
 
-const steps = computed<Step[]>(() =>
-  (stepsData.value?.data ?? [])
-    .filter((s) => STEP_ORDER.includes(s.Slug?.toLowerCase()))
-    .sort(
-      (a, b) =>
-        STEP_ORDER.indexOf(a.Slug?.toLowerCase()) -
-        STEP_ORDER.indexOf(b.Slug?.toLowerCase()),
-    ),
-)
+const steps = computed(() => orderSteps(allSteps.value ?? [], MAIN_STEPS))
 </script>
 <style scoped lang="scss">
 .post-grid.wrapper {

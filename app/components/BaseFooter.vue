@@ -20,9 +20,9 @@
     </ClientOnly>
     <div class="footer-content">
       <div>
-        <h2>{{ footer.data.Title }}</h2>
+        <h2>{{ footer.Title }}</h2>
         <ul>
-          <li v-for="link of footer.data.Links" :key="link.Link">
+          <li v-for="link of footer.Links" :key="link.Link">
             <a :href="link.Link" target="_blank">{{ link.Name }}</a>
           </li>
           <li>
@@ -80,7 +80,7 @@
       <div class="sponsorLogo">
         <h2>Sponsoren</h2>
         <NuxtImg
-          v-for="image of footer.data.Images"
+          v-for="image of footer.Images"
           :key="image.name"
           :src="image.url"
           :alt="image.name"
@@ -92,19 +92,10 @@
 </template>
 
 <script setup lang="ts">
-import { useFooterApi } from '~/composables/api/modules/footer'
+import type { Footer } from '~/types/footer'
 
-const { getFooter } = useFooterApi()
 const colorMode = useColorMode()
-const { data: footer, error } = await useAsyncData('footer', () => getFooter())
-
-if (error.value) {
-  throw createError({
-    statusCode: 503,
-    statusMessage: 'CMS unavailable',
-    fatal: true,
-  })
-}
+const footer = await useStrapi<Footer>('footer', { populate: '*' })
 
 const modeHeader = computed(() => {
   return colorMode.value === 'dark'

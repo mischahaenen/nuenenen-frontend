@@ -10,23 +10,7 @@ const vueApisWithoutDomNames = Object.entries(Vue).filter(
 Object.assign(globalThis, Object.fromEntries(vueApisWithoutDomNames))
 
 const mockNuxtComposables = {
-  useAsyncData: vi.fn((_key, _fn, opts) => {
-    const mockData = null
-    const result = {
-      data: { value: opts?.transform ? opts.transform(null) : mockData },
-      error: { value: null },
-      pending: { value: false },
-      refresh: vi.fn(),
-    }
-    return Promise.resolve(result)
-  }),
-  useRuntimeConfig: vi.fn(() => ({
-    public: {
-      strapi: {
-        url: 'http://localhost:1337',
-      },
-    },
-  })),
+  useStrapi: vi.fn(async () => Vue.ref()),
   useHead: vi.fn(),
   useSeoMeta: vi.fn(),
   useRoute: vi.fn(() => ({
