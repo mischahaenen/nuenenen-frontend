@@ -71,16 +71,17 @@
           {{ props.zone.Location }}
         </li>
       </ul>
-      <button class="btn btn-primary mt-medium" @click="deregister()">
+      <NuxtLink
+        class="btn btn-primary btn-link mt-medium"
+        :to="{ path: '/kontakt', query: stufe ? { stufe } : {} }"
+      >
         Abmelden
-      </button>
+      </NuxtLink>
     </div>
   </div>
 </template>
 
 <script setup lang="ts" defer>
-import { useDeregisterStore } from '~/store/deregister'
-
 const props = defineProps<{
   zone: KastenzettelZone
   index: number
@@ -95,15 +96,8 @@ const dayAndMonth = (date: string) =>
 const fullDate = (date: string) =>
   formatDate(date, { day: '2-digit', month: 'short', year: 'numeric' })
 
-const deregister = async () => {
-  const route = useRoute()
-  const deregisterStore = useDeregisterStore()
-  const stepSlug = Array.isArray(route.params.slug)
-    ? route.params.slug[1]
-    : route.params.slug
-  deregisterStore.setStep(stepSlug ?? '')
-  await navigateTo('/kontakt')
-}
+const { slug } = useRoute().params
+const stufe = (Array.isArray(slug) ? slug[1] : slug)?.replace(/infos$/, '')
 </script>
 
 <style scoped lang="scss">
