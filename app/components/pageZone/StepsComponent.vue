@@ -1,33 +1,26 @@
 <template>
-  <section
-    :class="[
-      'pt-medium pb-medium full-width content-grid',
-      props.index % 2 === 0 ? '' : ' bg-accent-50 dark:bg-primary-700',
-    ]"
-  >
-    <TitleComponent :title="props.zone.Title" :index="index"></TitleComponent>
-    <RichTextComponent :content="props.zone.Description" />
-    <div class="mt-medium step-grid">
-      <article v-for="step of filteredSteps" :key="step.Name" class="step-item">
-        <nuxt-link :to="'abteilung/' + step.Slug">
-          <NuxtImg
-            class="step-image"
-            format="webp"
-            loading="lazy"
-            provider="strapi"
-            :src="step.logo.hash + step.logo.ext"
-            :alt="step.logo.name"
-            sizes="100vw sm:50vw md:400px"
-            :modifiers="{ breakpoint: 'small' }"
-          />
-          <div class="step-content">
-            <h3>{{ step.Name }}</h3>
-            <p>{{ step.Description }}</p>
-          </div>
-        </nuxt-link>
-      </article>
-    </div>
-  </section>
+  <TitleComponent :title="props.zone.Title" :index="index"></TitleComponent>
+  <RichTextComponent :content="props.zone.Description" />
+  <div class="mt-medium step-grid">
+    <article v-for="step of filteredSteps" :key="step.Name" class="step-item">
+      <nuxt-link :to="'abteilung/' + step.Slug">
+        <NuxtImg
+          class="step-image"
+          format="webp"
+          loading="lazy"
+          provider="strapi"
+          :src="step.logo.hash + step.logo.ext"
+          :alt="step.logo.name"
+          sizes="100vw sm:50vw md:400px"
+          :modifiers="{ breakpoint: 'small' }"
+        />
+        <div class="step-content">
+          <h3>{{ step.Name }}</h3>
+          <p>{{ step.Description }}</p>
+        </div>
+      </nuxt-link>
+    </article>
+  </div>
 </template>
 
 <script setup lang="ts">

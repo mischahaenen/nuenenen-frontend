@@ -1,38 +1,34 @@
 <template>
   <main class="content-grid">
-    <template v-if="isStepRoute && stepEntry">
-      <BaseBanner
-        id="main"
-        :title="stepEntry.Name"
-        :description="stepEntry.Description"
-      />
-      <component
-        :is="getZoneComponent(zone.__component)"
-        v-for="(zone, index) in stepEntry.pageZone"
-        :key="`${zone.__component}-${index}`"
-        v-bind="getProps(zone, index, stepAnchors)"
-      />
-    </template>
-
-    <template v-else-if="!isStepRoute && pageEntry">
-      <BaseBanner
-        id="main"
-        :title="pageEntry.title"
-        :description="pageEntry.description"
-        :action-button-name="pageEntry.ActionButtonName"
-        :action-button-link="pageEntry.ActionButtonLink"
-      />
-      <component
-        :is="getZoneComponent(zone.__component)"
-        v-for="(zone, index) in pageEntry.pageZone"
-        :key="`${zone.__component}-${index}`"
-        v-bind="getProps(zone, index, pageAnchors)"
-      />
+    <BaseBanner
+      id="main"
+      :title="content.title"
+      :description="content.description"
+      :action-button-name="content.actionButtonName"
+      :action-button-link="content.actionButtonLink"
+    />
+    <template
+      v-for="(zone, index) in content.zones"
+      :key="`${zone.__component}-${index}`"
+    >
+      <section
+        v-if="!isEmptyDocument(zone)"
+        :id="anchors[index] ?? undefined"
+        class="full-width content-grid pt-medium pb-medium"
+        :class="{ 'bg-accent-50 dark:bg-primary-700': index % 2 === 0 }"
+      >
+        <component
+          :is="zoneComponents[zone.__component]"
+          :zone
+          :index="index + 1"
+        />
+      </section>
     </template>
   </main>
 </template>
 
 <script setup lang="ts">
+import type { Component } from 'vue'
 import { getSectionAnchors } from '~/utils/sectionAnchors'
 import {
   PageZoneImageComponent,
@@ -47,45 +43,57 @@ import {
   PageZoneQPComponent,
 } from '#components'
 
+type PageContent = {
+  title: string
+  description: string
+  actionButtonName?: string | null
+  actionButtonLink?: string | null
+  metaTitle: string
+  metaDescription?: string
+  zones: PageZone
+}
+
 const route = useRoute()
 
-const fullSlug = computed(() => {
-  if (route.params.slug) {
-    return Array.isArray(route.params.slug)
-      ? route.params.slug.join('/')
-      : route.params.slug
-  }
-  return 'home'
-})
-
-const segments = computed(() => [route.params.slug].flat())
-
-const isStepRoute = computed(
-  () => segments.value[0] === 'abteilung' && segments.value.length === 2,
-)
-
-const stepSlug = computed(() => (isStepRoute.value && segments.value[1]) || '')
+const segments = [route.params.slug ?? []].flat()
+const fullSlug = segments.join('/') || 'home'
+const stepSlug =
+  segments[0] === 'abteilung' && segments.length === 2 ? segments[1] : undefined
 
 const zoneQuery = { 'populate[pageZone][populate]': '*' }
 
-const steps = isStepRoute.value
-  ? await useStrapi<(Step & { pageZone: PageZone })[]>('steps', {
-      ...zoneQuery,
-      'filters[Slug][$eq]': stepSlug.value,
-    })
-  : undefined
+const result = await (stepSlug !== undefined
+  ? useStrapi<(Step & { pageZone: PageZone })[], PageContent | null>(
+      'steps',
+      { ...zoneQuery, 'filters[Slug][$eq]': stepSlug },
+      ([step]) =>
+        step
+          ? {
+              title: step.Name,
+              description: step.Description,
+              metaTitle: step.Name,
+              zones: step.pageZone,
+            }
+          : null,
+    )
+  : useStrapi<Page[], PageContent | null>(
+      'pages',
+      { ...zoneQuery, 'filters[url][$eq]': fullSlug },
+      ([page]) =>
+        page
+          ? {
+              title: page.title,
+              description: page.description,
+              actionButtonName: page.ActionButtonName,
+              actionButtonLink: page.ActionButtonLink,
+              metaTitle: page.slug.charAt(0).toUpperCase() + page.slug.slice(1),
+              metaDescription: page.description || undefined,
+              zones: page.pageZone,
+            }
+          : null,
+    ))
 
-const pages = isStepRoute.value
-  ? undefined
-  : await useStrapi<Page[]>('pages', {
-      ...zoneQuery,
-      'filters[url][$eq]': fullSlug.value,
-    })
-
-const stepEntry = computed(() => steps?.value?.[0])
-const pageEntry = computed(() => pages?.value?.[0])
-
-if (!(isStepRoute.value ? stepEntry.value : pageEntry.value)) {
+if (!result.value) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Page not found',
@@ -93,7 +101,13 @@ if (!(isStepRoute.value ? stepEntry.value : pageEntry.value)) {
   })
 }
 
-const componentMap = {
+const content = result.value
+const anchors = getSectionAnchors(content.zones)
+
+const isEmptyDocument = (zone: PageZoneItem) =>
+  zone.__component === 'pages.document' && !zone.files
+
+const zoneComponents: Record<PageZoneItem['__component'], Component> = {
   'pages.image': PageZoneImageComponent,
   'pages.section': PageZoneSectionComponent,
   'pages.blog': PageZoneBlogComponent,
@@ -104,41 +118,12 @@ const componentMap = {
   'pages.group': PageZoneTeamComponent,
   'pages.kastenzeddel': PageZoneKastenzettelComponent,
   'pages.quartalsprogramm': PageZoneQPComponent,
-} as const
-
-const getZoneComponent = (componentType: string) => {
-  return componentMap[componentType as keyof typeof componentMap]
-}
-
-const title = computed(() => {
-  if (isStepRoute.value) return stepEntry.value?.Name
-  const pageSlug = pageEntry.value?.slug ?? ''
-  return pageSlug.charAt(0).toUpperCase() + pageSlug.slice(1)
-})
-
-const description = computed(() =>
-  isStepRoute.value ? undefined : pageEntry.value?.description || undefined,
-)
-
-const pageAnchors = computed(() => getSectionAnchors(pageEntry.value?.pageZone))
-const stepAnchors = computed(() => getSectionAnchors(stepEntry.value?.pageZone))
-
-const getProps = (
-  zone: PageZoneItem,
-  index: number,
-  anchors: (string | null)[],
-) => {
-  return {
-    zone: zone as never,
-    index: index + 1,
-    ...(anchors[index] ? { id: anchors[index] } : {}),
-  }
 }
 
 useSeoMeta({
-  title,
-  ogTitle: title,
-  description,
-  ogDescription: description,
+  title: content.metaTitle,
+  ogTitle: content.metaTitle,
+  description: content.metaDescription,
+  ogDescription: content.metaDescription,
 })
 </script>

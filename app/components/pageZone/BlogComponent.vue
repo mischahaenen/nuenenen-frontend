@@ -1,14 +1,5 @@
 <template>
-  <section
-    id="Blog"
-    :class="[
-      'pt-medium pb-medium',
-      {
-        'full-width content-grid bg-accent-50 dark:bg-primary-700':
-          props.index % 2 === 1,
-      },
-    ]"
-  >
+  <div>
     <TitleComponent
       :title="props.zone.Title"
       :index="props.index"
@@ -75,7 +66,7 @@
         alt="Illustration of an alien indicating that nothing has been found"
       />
     </div>
-  </section>
+  </div>
 </template>
 
 <script lang="ts" setup>

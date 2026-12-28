@@ -1,17 +1,10 @@
 <template>
-  <section
-    :class="[
-      'pt-medium pb-medium full-width content-grid',
-      props.index % 2 === 0 ? '' : ' bg-accent-50 dark:bg-primary-700',
-    ]"
-  >
-    <Suspense>
-      <LazySliderComponent :images="props.zone.images" />
-      <template #fallback>
-        <div class="slider-skeleton">Loading images...</div>
-      </template>
-    </Suspense>
-  </section>
+  <Suspense>
+    <LazySliderComponent :images="props.zone.images" />
+    <template #fallback>
+      <div class="slider-skeleton">Loading images...</div>
+    </template>
+  </Suspense>
 </template>
 
 <script setup lang="ts">

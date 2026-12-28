@@ -1,53 +1,43 @@
 <template>
-  <section
-    :class="[
-      'pt-medium pb-medium',
-      {
-        'full-width content-grid bg-accent-50 dark:bg-primary-700':
-          props.index % 2 === 1,
-      },
-    ]"
-  >
-    <TitleComponent
-      :title="props.zone.Title"
-      :index="props.index"
-    ></TitleComponent>
-    <ul>
-      <li v-if="props.zone.Document">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          height="24"
-          viewBox="0 -960 960 960"
-          width="24"
-        >
-          <path
-            d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"
-          />
-        </svg>
-        <a :href="props.zone.Document.url" download=""
-          >Download {{ props.zone.Document.name }}</a
-        >
-      </li>
-    </ul>
-    <a v-if="props.zone.Document" :href="props.zone.Document.url" download=""
-      ><NuxtImg
-        v-if="props.zone.Image"
-        class="qp-image"
-        format="webp"
-        provider="strapi"
-        :src="props.zone.Image.hash + props.zone.Image.ext"
-        :alt="props.zone.Image.alternativeText || props.zone.Image.name"
-        sizes="100vw sm:50vw md:400px"
-        :modifiers="{ breakpoint: 'large' }"
-      />
-    </a>
-    <NuxtImg
-      v-else-if="props.zone.Image"
+  <TitleComponent
+    :title="props.zone.Title"
+    :index="props.index"
+  ></TitleComponent>
+  <ul>
+    <li v-if="props.zone.Document">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        height="24"
+        viewBox="0 -960 960 960"
+        width="24"
+      >
+        <path
+          d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"
+        />
+      </svg>
+      <a :href="props.zone.Document.url" download=""
+        >Download {{ props.zone.Document.name }}</a
+      >
+    </li>
+  </ul>
+  <a v-if="props.zone.Document" :href="props.zone.Document.url" download=""
+    ><NuxtImg
+      v-if="props.zone.Image"
       class="qp-image"
-      :src="props.zone.Image.url"
+      format="webp"
+      provider="strapi"
+      :src="props.zone.Image.hash + props.zone.Image.ext"
       :alt="props.zone.Image.alternativeText || props.zone.Image.name"
+      sizes="100vw sm:50vw md:400px"
+      :modifiers="{ breakpoint: 'large' }"
     />
-  </section>
+  </a>
+  <NuxtImg
+    v-else-if="props.zone.Image"
+    class="qp-image"
+    :src="props.zone.Image.url"
+    :alt="props.zone.Image.alternativeText || props.zone.Image.name"
+  />
 </template>
 
 <script setup lang="ts">

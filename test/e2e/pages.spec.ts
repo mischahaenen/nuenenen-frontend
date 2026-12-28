@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test'
 import { expect, ignoringSpaces, isShown, test } from './fixtures'
 
 const pages: Record<string, [string, ...string[]]> = {
@@ -180,6 +181,51 @@ test('the Pfadiheim page embeds the reservation', async ({ page }) => {
   await page.goto('/pfadiheim')
   const calendar = page.frameLocator('[title="Unser Heim"]')
   await expect(calendar.getByText('Externe Seite')).toBeVisible()
+})
+
+const zoneBackgrounds = (zones: Locator) =>
+  zones.evaluateAll((elements) =>
+    elements.map((element) => [
+      element.id,
+      getComputedStyle(element).backgroundColor,
+    ]),
+  )
+const pink = 'rgb(235, 196, 226)'
+
+test('zones alternate their background', async ({ page }) => {
+  await page.goto('/abteilung/pfadistufe')
+  const zones = page.getByRole('main').locator(':scope > :not(#main)')
+  expect(await zoneBackgrounds(zones)).toEqual([
+    ['was-wir-machen', pink],
+    ['schnitzeljagd', 'rgba(0, 0, 0, 0)'],
+    ['leitung-pfadistufe', pink],
+  ])
+})
+
+test('a document zone without files shows nothing', async ({ page }) => {
+  await page.goto('/mitmachen')
+  const main = page.getByRole('main')
+  const zones = main.locator(':scope > :not(#main)')
+  expect(await zoneBackgrounds(zones)).toEqual([
+    ['schnuppern', pink],
+    ['ausruestung', pink],
+  ])
+  await expect(main).not.toContainText(ignoringSpaces('Ohne Unterlagen'))
+})
+
+test('a blog without description keeps the gap above its filter', async ({
+  page,
+}) => {
+  await page.goto('/datenschutz')
+  const heading = page.getByRole('heading', { name: 'Blog', exact: true })
+  const filter = page.getByRole('button', { name: 'Alle Posts anzeigen' })
+  const headingBottom = await heading.evaluate(
+    (element) => element.getBoundingClientRect().bottom,
+  )
+  const filterTop = await filter.evaluate(
+    (element) => element.getBoundingClientRect().top,
+  )
+  expect(filterTop - headingBottom).toBeCloseTo(32, 0)
 })
 
 test('a leader card reveals the email address', async ({ page }) => {

@@ -1,39 +1,30 @@
 <template>
-  <section
-    :class="[
-      'pt-medium pb-medium full-width content-grid',
-      {
-        ' bg-accent-50 dark:bg-primary-700': index % 2 === 1,
-      },
-    ]"
-  >
-    <TitleComponent :title="zone.Title" :index="index"></TitleComponent>
-    <div v-if="sortedLeaders" class="member-section">
-      <button
-        v-for="leader of sortedLeaders"
-        :key="leader.Name"
-        class="user-card"
-        :aria-label="leader.Name + ', ' + leader.Position"
-      >
-        <NuxtImg
-          v-if="leader.Image"
-          class="image"
-          format="webp"
-          loading="lazy"
-          provider="strapi"
-          :src="leader.Image.hash + leader.Image.ext"
-          :alt="leader.Image.alternativeText || leader.Image.name"
-          sizes="100vw sm:50vw md:400px"
-          :modifiers="{ breakpoint: 'small' }"
-        />
-        <article class="user-card__content">
-          <h3>{{ leader.Name }}</h3>
-          <p>{{ leader.Position }}</p>
-          <a :href="'mailto:' + leader.Email">{{ leader.Email }}</a>
-        </article>
-      </button>
-    </div>
-  </section>
+  <TitleComponent :title="zone.Title" :index="index"></TitleComponent>
+  <div class="member-section">
+    <button
+      v-for="leader of sortedLeaders"
+      :key="leader.Name"
+      class="user-card"
+      :aria-label="leader.Name + ', ' + leader.Position"
+    >
+      <NuxtImg
+        v-if="leader.Image"
+        class="image"
+        format="webp"
+        loading="lazy"
+        provider="strapi"
+        :src="leader.Image.hash + leader.Image.ext"
+        :alt="leader.Image.alternativeText || leader.Image.name"
+        sizes="100vw sm:50vw md:400px"
+        :modifiers="{ breakpoint: 'small' }"
+      />
+      <article class="user-card__content">
+        <h3>{{ leader.Name }}</h3>
+        <p>{{ leader.Position }}</p>
+        <a :href="'mailto:' + leader.Email">{{ leader.Email }}</a>
+      </article>
+    </button>
+  </div>
 </template>
 
 <script setup lang="ts">

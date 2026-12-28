@@ -161,6 +161,10 @@ const pages = [
         Image: image('schnuppertag'),
       }),
       zone('document', 'Ohne Unterlagen', { files: null }),
+      zone('section', 'Ausrüstung', {
+        Description: text('Gute Schuhe'),
+        Image: null,
+      }),
     ],
     { ActionButtonName: 'Schreib uns', ActionButtonLink: '/kontakt' },
   ),
@@ -174,6 +178,7 @@ const pages = [
 const unlinkedPages = [
   page('Datenschutz', 'datenschutz', [
     zone('section', null, { Description: text('Deine Daten'), Image: null }),
+    zone('blog', 'Blog'),
   ]),
   page('Haddock', 'haddock', []),
 ]

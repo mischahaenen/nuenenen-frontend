@@ -26,40 +26,18 @@ test('renders simple title for odd index', () => {
   expect(h2.classes()).toContain('title')
 })
 
-test('renders letter-by-letter title for even index', () => {
-  const wrapper = createWrapper({ title: 'Test Title', index: 0 })
+test('shows the title as text with the last word highlighted for even index', () => {
+  const wrapper = createWrapper({ title: 'Hello World Test', index: 0 })
   const h2 = wrapper.find('h2')
   expect(h2.classes()).toContain('title')
-
-  const words = wrapper.findAll('.word')
-  expect(words.length).toBe(2)
+  expect(h2.text()).toBe('Hello World Test')
+  expect(h2.find('.highlight').text()).toBe('Test')
 })
 
-test('splits title into words correctly', () => {
-  const wrapper = createWrapper({ title: 'Hello World Test', index: 0 })
-  const words = wrapper.findAll('.word')
-  expect(words.length).toBe(3)
-})
-
-test('renders letters for each word', () => {
-  const wrapper = createWrapper({ title: 'Hi', index: 0 })
-  const letters = wrapper.findAll('.letter')
-  expect(letters.length).toBe(2)
-})
-
-test('highlights last word letters', () => {
-  const wrapper = createWrapper({ title: 'First Last', index: 0 })
-  const highlighted = wrapper
-    .findAll('.letter')
-    .map((letter) => letter.classes().includes('highlight'))
-
-  expect(highlighted).toEqual([...Array(5).fill(false), ...Array(4).fill(true)])
-})
-
-test('renders spacers between words', () => {
-  const wrapper = createWrapper({ title: 'Word One', index: 0 })
-  const spacers = wrapper.findAll('.spacer')
-  expect(spacers.length).toBe(2)
+test('wraps only the last word, not single letters', () => {
+  const wrapper = createWrapper({ title: 'First Last', index: 2 })
+  expect(wrapper.findAll('h2 span')).toHaveLength(1)
+  expect(wrapper.find('h2').element.firstChild?.textContent).toBe('First ')
 })
 
 test('handles missing title gracefully', () => {
@@ -72,54 +50,31 @@ test('handles missing title gracefully', () => {
 
 test('handles empty title', () => {
   const wrapper = createWrapper({ title: '', index: 0 })
-  const words = wrapper.findAll('.word')
-  expect(words.length).toBe(0)
+  expect(wrapper.find('h2').text()).toBe('')
 })
 
-test('handles single word title', () => {
+test('highlights a single word title completely', () => {
   const wrapper = createWrapper({ title: 'Single', index: 0 })
-  const words = wrapper.findAll('.word')
-  expect(words.length).toBe(1)
-
-  const letters = wrapper.findAll('.letter')
-  expect(letters.length).toBe(6)
-
-  letters.forEach((letter) => {
-    expect(letter.classes()).toContain('highlight')
-  })
+  expect(wrapper.find('h2').text()).toBe('Single')
+  expect(wrapper.find('.highlight').text()).toBe('Single')
 })
 
-test('renders correctly for different index values', () => {
-  const evenWrapper = createWrapper({ title: 'Test', index: 0 })
-  expect(evenWrapper.findAll('.letter').length).toBe(4)
-
-  const oddWrapper = createWrapper({ title: 'Test', index: 1 })
-  expect(oddWrapper.findAll('.letter').length).toBe(0)
-  expect(oddWrapper.find('h2').text()).toBe('Test')
-
-  const evenWrapper2 = createWrapper({ title: 'Test', index: 2 })
-  expect(evenWrapper2.findAll('.letter').length).toBe(4)
-
-  const oddWrapper2 = createWrapper({ title: 'Test', index: 3 })
-  expect(oddWrapper2.find('h2').text()).toBe('Test')
+test('highlights only for even index', () => {
+  for (const index of [0, 2]) {
+    const wrapper = createWrapper({ title: 'Test', index })
+    expect(wrapper.find('.highlight').text()).toBe('Test')
+  }
+  for (const index of [1, 3]) {
+    const wrapper = createWrapper({ title: 'Test', index })
+    expect(wrapper.find('h2').text()).toBe('Test')
+    expect(wrapper.find('.highlight').exists()).toBe(false)
+  }
 })
 
-test('handles title with multiple spaces', () => {
+test('keeps the spacing of a title with multiple spaces', () => {
   const wrapper = createWrapper({ title: 'Word  With   Spaces', index: 0 })
-  const words = wrapper.findAll('.word')
-
-  expect(words.length).toBeGreaterThan(3)
-})
-
-test('maintains proper structure with long titles', () => {
-  const longTitle =
-    'This is a very long title with many words to test the component'
-  const wrapper = createWrapper({ title: longTitle, index: 0 })
-
-  const words = wrapper.findAll('.word')
-  const expectedWordCount = longTitle.split(' ').length
-  expect(words.length).toBe(expectedWordCount)
-
-  const spacers = wrapper.findAll('.spacer')
-  expect(spacers.length).toBe(expectedWordCount)
+  expect(wrapper.find('h2').element.textContent?.trim()).toBe(
+    'Word  With   Spaces',
+  )
+  expect(wrapper.find('.highlight').text()).toBe('Spaces')
 })
