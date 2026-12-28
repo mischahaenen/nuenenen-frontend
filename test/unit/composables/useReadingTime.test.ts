@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { useReadingTime } from '~/composables/useReadingTime'
+import { useReadingTime } from '../../../app/composables/useReadingTime'
 
 describe('useReadingTime', () => {
   const { calculateBlocksReadingTime, extractTextFromBlocks } = useReadingTime()
@@ -42,6 +42,59 @@ describe('useReadingTime', () => {
         },
       ] as never
       expect(calculateBlocksReadingTime(content)).toBe(1)
+    })
+
+    it('counts the words in quotes, links and nested lists', () => {
+      const content = [
+        { type: 'quote', children: [{ type: 'text', text: 'Allzeit bereit' }] },
+        {
+          type: 'paragraph',
+          children: [
+            { type: 'text', text: 'Mehr' },
+            {
+              type: 'link',
+              url: '/',
+              children: [{ type: 'text', text: 'im Blog' }],
+            },
+          ],
+        },
+        {
+          type: 'list',
+          children: [
+            {
+              type: 'list-item',
+              children: [
+                { type: 'text', text: 'Zelt' },
+                {
+                  type: 'list',
+                  children: [
+                    {
+                      type: 'list-item',
+                      children: [{ type: 'text', text: 'Hering' }],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ] as never
+      expect(calculateBlocksReadingTime(content, 1)).toBe(7)
+    })
+
+    it('counts no words for an image with its empty text child', () => {
+      const content = [
+        {
+          type: 'paragraph',
+          children: [{ type: 'text', text: 'Lagerfeuer brennt' }],
+        },
+        {
+          type: 'image',
+          image: { name: 'feuer.webp', alternativeText: 'Ein Feuer' },
+          children: [{ type: 'text', text: '' }],
+        },
+      ] as never
+      expect(calculateBlocksReadingTime(content, 1)).toBe(2)
     })
 
     it('returns minimum 1 for very short content', () => {

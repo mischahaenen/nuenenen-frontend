@@ -1,14 +1,8 @@
-import { resolve } from 'path'
 import { defineConfig } from 'vitest/config'
-import vue from '@vitejs/plugin-vue'
+import { defineVitestProject } from '@nuxt/test-utils/config'
 
 export default defineConfig({
-  plugins: [vue()],
   test: {
-    environment: 'happy-dom',
-    globals: true,
-    setupFiles: ['./test/setup.ts'],
-    exclude: ['node_modules', 'test/e2e/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
@@ -24,12 +18,30 @@ export default defineConfig({
         '**/*.spec.{js,ts}',
       ],
     },
-  },
-  resolve: {
-    alias: {
-      '@': resolve(import.meta.dirname, 'app'),
-      '~': resolve(import.meta.dirname, 'app'),
-      '#': resolve(import.meta.dirname, '.nuxt'),
-    },
+    projects: [
+      {
+        test: {
+          name: 'unit',
+          include: ['test/unit/**/*.test.ts'],
+          environment: 'node',
+        },
+      },
+      await defineVitestProject({
+        test: {
+          name: 'nuxt',
+          include: ['test/nuxt/**/*.test.ts'],
+          environment: 'nuxt',
+          environmentOptions: {
+            nuxt: { domEnvironment: 'happy-dom' },
+            happyDom: {
+              settings: {
+                disableJavaScriptFileLoading: true,
+                handleDisabledFileLoadingAsSuccess: true,
+              },
+            },
+          },
+        },
+      }),
+    ],
   },
 })
