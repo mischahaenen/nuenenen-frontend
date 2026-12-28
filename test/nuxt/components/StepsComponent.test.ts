@@ -1,11 +1,6 @@
-import { expect, test, vi } from 'vitest'
-import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
+import { expect, test } from 'vitest'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
 import StepsComponent from '~/components/pageZone/StepsComponent.vue'
-
-const { cms } = vi.hoisted(() => ({
-  cms: { steps: null as (Step & { logo: Image })[] | null },
-}))
-mockNuxtImport('useStrapi', () => async () => ref(cms.steps))
 
 const host =
   'https://nuenenen-strapi-aws-s3-images-bucket.s3.eu-central-1.amazonaws.com'
@@ -26,7 +21,7 @@ const step = (id: number, Name: string) => {
   return { id, Name, Slug: name, Description: `Alles zur ${Name}`, logo }
 }
 
-const mountSteps = (steps: Step[], route = '/abteilung') =>
+const mountSteps = (steps: StepZone['steps'], route = '/abteilung') =>
   mountSuspended(StepsComponent, {
     route,
     props: {
@@ -44,7 +39,6 @@ const mountSteps = (steps: Step[], route = '/abteilung') =>
   })
 
 test('shows the title and description', async () => {
-  cms.steps = []
   const zone = await mountSteps([])
   expect(zone.get('h2').text()).toBe('Unsere Stufen')
   expect(zone.get('p').text()).toBe('Für alle')
@@ -52,14 +46,11 @@ test('shows the title and description', async () => {
 })
 
 test('links the zone steps in the step order, with their logo', async () => {
-  const steps = [
+  const zone = await mountSteps([
     step(1, 'Pfadistufe'),
     step(2, 'Biberstufe'),
     step(3, 'Archiv'),
-    step(4, 'Wolfsstufe'),
-  ]
-  cms.steps = steps
-  const zone = await mountSteps(steps.slice(0, 3))
+  ])
   const links = zone.findAll('article a')
   expect(links.map((link) => link.attributes('href'))).toEqual([
     '/abteilung/biberstufe',
@@ -75,14 +66,10 @@ test('links the zone steps in the step order, with their logo', async () => {
   )
 })
 
-test('shows no steps when the CMS sends none', async () => {
-  cms.steps = null
-  const zone = await mountSteps([step(1, 'Pfadistufe')])
-  expect(zone.findAll('article')).toHaveLength(0)
-})
-
 test.fails('PR 16e: links the steps from a Stufe page', async () => {
-  cms.steps = [step(1, 'Pfadistufe')]
-  const zone = await mountSteps(cms.steps, '/abteilung/biberstufe')
+  const zone = await mountSteps(
+    [step(1, 'Pfadistufe')],
+    '/abteilung/biberstufe',
+  )
   expect(zone.get('article a').attributes('href')).toBe('/abteilung/pfadistufe')
 })

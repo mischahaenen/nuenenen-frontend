@@ -194,7 +194,6 @@ export const collections = {
   }),
   pages: [...pages, ...unlinkedPages],
   steps: [...stufen, ...infos],
-  teams,
   blogs: [
     post('Papiersammlung', 'papiersammlung', '2030-01-12T12:00:00.000Z'),
     post('Entwurf ohne Adresse', null, '2030-08-12T12:00:00.000Z'),

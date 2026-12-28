@@ -2,7 +2,7 @@
   <TitleComponent :title="zone.Title" :index="index"></TitleComponent>
   <div class="member-section">
     <button
-      v-for="leader of sortedLeaders"
+      v-for="leader of zone.leaders"
       :key="leader.Name"
       class="user-card"
       :aria-label="leader.Name + ', ' + leader.Position"
@@ -23,31 +23,10 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
+defineProps<{
   zone: GroupZone
   index: number
 }>()
-
-const allLeaders = await useStrapi<Leader[]>('teams', {
-  populate: '*',
-  'pagination[pageSize]': 100,
-})
-
-const sortedLeaders = computed(() => {
-  if (!allLeaders.value || !props.zone.leaders) {
-    return []
-  }
-  const zoneLeaderIds = props.zone.leaders.map((leader: Leader) => leader.id)
-  const filteredLeaders = allLeaders.value.filter((leader: Leader) =>
-    zoneLeaderIds.includes(leader.id),
-  )
-
-  return filteredLeaders.sort((a, b) => {
-    const indexA = zoneLeaderIds.indexOf(a.id)
-    const indexB = zoneLeaderIds.indexOf(b.id)
-    return indexA - indexB
-  })
-})
 </script>
 
 <style scoped lang="scss">
