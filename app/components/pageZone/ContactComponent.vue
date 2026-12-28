@@ -158,9 +158,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ContactZone } from '~/types/pageZone'
 import { useDeregisterStore } from '~/store/deregister'
-import type { ContactSender } from '~/types/contact-sender'
 
 const props = defineProps<{
   zone: ContactZone

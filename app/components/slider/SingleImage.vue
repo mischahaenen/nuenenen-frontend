@@ -27,7 +27,6 @@
 </template>
 
 <script setup lang="ts">
-import type { Image } from '~/types/image'
 defineProps<{
   image: Image
 }>()

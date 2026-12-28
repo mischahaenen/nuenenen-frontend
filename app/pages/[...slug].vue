@@ -46,9 +46,6 @@ import {
   PageZoneKastenzettelComponent,
   PageZoneQPComponent,
 } from '#components'
-import type { Page } from '~/types/page'
-import type { PageZone, PageZoneItem } from '~/types/pageZone'
-import type { Step } from '~/types/step'
 
 const route = useRoute()
 

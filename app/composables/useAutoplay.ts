@@ -1,5 +1,4 @@
 import { onUnmounted, ref } from 'vue'
-import type { Image } from '~/types/image'
 
 interface AutoplayProps {
   autoplay?: number

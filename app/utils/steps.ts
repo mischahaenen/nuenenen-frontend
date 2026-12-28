@@ -1,5 +1,3 @@
-import type { Step } from '~/types/step'
-
 export const MAIN_STEPS = [
   'biberstufe',
   'wolfsstufe',

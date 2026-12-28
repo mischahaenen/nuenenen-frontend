@@ -1,0 +1,146 @@
+import type { BlocksContent } from 'vue-strapi-blocks-renderer'
+
+interface PageZoneComponent {
+  id: number
+  __component: string
+  Title: string | null
+}
+
+export interface SectionZone extends PageZoneComponent {
+  Description: BlocksContent | null
+  Image: Image | null
+}
+
+export interface DocumentZone extends PageZoneComponent {
+  files: CmsFile[] | null
+}
+
+export interface QPZone extends PageZoneComponent {
+  Document: CmsFile | null
+  Image: Image | null
+}
+
+export interface GroupZone extends PageZoneComponent {
+  leaders: Leader[]
+}
+
+export interface ImageZone extends PageZoneComponent {
+  images: Image[]
+}
+
+export interface IFrameZone extends PageZoneComponent {
+  Description: BlocksContent | null
+  iFrame: string
+  images: Image[] | null
+}
+
+export interface ContactZone extends PageZoneComponent {
+  Description: BlocksContent | null
+}
+
+export interface StepZone extends PageZoneComponent {
+  Description: BlocksContent | null
+  steps: Step[]
+}
+
+export interface BlogZone extends PageZoneComponent {
+  Description: BlocksContent | null
+}
+
+export interface KastenzettelZone extends PageZoneComponent {
+  Description: BlocksContent | null
+  StartDate: string
+  EndDate: string
+  Location: string
+  StartTime: string
+  EndTime: string
+}
+
+export type PageZoneItem =
+  | SectionZone
+  | DocumentZone
+  | GroupZone
+  | ImageZone
+  | IFrameZone
+  | ContactZone
+  | StepZone
+  | BlogZone
+  | KastenzettelZone
+  | QPZone
+
+export type PageZone = PageZoneItem[]
+
+export type Page = {
+  id: number
+  title: string
+  description: string
+  slug: string
+  url: string
+  ActionButtonName: string | null
+  ActionButtonLink: string | null
+  ShowSectionsInMenu?: boolean | null
+  pageZone: PageZone
+  createdAt: string
+  updatedAt: string
+  publishedAt: string
+}
+
+export type Post = {
+  id: number
+  title: string
+  description: BlocksContent | null
+  step: Step | null
+  createdAt: string
+  slug: string | null
+  images: Image[] | null
+}
+
+export type Step = {
+  id: number
+  Name: string
+  Slug: string
+  Description: string
+}
+
+export type Leader = {
+  id: number
+  Name: string
+  Position: string
+  Email: string
+  Image: Image | null
+}
+
+export type Image = {
+  id: number
+  name: string
+  alternativeText: string | null
+  width: number
+  height: number
+  hash: string
+  ext: string
+  url: string
+}
+
+export type CmsFile = {
+  id: number
+  name: string
+  url: string
+}
+
+export type Footer = {
+  id: number
+  Title: string
+  Links: Link[]
+  Images: Image[]
+}
+
+export type Link = {
+  Name: string
+  Link: string
+}
+
+export type ContactSender = {
+  id: number
+  documentId: string
+  Name: string
+}

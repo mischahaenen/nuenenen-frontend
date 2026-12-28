@@ -31,9 +31,6 @@
 </template>
 
 <script setup lang="ts">
-import type { Image } from '~/types/image'
-import type { StepZone } from '~/types/pageZone'
-import type { Step } from '~/types/step'
 import { STEP_ORDER, orderSteps, stepListQuery } from '~/utils/steps'
 
 const props = defineProps<{
