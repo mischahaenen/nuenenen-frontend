@@ -39,15 +39,7 @@ const createWrapper = async (props = {}) => {
           NuxtImg: {
             name: 'NuxtImg',
             template: '<img />',
-            props: [
-              'src',
-              'alt',
-              'format',
-              'provider',
-              'sizes',
-              'loading',
-              'modifiers',
-            ],
+            props: ['src', 'alt', 'format', 'sizes', 'loading'],
           },
           NuxtLink: {
             name: 'NuxtLink',

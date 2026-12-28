@@ -41,6 +41,23 @@ test('browsing never queries the CMS', async ({ page }) => {
   expect(cmsRequests).toEqual([])
 })
 
+test('pages load other payloads only on interaction', async ({ page }) => {
+  const payloads: string[] = []
+  page.on('request', (request) => {
+    const { pathname } = new URL(request.url())
+    if (pathname.endsWith('_payload.json')) payloads.push(pathname)
+  })
+  await page.goto('/home')
+  await page.waitForLoadState('networkidle')
+  expect(payloads.filter((path) => path !== '/home/_payload.json')).toEqual([])
+
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Mitmachen', exact: true })
+    .hover()
+  await expect.poll(() => payloads).toContain('/mitmachen/_payload.json')
+})
+
 test('/ leads to /home', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveURL('/home')

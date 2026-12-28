@@ -1,14 +1,9 @@
 export function useScrollY() {
-  const scroll = useState(() => 0)
-  onMounted(() => {
-    window.addEventListener('scroll', () => {
-      scroll.value = window.scrollY
-    })
-  })
-  onUnmounted(() => {
-    window.removeEventListener('scroll', () => {
-      scroll.value = window.scrollY
-    })
-  })
+  const scroll = useState('scroll-y', () => 0)
+  const update = () => {
+    scroll.value = window.scrollY
+  }
+  onMounted(() => window.addEventListener('scroll', update))
+  onUnmounted(() => window.removeEventListener('scroll', update))
   return scroll
 }

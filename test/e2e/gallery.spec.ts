@@ -57,3 +57,16 @@ test.fixme('PR 18: Escape closes a single image', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
 })
+
+test('fullscreen offers an image as wide as a large screen', async ({
+  page,
+}) => {
+  await page.goto('/home')
+  await page.getByRole('button', { name: 'Lagerfeuer' }).click()
+  const image = page.getByRole('dialog').getByAltText('Lagerfeuer')
+  await expect(image).toBeVisible()
+  const widths = (await image.getAttribute('srcset'))!
+    .split(', ')
+    .map((candidate) => parseInt(candidate.split(' ')[1]!))
+  expect(Math.max(...widths)).toBeGreaterThanOrEqual(1536)
+})

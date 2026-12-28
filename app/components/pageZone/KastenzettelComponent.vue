@@ -7,19 +7,19 @@
     <div class="calendar-item">
       <template v-if="props.zone.StartDate === props.zone.EndDate">
         <p class="bold">
-          {{ format(new Date(props.zone.StartDate), 'dd') }}
+          {{ formatDate(props.zone.StartDate, { day: '2-digit' }) }}
         </p>
         <p>
-          {{ format(new Date(props.zone.StartDate), 'MMMM', { locale: de }) }}
+          {{ formatDate(props.zone.StartDate, { month: 'long' }) }}
         </p>
       </template>
       <template v-else>
         <p class="bold">
-          {{ format(new Date(props.zone.StartDate), 'dd.MM', { locale: de }) }}
+          {{ dayAndMonth(props.zone.StartDate) }}
         </p>
         <p>
           bis
-          {{ format(new Date(props.zone.EndDate), 'dd.MM', { locale: de }) }}
+          {{ dayAndMonth(props.zone.EndDate) }}
         </p>
       </template>
     </div>
@@ -40,47 +40,19 @@
           </svg>
           <span>
             <template v-if="props.zone.StartDate === props.zone.EndDate">
-              <b>{{
-                format(
-                  parse(props.zone.StartTime, 'HH:mm:ss', new Date()),
-                  'HH:mm',
-                )
-              }}</b>
+              <b>{{ props.zone.StartTime.slice(0, 5) }}</b>
               bis
-              <b>{{
-                format(
-                  parse(props.zone.EndTime, 'HH:mm:ss', new Date()),
-                  'HH:mm',
-                )
-              }}</b>
+              <b>{{ props.zone.EndTime.slice(0, 5) }}</b>
               Uhr
             </template>
             <template v-else>
-              {{
-                format(new Date(props.zone.StartDate), 'dd. MMM. yyyy', {
-                  locale: de,
-                })
-              }}
+              {{ fullDate(props.zone.StartDate) }}
               um
-              <b>{{
-                format(
-                  parse(props.zone.StartTime, 'HH:mm:ss', new Date()),
-                  'HH:mm',
-                )
-              }}</b>
+              <b>{{ props.zone.StartTime.slice(0, 5) }}</b>
               Uhr bis
-              {{
-                format(new Date(props.zone.EndDate), 'dd. MMM. yyyy', {
-                  locale: de,
-                })
-              }}
+              {{ fullDate(props.zone.EndDate) }}
               um
-              <b>{{
-                format(
-                  parse(props.zone.EndTime, 'HH:mm:ss', new Date()),
-                  'HH:mm',
-                )
-              }}</b>
+              <b>{{ props.zone.EndTime.slice(0, 5) }}</b>
               Uhr
             </template>
           </span>
@@ -107,14 +79,22 @@
 </template>
 
 <script setup lang="ts" defer>
-import { format, parse } from 'date-fns'
-import { de } from 'date-fns/locale'
 import { useDeregisterStore } from '~/store/deregister'
 
 const props = defineProps<{
   zone: KastenzettelZone
   index: number
 }>()
+
+const formatDate = (date: string, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat('de-CH', { timeZone: 'UTC', ...options }).format(
+    new Date(date),
+  )
+const dayAndMonth = (date: string) =>
+  `${formatDate(date, { day: '2-digit' })}.${formatDate(date, { month: '2-digit' })}`
+const fullDate = (date: string) =>
+  formatDate(date, { day: '2-digit', month: 'short', year: 'numeric' })
+
 const deregister = async () => {
   const route = useRoute()
   const deregisterStore = useDeregisterStore()

@@ -16,8 +16,6 @@ export { expect }
 
 export const cmsOrigin = 'http://localhost:41337'
 
-const fixtureImages = 'img-src https://files.example.org/'
-
 const recaptchaSiteKey = '6Ld0QeYmAAAAAD1IoaQHoqvU7ucRUOwDEn_C0zaA'
 
 const recaptcha = `window.grecaptcha = {
@@ -61,9 +59,7 @@ const recordCspViolations = async (context: BrowserContext) => {
   const violations: string[] = []
   await context.exposeBinding(
     'reportCspViolation',
-    (_source, violation: string) => {
-      if (!violation.startsWith(fixtureImages)) violations.push(violation)
-    },
+    (_source, violation: string) => violations.push(violation),
   )
   await context.addInitScript(() => {
     document.addEventListener(

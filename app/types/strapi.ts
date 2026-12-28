@@ -110,6 +110,12 @@ export type Leader = {
   Image: Image | null
 }
 
+export type ImageFormat = {
+  url: string
+  width: number
+  height: number
+}
+
 export type Image = {
   id: number
   name: string
@@ -119,6 +125,9 @@ export type Image = {
   hash: string
   ext: string
   url: string
+  formats?: Partial<
+    Record<'large' | 'medium' | 'small' | 'thumbnail', ImageFormat>
+  > | null
 }
 
 export type CmsFile = {

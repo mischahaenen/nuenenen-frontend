@@ -20,6 +20,11 @@ export default defineNuxtConfig({
     '@nuxtjs/sitemap',
   ],
   site: { url: 'https://www.pfadi-nuenenen.ch' },
+  experimental: {
+    defaults: {
+      nuxtLink: { prefetchOn: { visibility: false, interaction: true } },
+    },
+  },
   runtimeConfig: {
     public: {
       strapiUrl,
@@ -126,7 +131,7 @@ export default defineNuxtConfig({
     security: { headers: { contentSecurityPolicy: false } },
   },
   image: {
-    domains: [imageHost],
+    domains: [imageHost, new URL(strapiUrl).host],
     quality: 85,
     densities: [1, 2],
     screens: {
@@ -137,9 +142,7 @@ export default defineNuxtConfig({
       xl: 1280,
       xxl: 1536,
     },
-    strapi: {
-      baseURL: `https://${imageHost}/`,
-    },
+    vercel: { minimumCacheTTL: 31 * 24 * 60 * 60 },
     presets: {
       avatar: {
         modifiers: {
@@ -179,7 +182,6 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'de' },
       titleTemplate: 'Pfadi Nünenen - %s',
-      link: [{ rel: 'dns-prefetch', href: `//${imageHost}` }],
     },
   },
 })

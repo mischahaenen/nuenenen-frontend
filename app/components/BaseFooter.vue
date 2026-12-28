@@ -43,7 +43,7 @@
             <a href="https://www.instagram.com/pfadipink" target="_blank">
               <img
                 src="/svg/instagram.svg"
-                alt="Instagram Logo"
+                alt=""
                 loading="lazy"
                 width="30"
                 height="30"
@@ -54,7 +54,7 @@
             <a href="https://www.facebook.com/PfadiNuenenen/" target="_blank">
               <img
                 src="/svg/facebook.svg"
-                alt="Facebook Logo"
+                alt=""
                 loading="lazy"
                 width="30"
                 height="30"
@@ -68,7 +68,7 @@
             >
               <img
                 src="/svg/github.svg"
-                alt="Github Logo"
+                alt=""
                 loading="lazy"
                 width="30"
                 height="30"
@@ -79,12 +79,11 @@
       </div>
       <div class="sponsorLogo">
         <h2>Sponsoren</h2>
-        <NuxtImg
+        <StrapiImage
           v-for="image of footer.Images"
           :key="image.name"
-          :src="image.url"
-          :alt="image.name"
-          loading="lazy"
+          :image="image"
+          sizes="300px"
         />
       </div>
     </div>

@@ -2,6 +2,7 @@ import { config } from '@vue/test-utils'
 import { vi } from 'vitest'
 import '@testing-library/jest-dom'
 import * as Vue from 'vue'
+import StrapiImage from '~/components/StrapiImage.vue'
 
 const vueApisWithoutDomNames = Object.entries(Vue).filter(
   ([name]) => !(name in globalThis),
@@ -36,7 +37,7 @@ const mockNuxtComposables = {
 
 const NuxtImg = {
   template: '<img :src="src" :alt="alt" />',
-  props: ['src', 'alt', 'format', 'provider', 'sizes', 'modifiers'],
+  props: ['src', 'alt', 'format', 'sizes'],
 }
 
 const NuxtLink = {
@@ -49,6 +50,8 @@ Object.assign(globalThis, mockNuxtComposables)
 config.global.mocks = {
   ...mockNuxtComposables,
 }
+
+config.global.components = { StrapiImage }
 
 config.global.stubs = {
   NuxtImg,

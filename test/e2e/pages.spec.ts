@@ -27,7 +27,7 @@ const pages: Record<string, [string, ...string[]]> = {
     'Pfadistufe',
     'Was wir machen',
     'Nächste Aktivität',
-    '04. Mai. 2030 um 14:00 Uhr bis 05. Mai. 2030 um 17:00 Uhr',
+    '04. Mai 2030 um 14:00 Uhr bis 05. Mai 2030 um 17:00 Uhr',
     'Leitung Pfadistufe',
     'robin.webp',
   ],
@@ -92,7 +92,7 @@ for (const [path, name, description, image] of [
     '/blog/sommerlager',
     'Sommerlager im Testwald',
     'Zwei Wochen im Zelt',
-    'https://files.example.org/sarasani.webp',
+    'http://localhost:41337/uploads/large_sarasani.webp',
   ],
   ['/blog/papiersammlung', 'Papiersammlung', defaultDescription, logo],
 ] as const) {
@@ -107,6 +107,42 @@ for (const [path, name, description, image] of [
     expect(await meta('property="og:image"')).toBe(image)
   })
 }
+
+const imageUrls = (image: HTMLImageElement) =>
+  [
+    image.getAttribute('src'),
+    ...image.srcset.split(', ').map((candidate) => candidate.split(' ')[0]),
+  ].filter((url): url is string => !!url)
+
+test('/home loads CMS images through the image optimizer', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/home')
+  for (const image of await page.locator('img').all()) {
+    for (const url of await image.evaluate(imageUrls)) {
+      expect(url).toMatch(/^\/(?!\/)/)
+    }
+  }
+
+  const cmsImages = page.locator('img[src*="/uploads/"]')
+  await expect(cmsImages).toHaveCount(6)
+  for (const image of await cmsImages.all()) {
+    await expect(image).toHaveAttribute('src', /^\/_ipx\//)
+    await expect(image).toHaveAttribute('width', '800')
+    await expect(image).toHaveAttribute('height', '600')
+    for (const url of await image.evaluate(imageUrls)) {
+      const response = await request.get(url)
+      expect(response.headers()['content-type'], url).toBe('image/webp')
+    }
+  }
+  const firstSlide = page.getByRole('button', { name: 'Lagerfeuer' })
+  await expect
+    .poll(() =>
+      firstSlide.evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBeGreaterThan(0)
+})
 
 for (const [path, name, href] of [
   ['/home', 'Dachverband', 'https://example.org/'],
@@ -228,6 +264,21 @@ test('a blog without description keeps the gap above its filter', async ({
   expect(filterTop - headingBottom).toBeCloseTo(32, 0)
 })
 
+test('images are described in German or left to the link text', async ({
+  page,
+}) => {
+  await page.goto('/home')
+  for (const name of ['Instagram', 'Facebook', 'Github']) {
+    await expect(page.getByRole('link', { name, exact: true })).toBeVisible()
+  }
+  await page.getByRole('button', { name: 'Biberstufe' }).click()
+  await expect(
+    page.getByAltText(
+      'Ein Ausserirdischer zeigt, dass hier nichts gefunden wurde',
+    ),
+  ).toBeVisible()
+})
+
 test('a leader card reveals the email address', async ({ page }) => {
   await page.goto('/abteilung/pfadistufe')
   await page.getByRole('button', { name: 'Kim Beispiel, Kassier' }).hover()
@@ -251,6 +302,16 @@ test.describe('without JavaScript', () => {
       await content.scrollIntoViewIfNeeded()
       await expect.poll(() => isShown(content)).toEqual([true])
     }
+  })
+
+  test('the camp illustration loads first', async ({ page }) => {
+    await page.goto('/home')
+    const camp = page.getByAltText(/^Illustration eines Pfadfinderlagers/)
+    await expect(camp).toHaveAttribute('loading', 'eager')
+    await expect(camp).toHaveAttribute('fetchpriority', 'high')
+    await expect
+      .poll(() => camp.evaluate((image: HTMLImageElement) => image.complete))
+      .toBe(true)
   })
 
   test('the posts are visible', async ({ page }) => {

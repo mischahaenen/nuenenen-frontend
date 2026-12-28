@@ -4,15 +4,10 @@
   <div class="mt-medium step-grid">
     <article v-for="step of filteredSteps" :key="step.Name" class="step-item">
       <nuxt-link :to="'abteilung/' + step.Slug">
-        <NuxtImg
+        <StrapiImage
           class="step-image"
-          format="webp"
-          loading="lazy"
-          provider="strapi"
-          :src="step.logo.hash + step.logo.ext"
-          :alt="step.logo.name"
-          sizes="100vw sm:50vw md:400px"
-          :modifiers="{ breakpoint: 'small' }"
+          :image="step.logo"
+          sizes="xs:100vw sm:50vw md:400px"
         />
         <div class="step-content">
           <h3>{{ step.Name }}</h3>
@@ -100,6 +95,7 @@ a:hover h3 {
 }
 .step-image {
   width: 15rem;
+  height: auto;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;

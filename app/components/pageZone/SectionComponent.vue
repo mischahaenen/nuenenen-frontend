@@ -13,21 +13,16 @@
       ></TitleComponent>
       <RichTextComponent :content="props.zone.Description" />
     </div>
-    <NuxtImg
+    <StrapiImage
       v-if="props.zone.Image?.url"
       class="image"
       :class="{
         portrait: isPortrait(props.zone.Image),
         landscape: !isPortrait(props.zone.Image),
       }"
-      provider="strapi"
-      format="webp"
-      loading="lazy"
-      :src="props.zone.Image.hash + props.zone.Image.ext"
-      :alt="props.zone.Image.alternativeText ?? props.zone.Image.name"
-      sizes="100vw sm:50vw md:400px"
-      :modifiers="{ breakpoint: 'large' }"
-    ></NuxtImg>
+      :image="props.zone.Image"
+      sizes="xs:100vw sm:50vw md:400px"
+    />
   </section>
 </template>
 

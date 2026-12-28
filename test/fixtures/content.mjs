@@ -3,6 +3,8 @@ const entry = (fields) => ({ id: ++lastId, ...fields })
 
 const file = (name) => entry({ name, url: `https://files.example.org/${name}` })
 
+const upload = (name) => `http://localhost:41337/uploads/${name}`
+
 const image = (name, alternativeText = null) =>
   entry({
     name: `${name}.webp`,
@@ -11,7 +13,7 @@ const image = (name, alternativeText = null) =>
     height: 600,
     hash: name,
     ext: '.webp',
-    url: `https://files.example.org/${name}.webp`,
+    url: upload(`${name}.webp`),
   })
 
 const text = (...paragraphs) =>
@@ -198,7 +200,24 @@ export const collections = {
     post('Entwurf ohne Adresse', null, '2030-08-12T12:00:00.000Z'),
     post('Sommerlager im Testwald', 'sommerlager', '2030-07-12T12:00:00.000Z', {
       description: text('Zwei Wochen im Zelt'),
-      images: [image('sarasani'), image('kochstelle')],
+      images: [
+        {
+          ...image('sarasani'),
+          formats: {
+            large: {
+              url: upload('large_sarasani.webp'),
+              width: 750,
+              height: 563,
+            },
+            small: {
+              url: upload('small_sarasani.webp'),
+              width: 500,
+              height: 375,
+            },
+          },
+        },
+        image('kochstelle'),
+      ],
       step: pfadistufe,
     }),
     post('Waldtag der Wölfe', 'waldtag', '2030-03-12T12:00:00.000Z', {
