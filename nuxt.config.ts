@@ -122,7 +122,7 @@ export default defineNuxtConfig({
   },
   image: {
     domains: [imageHost, new URL(strapiUrl).host],
-    quality: 85,
+    quality: 75,
     densities: [1, 2],
     screens: {
       xs: 320,

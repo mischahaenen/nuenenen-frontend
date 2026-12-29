@@ -184,21 +184,26 @@ for (const [scheme, variant] of [
     })
     await page.emulateMedia({ colorScheme: scheme })
     await page.goto('/home')
+    await page.getByRole('contentinfo').scrollIntoViewIfNeeded()
     for (const name of [
       'img/nuenenen_logo.webp',
       `svg/rocket_launch_${variant}.svg`,
       `svg/gantrisch_${variant}.svg`,
     ]) {
-      const images = page.locator(`img[src*="${name}"]`)
-      await expect(images.first()).toBeAttached()
-      for (const image of await images.all()) {
-        await image.scrollIntoViewIfNeeded()
-        await expect
-          .poll(() =>
-            image.evaluate((element: HTMLImageElement) => element.naturalWidth),
-          )
-          .toBeGreaterThan(0)
-      }
+      await expect
+        .poll(() =>
+          page
+            .locator('img')
+            .evaluateAll(
+              (images: HTMLImageElement[], name) =>
+                images.some(
+                  (image) =>
+                    image.currentSrc.includes(name) && image.naturalWidth > 0,
+                ),
+              name,
+            ),
+        )
+        .toBe(true)
     }
     expect(failedImages).toEqual([])
   })

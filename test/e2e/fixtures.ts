@@ -74,6 +74,12 @@ const recordCspViolations = async (context: BrowserContext) => {
 export const test = base.extend({
   page: async ({ context, page, javaScriptEnabled }, use) => {
     const cspViolations = await recordCspViolations(context)
+    const hydrationErrors: string[] = []
+    page.on('console', (message) => {
+      if (/hydration/i.test(message.text())) {
+        hydrationErrors.push(message.text())
+      }
+    })
     await context.route((url) => url.hostname !== 'localhost', stubThirdParty)
     await context.route(
       (url) => url.origin === cmsOrigin,
@@ -90,5 +96,6 @@ export const test = base.extend({
     }
     await use(page)
     expect(cspViolations).toEqual([])
+    expect(hydrationErrors).toEqual([])
   },
 })

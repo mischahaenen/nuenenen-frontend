@@ -45,34 +45,20 @@
         sizes="(max-width: 768px) 300px, (max-width: 1200px) 350px, 400px"
       />
     </section>
-    <ClientOnly>
-      <img
-        class="woods full-width"
-        :src="rocketLaunchSvg"
-        loading="eager"
-        fetchpriority="high"
-        width="1920"
-        height="400"
-        :alt="campAlt"
-      />
-      <template #fallback>
-        <img
-          class="woods full-width"
-          src="/svg/rocket_launch_white.svg"
-          loading="eager"
-          fetchpriority="high"
-          width="1920"
-          height="400"
-          :alt="campAlt"
-        />
-      </template>
-    </ClientOnly>
+    <ColorModeImage
+      class="woods full-width"
+      light="/svg/rocket_launch_white.svg"
+      dark="/svg/rocket_launch_dark.svg"
+      :width="1024"
+      :height="768"
+      loading="eager"
+      fetchpriority="high"
+      :alt="campAlt"
+    />
   </div>
 </template>
 
 <script lang="ts" setup>
-const colorMode = useColorMode()
-
 const campAlt =
   'Illustration eines Pfadfinderlagers mit zwei Zelten, einer Feuerstelle mit brennendem Lagerfeuer, einem Holzpodest in der Mitte, Baumstämmen, einer Fahne und dem schweizerischen Pfadfinderlogo, das über dem Podest schwebt. Im Hintergrund sind Hügel, fliegende Vögel und eine rosa Farbpalette zu sehen.'
 
@@ -81,18 +67,6 @@ const rocketSpeed = computed(() => 20 + scrollY.value * -0.5)
 const rocketStyle = computed(() => ({
   transform: `translateY(${rocketSpeed.value}%) translateX(40%) rotate(10deg)`,
 }))
-const rocketLaunchSvg = computed(() => {
-  const resolvedMode =
-    colorMode.value === 'system'
-      ? window?.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light'
-      : colorMode.value
-
-  return resolvedMode === 'dark'
-    ? '/svg/rocket_launch_dark.svg'
-    : '/svg/rocket_launch_white.svg'
-})
 
 const scrollToHash = (e: MouseEvent, hash?: string | null) => {
   if (!hash) return
