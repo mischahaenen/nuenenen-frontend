@@ -66,7 +66,7 @@ test('links the zone steps in the step order, with their logo', async () => {
   )
 })
 
-test.fails('PR 16e: links the steps from a Stufe page', async () => {
+test('links the steps from a Stufe page', async () => {
   const zone = await mountSteps(
     [step(1, 'Pfadistufe')],
     '/abteilung/biberstufe',
