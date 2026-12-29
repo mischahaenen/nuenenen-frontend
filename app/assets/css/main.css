@@ -1,11 +1,3 @@
-.light-mode .bg-accent-50 {
-  background-color: var(--color-accent-50);
-}
-
-.dark-mode .dark\:bg-primary-700 {
-  background-color: var(--color-primary-700);
-}
-
 .mt-medium {
   margin-top: var(--space-medium);
 }
@@ -22,11 +14,8 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
+:root {
+  color-scheme: light dark;
   --color-primary-50: #c7cdd6;
   --color-primary-100: #a6afbd;
   --color-primary-200: #8492a5;
@@ -59,6 +48,22 @@ body {
   --font-family: Lato, Tahoma, Geneva, Verdana, sans-serif;
   --font-heading: Orbitron, Lato, Tahoma, Geneva, Verdana, sans-serif;
   --transition-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light-mode {
+  color-scheme: light;
+}
+
+.dark-mode {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: light-dark(var(--color-white), var(--color-primary-900));
   font-family: var(--font-family);
   margin: 0;
   padding: 0;
@@ -144,6 +149,13 @@ ul {
   max-width: 80ch;
 }
 
+.zone-alt {
+  background-color: light-dark(
+    var(--color-accent-50),
+    var(--color-primary-700)
+  );
+}
+
 h1 {
   font-size: clamp(1.5rem, 5vw, 3rem);
 }
@@ -178,94 +190,60 @@ img {
   text-decoration: none;
 }
 
-.light-mode {
-  ::selection {
-    background-color: var(--color-primary-50);
-  }
+::selection {
+  background-color: light-dark(var(--color-primary-50), var(--color-accent-50));
+  color: light-dark(currentcolor, var(--color-black));
+}
 
-  h1,
-  h2,
-  h3,
-  h4 {
-    color: var(--color-accent-900);
-  }
+h1,
+h2,
+h3,
+h4 {
+  color: light-dark(var(--color-accent-900), var(--color-white));
+}
 
-  p,
-  ul {
-    color: var(--color-primary-800);
-    b {
-      color: var(--color-black);
-    }
-  }
+h1 {
+  color: light-dark(var(--color-accent-900), var(--color-accent-50));
+}
 
-  a {
-    color: var(--color-primary-700);
-    outline-color: var(--color-primary-700);
-  }
+p,
+ul {
+  color: light-dark(var(--color-primary-800), var(--color-white));
 
-  a:hover {
-    color: var(--color-primary-500);
-  }
-
-  .btn-primary {
-    @extend .btn;
-    background: var(--color-primary-700);
-    color: var(--color-white);
-    outline-offset: 2px;
-
-    &:hover {
-      background-color: var(--color-primary-500);
-      color: var(--color-white);
-    }
+  b {
+    color: light-dark(var(--color-black), var(--color-white));
   }
 }
 
-.dark-mode {
-  ::selection {
-    background-color: var(--color-accent-50);
-    color: var(--color-black);
-  }
-  body {
-    background-color: var(--color-primary-900);
-  }
+a {
+  color: light-dark(var(--color-primary-700), var(--color-accent-50));
+  outline-color: light-dark(var(--color-primary-700), var(--color-accent-900));
+}
 
-  h1 {
-    color: var(--color-accent-50);
-  }
+a:hover {
+  color: light-dark(var(--color-primary-500), var(--color-accent-100));
+}
 
-  h2,
-  h3,
-  h4 {
+.btn-primary {
+  background: light-dark(var(--color-primary-700), var(--color-accent-700));
+  color: var(--color-white);
+  outline-color: light-dark(currentcolor, var(--color-accent-50));
+
+  &:hover {
+    background-color: light-dark(
+      var(--color-primary-500),
+      var(--color-accent-600)
+    );
     color: var(--color-white);
   }
+}
 
-  p,
-  ul {
-    color: var(--color-white);
-    b {
-      color: var(--color-white);
-    }
-  }
+a.btn-primary {
+  outline-color: light-dark(var(--color-primary-700), var(--color-accent-50));
+}
 
-  a {
-    color: var(--color-accent-50);
-    outline-color: var(--color-accent-900);
-  }
-
-  a:hover {
-    color: var(--color-accent-100);
-  }
-
-  .btn-primary {
-    background: var(--color-accent-700);
-    color: var(--color-white);
-    outline-color: var(--color-accent-50);
-
-    &:hover {
-      background-color: var(--color-accent-600);
-      color: var(--color-white);
-    }
-  }
+.light-mode .btn-primary {
+  outline-offset: 2px;
 }
 
 @keyframes fadeInUp {

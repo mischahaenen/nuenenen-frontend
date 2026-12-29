@@ -16,12 +16,8 @@ const words = computed(() => {
   return { leading: title.slice(0, end), last: title.slice(end) }
 })
 </script>
-<style scoped lang="scss">
+<style scoped>
 .highlight {
-  color: var(--color-primary-900);
-}
-
-.dark-mode .highlight {
-  color: var(--color-accent-50);
+  color: light-dark(var(--color-primary-900), var(--color-accent-50));
 }
 </style>

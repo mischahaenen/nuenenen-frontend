@@ -31,7 +31,7 @@ const filteredSteps = computed(() =>
 )
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 a {
   text-decoration: none;
 }
@@ -70,10 +70,9 @@ a:hover h3 {
   border-radius: 50%;
   font-size: 1rem;
   text-align: center;
-  background-color: color-mix(
-    in srgb,
-    var(--color-primary-50) 60%,
-    transparent
+  background-color: light-dark(
+    color-mix(in srgb, var(--color-primary-50) 60%, transparent),
+    color-mix(in srgb, var(--color-accent-900) 60%, transparent)
   );
   display: flex;
   flex-direction: column;
@@ -92,39 +91,20 @@ a:hover h3 {
 }
 .step-item:hover {
   .step-content {
-    background-color: color-mix(
-      in srgb,
-      var(--color-primary-100) 80%,
-      transparent
+    background-color: light-dark(
+      color-mix(in srgb, var(--color-primary-100) 80%, transparent),
+      color-mix(in srgb, var(--color-accent-800) 60%, transparent)
     );
-  }
-}
-.dark-mode {
-  .step-content {
-    background-color: color-mix(
-      in srgb,
-      var(--color-accent-900) 60%,
-      transparent
-    );
-  }
-  .step-item:hover {
-    .step-content {
-      background-color: color-mix(
-        in srgb,
-        var(--color-accent-800) 60%,
-        transparent
-      );
-    }
   }
 }
 
-@include breakpoint-md {
+@media (max-width: 768px) {
   .step-image {
     width: 11rem;
   }
 }
 
-@include breakpoint-sm {
+@media (max-width: 480px) {
   .step-image {
     width: 8rem;
   }

@@ -100,14 +100,14 @@ const { slug } = useRoute().params
 const stufe = (Array.isArray(slug) ? slug[1] : slug)?.replace(/infos$/, '')
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 h3 {
   margin-top: 0;
 }
 
 svg {
   path {
-    fill: var(--color-primary-90);
+    fill: light-dark(var(--color-black), var(--color-primary-50));
   }
 }
 .event-details {
@@ -117,7 +117,10 @@ svg {
 }
 .calendar-item {
   padding: var(--space-medium);
-  background-color: var(--color-accent-100);
+  background-color: light-dark(
+    var(--color-accent-100),
+    var(--color-accent-900)
+  );
   border-radius: var(--border-radius);
   width: min(250px, 100%);
   height: min(250px, 100%);
@@ -154,18 +157,6 @@ li {
 
 svg {
   flex-shrink: 0;
-}
-
-.dark-mode {
-  .calendar-item {
-    background-color: var(--color-accent-900);
-  }
-
-  svg {
-    path {
-      fill: var(--color-primary-50);
-    }
-  }
 }
 
 @media (max-width: 768px) {

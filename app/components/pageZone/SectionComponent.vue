@@ -37,7 +37,7 @@ const isPortrait = (image: Image) => {
 }
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .flex {
   display: flex;
   gap: var(--space-large);
@@ -67,7 +67,7 @@ const isPortrait = (image: Image) => {
   max-width: 600px;
 }
 
-@include breakpoint-lg {
+@media (max-width: 1024px) {
   .flex {
     flex-direction: column;
     gap: var(--space-small);
@@ -78,7 +78,7 @@ const isPortrait = (image: Image) => {
   }
 }
 
-@include breakpoint-md {
+@media (max-width: 768px) {
   .portrait {
     max-height: auto;
   }

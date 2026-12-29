@@ -21,18 +21,13 @@ const props = defineProps<{
 }>()
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .reading-time {
   display: flex;
   align-items: center;
   gap: 5px;
 }
 svg {
-  fill: var(--color-accent-800);
-}
-.dark-mode {
-  svg {
-    fill: var(--color-accent-50);
-  }
+  fill: light-dark(var(--color-accent-800), var(--color-accent-50));
 }
 </style>

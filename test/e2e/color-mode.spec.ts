@@ -31,3 +31,22 @@ for (const [system, chosen] of [
     await expect.poll(background).toBe(systemBackground)
   })
 }
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  for (const [system, body, button] of [
+    ['dark', 'rgb(13, 22, 36)', 'rgb(124, 13, 97)'],
+    ['light', 'rgb(255, 255, 255)', 'rgb(22, 39, 64)'],
+  ] as const) {
+    test(`the page follows a ${system} system`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: system })
+      await page.goto('/home')
+      await expect(page.locator('body')).toHaveCSS('background-color', body)
+      await expect(page.getByRole('link', { name: 'Zum Blog' })).toHaveCSS(
+        'background-color',
+        button,
+      )
+    })
+  }
+})

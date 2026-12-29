@@ -58,7 +58,7 @@ useSeoMeta({
 })
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .container {
   margin: 6rem auto var(--space-large) auto;
 

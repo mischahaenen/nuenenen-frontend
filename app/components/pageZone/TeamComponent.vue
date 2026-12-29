@@ -29,7 +29,7 @@ defineProps<{
 }>()
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .member-section {
   display: flex;
   flex-wrap: wrap;
@@ -82,39 +82,21 @@ defineProps<{
     justify-content: center;
     align-items: center;
     padding: var(--space-medium);
-    background-color: color-mix(
-      in srgb,
-      var(--color-accent-50) 80%,
-      transparent
+    background-color: light-dark(
+      color-mix(in srgb, var(--color-accent-50) 80%, transparent),
+      color-mix(in srgb, var(--color-accent-900) 80%, transparent)
     );
     color: var(--color-primary-900);
   }
 
   &:focus {
-    outline: 0.2rem solid var(--color-primary-700);
+    outline: 0.2rem solid
+      light-dark(var(--color-primary-700), var(--color-primary-100));
   }
 }
 
 .user-card__content p {
   margin-top: 0;
-}
-
-.dark-mode {
-  .user-card {
-    &:hover .user-card__content,
-    &:active .user-card__content,
-    &:focus .user-card__content {
-      background-color: color-mix(
-        in srgb,
-        var(--color-accent-900) 80%,
-        transparent
-      );
-    }
-
-    &:focus {
-      outline: 0.2rem solid var(--color-primary-100);
-    }
-  }
 }
 
 .user-card:hover,
@@ -123,13 +105,13 @@ defineProps<{
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
-@include breakpoint-md {
+@media (max-width: 768px) {
   .user-card {
     max-width: 12rem;
   }
 }
 
-@include breakpoint-sm {
+@media (max-width: 480px) {
   .user-card {
     max-width: 9rem;
   }

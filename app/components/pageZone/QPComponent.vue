@@ -42,7 +42,7 @@ const props = defineProps<{
   index: number
 }>()
 </script>
-<style scoped lang="scss">
+<style scoped>
 ul {
   list-style: none;
   padding: 0;
@@ -57,17 +57,11 @@ ul li {
 }
 
 ul li svg {
-  fill: var(--color-accent-900);
+  fill: light-dark(var(--color-accent-900), var(--color-primary-50));
 }
 .qp-image {
   width: 100%;
   height: auto;
   border-radius: 50px;
-}
-
-.dark-mode {
-  ul li svg {
-    fill: var(--color-primary-50);
-  }
 }
 </style>
