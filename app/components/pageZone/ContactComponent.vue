@@ -4,11 +4,7 @@
     :index="props.index"
   ></TitleComponent>
   <RichTextComponent :content="props.zone.Description"></RichTextComponent>
-  <form
-    v-if="mailState === 'UNKNOWN'"
-    class="form"
-    @submit.prevent="submitForm"
-  >
+  <form v-if="!sent" class="form" @submit.prevent="submitForm">
     <div class="formfield">
       <label for="Firstname">Vorname (& Pfadiname):</label>
       <input
@@ -52,7 +48,7 @@
         v-model="form.contactOption"
         class="forminput"
         :class="{ even: !isOdd }"
-        aria-label="Select contact type"
+        required
       >
         <option
           v-for="sender of contactDistributionList"
@@ -74,9 +70,7 @@
         required
       ></textarea>
     </div>
-    <button class="btn btn-primary" type="submit" aria-label="Submit form">
-      Absenden
-    </button>
+    <button class="btn btn-primary" type="submit">Absenden</button>
     <p class="recaptchaNotice">
       <small>
         Diese Seite ist durch reCAPTCHA geschützt. Es gelten die
@@ -148,25 +142,15 @@
 </template>
 
 <script setup lang="ts">
-import { useDeregisterStore } from '~/store/deregister'
-
 const props = defineProps<{
   zone: ContactZone
   index: number
 }>()
-const deregisterStore = useDeregisterStore()
+const route = useRoute()
 const isOdd = computed(() => (props.index ? props.index % 2 === 0 : true))
-const form = ref({
-  Firstname: '',
-  Lastname: '',
-  Email: '',
-  Message: '',
-  contactOption: '',
-  Score: 0,
-})
 const executeRecaptcha = useRecaptcha()
-const errorMessage = useState(() => '')
-const mailState = useState((): 'UNKNOWN' | 'SUCCESS' => 'UNKNOWN')
+const errorMessage = ref('')
+const sent = ref(false)
 
 const recipients = await useStrapi<ContactSender[]>(
   'contact-distribution-lists',
@@ -175,52 +159,47 @@ const recipients = await useStrapi<ContactSender[]>(
 
 const contactDistributionList = computed(() => recipients.value ?? [])
 
-onMounted(() => {
-  form.value.contactOption = getDefaultContactOption()
-  form.value.Message = deregisterStore.step ? deregisterStore.message : ''
+const findRecipient = (name: string) =>
+  contactDistributionList.value.find(
+    (sender) => sender.Name.toLocaleLowerCase() === name.toLocaleLowerCase(),
+  )
+
+const form = ref({
+  Firstname: '',
+  Lastname: '',
+  Email: '',
+  Message: '',
+  contactOption: findRecipient('Abteilung')?.documentId ?? '',
+  Score: 0,
 })
 
-const getDefaultContactOption = () => {
-  const step = deregisterStore.step
-  return (
-    contactDistributionList.value.find((sender: ContactSender) =>
-      step
-        ? sender.Name.toLocaleLowerCase() === step
-        : sender.Name.toLocaleLowerCase() === 'abteilung',
-    )?.documentId ?? ''
-  )
-}
-
-const recaptcha = async () => {
-  try {
-    return await executeRecaptcha()
-  } catch (error) {
-    errorMessage.value =
-      'Deine Verifizierung ist fehlgeschlagen. Bitte versuche es später erneut.'
-    throw error
-  }
-}
+onMounted(() => {
+  const { stufe } = route.query
+  const recipient = typeof stufe === 'string' && findRecipient(stufe)
+  if (!recipient) return
+  form.value.contactOption = recipient.documentId
+  form.value.Message ||= 'Sorry, ich komme nicht 👋🏻'
+})
 
 const submitForm = async () => {
+  const token = await executeRecaptcha().catch(() => null)
+  if (!token) {
+    errorMessage.value =
+      'Deine Verifizierung ist fehlgeschlagen. Bitte versuche es später erneut.'
+    return
+  }
   try {
-    const token = await recaptcha()
     await strapiFetch('contacts', {
       method: 'POST',
       retry: 0,
       body: { data: { formData: form.value, token } },
     })
-    mailState.value = 'SUCCESS'
+    sent.value = true
   } catch {
     errorMessage.value =
       'Deine Nachricht konnte nicht übermittelt werden. Bitte versuche es erneut.'
-  } finally {
-    deregisterStore.setStep('')
   }
 }
-
-onBeforeUnmount(() => {
-  mailState.value = 'UNKNOWN'
-})
 </script>
 
 <style scoped lang="scss">

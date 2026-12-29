@@ -19,25 +19,15 @@
 </template>
 
 <script setup lang="ts">
-import { STEP_ORDER, orderSteps, stepListQuery } from '~/utils/steps'
+import { STEP_ORDER, orderSteps } from '~/utils/steps'
 
 const props = defineProps<{
   zone: StepZone
   index: number
 }>()
 
-const allSteps = await useStrapi<(Step & { logo: Image })[]>(
-  'steps',
-  stepListQuery,
-)
-
 const filteredSteps = computed(() =>
-  orderSteps(
-    (props.zone.steps ?? []).flatMap((zoneStep) =>
-      (allSteps.value ?? []).filter((step) => step.id === zoneStep.id),
-    ),
-    STEP_ORDER,
-  ),
+  orderSteps(props.zone.steps ?? [], STEP_ORDER),
 )
 </script>
 

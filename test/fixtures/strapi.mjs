@@ -21,11 +21,24 @@ const populateRequests = (params) =>
   [...params]
     .filter(([key]) => key.startsWith('populate'))
     .map(([key, value]) => ({
-      path: key.match(/\w+/g).filter((name) => name !== 'populate'),
+      path: [...key.matchAll(/\[([^\]]+)\]/g)]
+        .map(([, name]) => name)
+        .filter((name) => name !== 'populate'),
       value,
     }))
 
+const populateFragments = (items, fragments) =>
+  items.flatMap((item) => {
+    const matching = fragments
+      .filter(({ path }) => path[1] === item.__component)
+      .map(({ path, value }) => ({ path: path.slice(2), value }))
+    return matching.length ? [populate(item, matching)] : []
+  })
+
 const populate = (value, requests) => {
+  const fragments = requests.filter(({ path }) => path[0] === 'on')
+  if (Array.isArray(value) && fragments.length)
+    return populateFragments(value, fragments)
   if (Array.isArray(value)) return value.map((item) => populate(item, requests))
   if (!value) return value
   return Object.fromEntries(

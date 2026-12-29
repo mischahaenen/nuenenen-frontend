@@ -40,7 +40,7 @@ export interface ContactZone extends PageZoneComponent<'pages.contact'> {
 
 export interface StepZone extends PageZoneComponent<'pages.steps'> {
   Description: BlocksContent | null
-  steps: Step[]
+  steps: (Step & { logo: Image })[]
 }
 
 export interface BlogZone extends PageZoneComponent<'pages.blog'> {

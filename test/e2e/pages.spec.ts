@@ -287,6 +287,12 @@ test('a leader card reveals the email address', async ({ page }) => {
   await expect(page.getByText('kim@example.org')).toBeVisible()
 })
 
+test('a Stufe page loads only its own leaders', async ({ request }) => {
+  const payload = await request.get('/abteilung/pfadistufe/_payload.json')
+  expect(payload.ok()).toBe(true)
+  expect(await payload.text()).not.toContain('teams:')
+})
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
