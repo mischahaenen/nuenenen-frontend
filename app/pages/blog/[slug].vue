@@ -1,6 +1,6 @@
 <template>
   <main id="main" class="content-grid container">
-    <SliderComponent :images="post.images"></SliderComponent>
+    <ImageGallery :images="post.images" />
     <NuxtLink to="/" class="back-link">
       <svg
         xmlns="http://www.w3.org/2000/svg"
