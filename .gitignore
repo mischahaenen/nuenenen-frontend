@@ -352,3 +352,4 @@ test-results/
 
 .claude
 docs/*
+!docs/adr/
