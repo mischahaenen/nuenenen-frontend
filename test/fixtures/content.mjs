@@ -225,7 +225,7 @@ export const collections = {
       step: wolfsstufe,
     }),
   ],
-  'contact-distribution-lists': ['Abteilung', 'Wolfsstufe', 'Pfadistufe'].map(
+  'contact-distribution-lists': ['Wolfsstufe', 'Abteilung', 'Pfadistufe'].map(
     (Name) =>
       entry({
         documentId: `list-${Name.toLowerCase()}`,

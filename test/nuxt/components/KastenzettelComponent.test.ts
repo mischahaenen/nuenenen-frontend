@@ -1,10 +1,14 @@
-import { expect, test, vi } from 'vitest'
+import { expect, test } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import KastenzettelComponent from '~/components/pageZone/KastenzettelComponent.vue'
 
-const mountActivity = (StartDate: string, EndDate: string) =>
+const mountActivity = (
+  StartDate: string,
+  EndDate: string,
+  route = '/abteilung/pfadistufe',
+) =>
   mountSuspended(KastenzettelComponent, {
-    route: '/abteilung/pfadistufe',
+    route,
     props: {
       index: 1,
       zone: {
@@ -56,12 +60,15 @@ test('shows the title and place of the activity', async () => {
   expect(activity.get('ul').text()).toContain('Waldhütte')
 })
 
-test('Abmelden opens the contact form', async () => {
-  const activity = await mountActivity('2030-06-08', '2030-06-08')
-  const abmelden = activity.get('button')
-  expect(abmelden.text()).toBe('Abmelden')
-  await abmelden.trigger('click')
-  await vi.waitFor(() =>
-    expect(useRouter().currentRoute.value.path).toBe('/kontakt'),
-  )
-})
+for (const [route, href] of [
+  ['/abteilung/pfadistufe', '/kontakt?stufe=pfadistufe'],
+  ['/abteilung/pfadistufeinfos', '/kontakt?stufe=pfadistufe'],
+  ['/home', '/kontakt'],
+]) {
+  test(`Abmelden on ${route} links to ${href}`, async () => {
+    const activity = await mountActivity('2030-06-08', '2030-06-08', route)
+    const abmelden = activity.get('a')
+    expect(abmelden.text()).toBe('Abmelden')
+    expect(abmelden.attributes('href')).toBe(href)
+  })
+}

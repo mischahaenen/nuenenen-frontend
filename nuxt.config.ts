@@ -12,7 +12,6 @@ export default defineNuxtConfig({
   css: ['@/assets/css/main.scss'],
   modules: [
     '@nuxt/eslint',
-    '@pinia/nuxt',
     '@nuxtjs/color-mode',
     '@nuxt/image',
     '@nuxtjs/google-fonts',

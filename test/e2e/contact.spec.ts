@@ -52,6 +52,16 @@ test('a failed submission shows an error', async ({ page }) => {
   await expect(page.getByLabel('Nachricht')).toHaveValue(message.Message)
 })
 
+test('a failed verification shows an error and sends nothing', async ({
+  page,
+}) => {
+  await page.route(/\/recaptcha\/api\.js/, (route) => route.abort())
+  const submissions = await openFilledForm(page)
+  await submit(page)
+  await expect(page.getByText('Verifizierung ist fehlgeschlagen')).toBeVisible()
+  expect(submissions).toEqual([])
+})
+
 test('the form shows the reCAPTCHA notice', async ({ page }) => {
   await page.goto('/kontakt')
   const form = page.locator('form')
@@ -71,16 +81,39 @@ test('the form shows the reCAPTCHA notice', async ({ page }) => {
   }
 })
 
-const deregister = async (page: Page, path: string) => {
+const abmelden = async (page: Page, path: string) => {
   await page.goto(path)
-  await page.getByRole('button', { name: 'Abmelden' }).click()
-  await expect(page).toHaveURL('/kontakt')
+  await page.getByRole('link', { name: 'Abmelden' }).click()
+  await expect(page).toHaveURL('/kontakt?stufe=pfadistufe')
   await expect(page.getByLabel('Nachricht')).toHaveValue(/ich komme nicht/)
   await expect(recipient(page)).toHaveValue('list-pfadistufe')
 }
 
 test('Abmelden on a Stufe prefills the form', ({ page }) =>
-  deregister(page, '/abteilung/pfadistufe'))
+  abmelden(page, '/abteilung/pfadistufe'))
 
-test.fixme('PR 17: Abmelden on an Infos page prefills the form', ({ page }) =>
-  deregister(page, '/abteilung/pfadistufeinfos'))
+test('Abmelden on an Infos page prefills the form', ({ page }) =>
+  abmelden(page, '/abteilung/pfadistufeinfos'))
+
+test('an unknown Stufe keeps the Abteilung', async ({ page }) => {
+  await page.goto('/kontakt?stufe=unbekannt')
+  await expect(recipient(page)).toHaveValue('list-abteilung')
+  await expect(page.getByLabel('Nachricht')).toHaveValue('')
+})
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('Abmelden links to the form with the Stufe', async ({ page }) => {
+    await page.goto('/abteilung/pfadistufeinfos')
+    await expect(page.getByRole('link', { name: 'Abmelden' })).toHaveAttribute(
+      'href',
+      '/kontakt?stufe=pfadistufe',
+    )
+  })
+
+  test('the form preselects the Abteilung', async ({ page }) => {
+    await page.goto('/kontakt')
+    await expect(recipient(page)).toHaveValue('list-abteilung')
+  })
+})
