@@ -1,7 +1,6 @@
 <template>
   <footer v-if="footer">
     <ColorModeImage
-      class="full-width"
       light="/svg/gantrisch_white.svg"
       dark="/svg/gantrisch_dark.svg"
       :width="2048"

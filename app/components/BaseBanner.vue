@@ -46,7 +46,7 @@
       />
     </section>
     <ColorModeImage
-      class="woods full-width"
+      class="woods"
       light="/svg/rocket_launch_white.svg"
       dark="/svg/rocket_launch_dark.svg"
       :width="1024"
@@ -138,7 +138,8 @@ const props = defineProps<{
   contain: layout;
 }
 
-.woods {
+.banner > .woods {
+  grid-column: full-width;
   position: absolute;
   bottom: -1px;
   left: 0;
