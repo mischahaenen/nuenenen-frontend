@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import PostComponent from '~/components/PostComponent.vue'
 
@@ -246,4 +246,86 @@ test('handles missing post properties gracefully', () => {
   expect(wrapper.exists()).toBe(true)
   expect(wrapper.find('.card-title').text()).toBe('Test Post')
   expect(wrapper.find('.card-image-placeholder').exists()).toBe(true)
+})
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
+
+const gif = (name: string, formats?: Image['formats']) => ({
+  id: 2,
+  width: 480,
+  height: 270,
+  url: `https://files.example.org/${name}.gif`,
+  hash: name,
+  ext: '.gif',
+  name: `${name}.gif`,
+  alternativeText: null,
+  formats,
+})
+
+for (const timeZone of ['UTC', 'America/New_York']) {
+  test(`shows the Swiss date of a late post on a ${timeZone} machine`, () => {
+    vi.stubEnv('TZ', timeZone)
+    const wrapper = createWrapper({
+      post: {
+        id: 1,
+        title: 'Spät',
+        slug: 'spaet',
+        description: null,
+        createdAt: '2026-05-03T22:30:00.000Z',
+        images: null,
+        step: null,
+      },
+    })
+    expect(wrapper.get('.card-date').text()).toBe('04. Mai 2026')
+  })
+}
+
+test('prefers a still image over a GIF on the card', () => {
+  const still = {
+    id: 3,
+    width: 800,
+    height: 600,
+    url: 'https://files.example.org/still.webp',
+    hash: 'still',
+    ext: '.webp',
+    name: 'still.webp',
+    alternativeText: 'Still',
+  }
+  const wrapper = createWrapper({
+    post: {
+      id: 1,
+      title: 'Mix',
+      slug: 'mix',
+      description: null,
+      createdAt: null,
+      step: null,
+      images: [gif('party'), still],
+    },
+  })
+  expect(wrapper.getComponent({ name: 'StrapiImage' }).props('image').url).toBe(
+    still.url,
+  )
+})
+
+test('shows a small format of a GIF instead of the original', () => {
+  const thumbnail = {
+    url: 'https://files.example.org/thumbnail_party.gif',
+    width: 245,
+    height: 138,
+  }
+  const wrapper = createWrapper({
+    post: {
+      id: 1,
+      title: 'Fest',
+      slug: 'fest',
+      description: null,
+      createdAt: null,
+      step: null,
+      images: [gif('party', { thumbnail })],
+    },
+  })
+  const image = wrapper.getComponent({ name: 'StrapiImage' }).props('image')
+  expect(image).toMatchObject(thumbnail)
 })

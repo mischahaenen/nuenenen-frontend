@@ -1,23 +1,13 @@
 <template>
   <footer v-if="footer">
-    <ClientOnly>
-      <img
-        class="full-width"
-        :src="`/svg/gantrisch_${
-          colorMode.value === 'dark' ? 'dark' : 'white'
-        }.svg`"
-        :alt="`Berge in ${colorMode.value === 'dark' ? 'Dunkel' : 'Hell'}`"
-        loading="lazy"
-      />
-      <template #fallback>
-        <img
-          class="full-width"
-          src="/svg/gantrisch_white.svg"
-          alt="Berge in Hell"
-          loading="lazy"
-        />
-      </template>
-    </ClientOnly>
+    <ColorModeImage
+      light="/svg/gantrisch_white.svg"
+      dark="/svg/gantrisch_dark.svg"
+      :width="2048"
+      :height="725"
+      loading="lazy"
+      alt="Berge"
+    />
     <div class="footer-content">
       <div>
         <h2>{{ footer.Title }}</h2>

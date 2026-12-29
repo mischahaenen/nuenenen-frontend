@@ -74,6 +74,7 @@ const formattedDate = computed(() => {
   if (!post.value?.createdAt) return ''
 
   return new Intl.DateTimeFormat('de-DE', {
+    timeZone: 'Europe/Zurich',
     day: '2-digit',
     month: 'long',
     year: 'numeric',
@@ -85,7 +86,14 @@ const formattedDateISO = computed(() => {
   return new Date(post.value.createdAt).toISOString()
 })
 
-const coverImage = computed(() => post.value?.images?.[0])
+const coverImage = computed(() => {
+  const images = post.value?.images ?? []
+  const still = images.find((image) => image.ext !== '.gif')
+  if (still || !images[0]) return still
+  const { large, medium, small, thumbnail } = images[0].formats ?? {}
+  const format = large ?? medium ?? small ?? thumbnail
+  return format ? { ...images[0], ...format } : images[0]
+})
 
 const { calculateBlocksReadingTime } = useReadingTime()
 

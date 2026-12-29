@@ -5,8 +5,8 @@
         v-for="color of ['system', 'light', 'dark']"
         :key="color"
         :class="{
-          preferred: !$colorMode.unknown && color === $colorMode.preference,
-          selected: !$colorMode.unknown && color === $colorMode.value,
+          preferred: known && color === $colorMode.preference,
+          selected: known && color === $colorMode.value,
         }"
       >
         <component
@@ -27,6 +27,11 @@
 const IconSystem = resolveComponent('IconSystem')
 const IconDark = resolveComponent('IconDark')
 const IconLight = resolveComponent('IconLight')
+
+const colorMode = useColorMode()
+const mounted = ref(false)
+const known = computed(() => mounted.value && !colorMode.unknown)
+onMounted(() => (mounted.value = true))
 </script>
 <style scoped>
 ul {
