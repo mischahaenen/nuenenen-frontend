@@ -10,13 +10,8 @@
     referrerpolicy="strict-origin-when-cross-origin"
     loading="lazy"
   ></iframe>
-  <h3 v-if="zone.images">Impressionen</h3>
-  <Suspense>
-    <LazySliderComponent :images="zone.images" />
-    <template #fallback>
-      <div class="slider-skeleton">Loading images...</div>
-    </template>
-  </Suspense>
+  <h3 v-if="zone.images?.length">Impressionen</h3>
+  <ImageGallery :images="zone.images" />
 </template>
 
 <script setup lang="ts">
@@ -34,23 +29,6 @@ const props = defineProps<{
   border: none;
   background-color: var(--color-white);
   border-radius: 10px;
-}
-
-.slider-skeleton {
-  height: 400px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
-  border-radius: 8px;
-}
-
-@keyframes loading {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
 }
 
 @media screen and (max-width: 600px) {

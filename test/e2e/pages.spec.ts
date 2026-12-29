@@ -136,7 +136,9 @@ test('/home loads CMS images through the image optimizer', async ({
       expect(response.headers()['content-type'], url).toBe('image/webp')
     }
   }
-  const firstSlide = page.getByRole('button', { name: 'Lagerfeuer' })
+  const firstSlide = page
+    .getByRole('button', { name: 'Lagerfeuer' })
+    .getByRole('img')
   await expect
     .poll(() =>
       firstSlide.evaluate((image: HTMLImageElement) => image.naturalWidth),
