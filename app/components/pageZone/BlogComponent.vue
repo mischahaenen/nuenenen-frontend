@@ -130,15 +130,13 @@ const steps = computed(() => orderSteps(allSteps.value ?? [], MAIN_STEPS))
   justify-content: flex-start;
 
   .btn[aria-pressed='true'] {
-    background-color: var(--color-accent-400);
-    color: var(--color-white);
+    background-color: light-dark(
+      var(--color-accent-400),
+      var(--color-accent-50)
+    );
+    color: light-dark(var(--color-white), var(--color-accent-900));
     outline-offset: 2px;
   }
-}
-
-.dark-mode .blog-filter .btn[aria-pressed='true'] {
-  background-color: var(--color-accent-50);
-  color: var(--color-accent-900);
 }
 
 .fallback {

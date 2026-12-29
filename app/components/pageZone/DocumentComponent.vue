@@ -41,12 +41,6 @@ ul li {
 }
 
 ul li svg {
-  fill: var(--color-accent-900);
-}
-
-.dark-mode {
-  ul li svg {
-    fill: var(--color-primary-50);
-  }
+  fill: light-dark(var(--color-accent-900), var(--color-primary-50));
 }
 </style>

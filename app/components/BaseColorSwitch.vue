@@ -47,7 +47,7 @@ ul li {
   padding: 7px;
   margin: 0;
   border-radius: 5px;
-  color: var(--color-primary-500);
+  color: light-dark(var(--color-primary-500), var(--color-accent-50));
 }
 
 .feather:hover {
@@ -55,23 +55,10 @@ ul li {
 }
 
 .preferred .feather {
-  border-color: var(--color-primary-900);
+  border-color: light-dark(var(--color-primary-900), var(--color-accent-200));
 }
 
 .selected .feather {
-  color: var(--color-primary-900);
-}
-
-.dark-mode {
-  .feather {
-    color: var(--color-accent-50);
-  }
-  .preferred .feather {
-    border-color: var(--color-accent-200);
-  }
-
-  .selected .feather {
-    color: var(--color-accent-200);
-  }
+  color: light-dark(var(--color-primary-900), var(--color-accent-200));
 }
 </style>

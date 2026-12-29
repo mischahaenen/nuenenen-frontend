@@ -118,12 +118,6 @@ const props = defineProps<{
   position: relative;
 }
 
-.dark-mode {
-  .banner::after {
-    background-color: var(--color-primary-700);
-  }
-}
-
 .container {
   display: flex;
   gap: var(--space-large);

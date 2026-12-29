@@ -82,39 +82,21 @@ defineProps<{
     justify-content: center;
     align-items: center;
     padding: var(--space-medium);
-    background-color: color-mix(
-      in srgb,
-      var(--color-accent-50) 80%,
-      transparent
+    background-color: light-dark(
+      color-mix(in srgb, var(--color-accent-50) 80%, transparent),
+      color-mix(in srgb, var(--color-accent-900) 80%, transparent)
     );
     color: var(--color-primary-900);
   }
 
   &:focus {
-    outline: 0.2rem solid var(--color-primary-700);
+    outline: 0.2rem solid
+      light-dark(var(--color-primary-700), var(--color-primary-100));
   }
 }
 
 .user-card__content p {
   margin-top: 0;
-}
-
-.dark-mode {
-  .user-card {
-    &:hover .user-card__content,
-    &:active .user-card__content,
-    &:focus .user-card__content {
-      background-color: color-mix(
-        in srgb,
-        var(--color-accent-900) 80%,
-        transparent
-      );
-    }
-
-    &:focus {
-      outline: 0.2rem solid var(--color-primary-100);
-    }
-  }
 }
 
 .user-card:hover,

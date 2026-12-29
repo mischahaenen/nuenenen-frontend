@@ -331,13 +331,21 @@ const syncAfterFullscreen = () => {
   width: 3rem;
   height: 3rem;
   opacity: 0;
+  background-color: light-dark(var(--color-white), var(--color-accent-900));
+  color: light-dark(var(--color-primary-900), var(--color-white));
 
   &:hover {
     transform: translateY(-50%) scale(1.1);
+    background-color: light-dark(
+      var(--color-primary-50),
+      var(--color-accent-700)
+    );
+    color: light-dark(var(--color-primary-800), var(--color-white));
   }
 
   &:focus {
     outline-offset: 2px;
+    outline-color: light-dark(var(--color-primary-500), var(--color-accent-50));
   }
 
   &:active {
@@ -356,6 +364,7 @@ const syncAfterFullscreen = () => {
 .pagination {
   bottom: var(--space-small);
   gap: 0.5rem;
+  background-color: light-dark(var(--color-white), var(--color-primary-800));
 }
 
 .pagination-dot {
@@ -366,18 +375,34 @@ const syncAfterFullscreen = () => {
   cursor: pointer;
   padding: 0;
   transition: all 0.2s ease-in-out;
+  background-color: light-dark(
+    var(--color-primary-50),
+    var(--color-accent-100)
+  );
 
   &:hover {
     transform: scale(1.1);
+    background-color: light-dark(
+      var(--color-primary-100),
+      var(--color-accent-500)
+    );
   }
 
   &:focus {
     outline-offset: 2px;
+    outline-color: light-dark(var(--color-primary-500), var(--color-accent-50));
     transform: scale(1.1);
   }
 
   &:active {
     transform: scale(0.95);
+  }
+
+  &.active {
+    background-color: light-dark(
+      var(--color-primary-900),
+      var(--color-accent-700)
+    );
   }
 }
 
@@ -389,77 +414,6 @@ const syncAfterFullscreen = () => {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-}
-
-.light-mode {
-  .nav-button {
-    background-color: var(--color-white);
-    color: var(--color-primary-900);
-
-    &:hover {
-      background-color: var(--color-primary-50);
-      color: var(--color-primary-800);
-    }
-
-    &:focus {
-      outline-color: var(--color-primary-500);
-    }
-  }
-
-  .pagination {
-    background-color: var(--color-white);
-  }
-
-  .pagination-dot {
-    background-color: var(--color-primary-50);
-
-    &:hover {
-      background-color: var(--color-primary-100);
-    }
-
-    &:focus {
-      outline-color: var(--color-primary-500);
-    }
-
-    &.active {
-      background-color: var(--color-primary-900);
-    }
-  }
-}
-
-.dark-mode {
-  .nav-button {
-    background-color: var(--color-accent-900);
-    color: var(--color-white);
-
-    &:hover {
-      background-color: var(--color-accent-700);
-    }
-
-    &:focus {
-      outline-color: var(--color-accent-50);
-    }
-  }
-
-  .pagination {
-    background-color: var(--color-primary-800);
-  }
-
-  .pagination-dot {
-    background-color: var(--color-accent-100);
-
-    &:hover {
-      background-color: var(--color-accent-500);
-    }
-
-    &:focus {
-      outline-color: var(--color-accent-50);
-    }
-
-    &.active {
-      background-color: var(--color-accent-700);
-    }
-  }
 }
 
 @media (max-width: 768px) {

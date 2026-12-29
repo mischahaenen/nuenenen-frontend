@@ -179,14 +179,17 @@ a.skip-main:active {
 }
 
 .header-scrolled {
-  background-color: rgba(255, 255, 255, 0.88);
+  background-color: light-dark(
+    rgba(255, 255, 255, 0.88),
+    rgba(22, 39, 64, 0.9)
+  );
   height: 4rem;
-  color: var(--color-black);
+  color: light-dark(var(--color-black), var(--color-white));
   transition:
     background-color 0.3s ease,
     height 0.3s ease,
     box-shadow 0.3s ease;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 16px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -203,6 +206,11 @@ a.skip-main:active {
 .home-link p {
   font-family: var(--font-heading);
 }
+
+.home-link p,
+.home-link-scrolled p {
+  color: light-dark(var(--color-primary-800), var(--color-white));
+}
 .header-logo {
   width: 60px;
   height: 60px;
@@ -211,7 +219,7 @@ a.skip-main:active {
 
 .home-link b,
 .home-link-scrolled b {
-  color: var(--color-primary-500);
+  color: light-dark(var(--color-primary-500), var(--color-accent-100));
 }
 
 .nav-links {
@@ -263,10 +271,10 @@ a.skip-main:active {
   margin: 0;
   padding: 0.5rem;
   list-style: none;
-  background-color: var(--color-white);
-  color: var(--color-black);
+  background-color: light-dark(var(--color-white), var(--color-primary-800));
+  color: light-dark(var(--color-black), var(--color-white));
   border-radius: 12px;
-  box-shadow: 0px 16px 40px rgb(0 0 0 / 15%);
+  box-shadow: 0px 16px 40px light-dark(rgb(0 0 0 / 15%), rgb(0 0 0 / 40%));
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -290,7 +298,10 @@ a.skip-main:active {
 
     &:hover,
     &:focus-visible {
-      background-color: var(--color-primary-50);
+      background-color: light-dark(
+        var(--color-primary-50),
+        var(--color-primary-700)
+      );
     }
   }
 }
@@ -315,10 +326,13 @@ a.skip-main:active {
 }
 
 .nav-item:last-child > a {
-  background-color: var(--color-primary-700);
+  background-color: light-dark(
+    var(--color-primary-700),
+    var(--color-accent-700)
+  );
   color: var(--color-white);
   transition: all 0.2s ease-in-out;
-  outline-color: var(--color-primary-50);
+  outline-color: light-dark(var(--color-primary-50), var(--color-accent-50));
   text-decoration: none;
   border: none;
   padding: var(--space-small);
@@ -327,68 +341,10 @@ a.skip-main:active {
   font-weight: 700;
 
   &:hover {
-    background-color: var(--color-primary-600);
-  }
-}
-
-.dark-mode {
-  .nav-link > * {
-    color: var(--color-white);
-  }
-  .header-scrolled {
-    background-color: rgba(22, 39, 64, 0.9);
-    color: var(--color-white);
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
-  }
-  .home-link {
-    p {
-      color: var(--color-white);
-    }
-  }
-
-  .home-link b {
-    color: var(--color-accent-100);
-  }
-  .home-link-scrolled {
-    p {
-      color: var(--color-white);
-    }
-    b {
-      color: var(--color-accent-100);
-    }
-  }
-
-  .nav-dropdown {
-    background-color: var(--color-primary-800);
-    color: var(--color-white);
-    box-shadow: 0px 16px 40px rgb(0 0 0 / 40%);
-
-    a:hover,
-    a:focus-visible {
-      background-color: var(--color-primary-700);
-    }
-  }
-
-  .nav-item:last-child > a {
-    background: var(--color-accent-700);
-    color: var(--color-white);
-    outline-color: var(--color-accent-50);
-
-    &:hover {
-      background-color: var(--color-accent-600);
-      color: var(--color-white);
-    }
-  }
-
-  @media (max-width: 1024px) {
-    .nav-links {
-      background-color: var(--color-primary-800);
-      box-shadow: 0px 16px 40px rgb(0 0 0 / 40%);
-    }
-    .nav-dropdown {
-      background: none;
-      box-shadow: none;
-    }
+    background-color: light-dark(
+      var(--color-primary-600),
+      var(--color-accent-600)
+    );
   }
 }
 
@@ -434,8 +390,8 @@ a.skip-main:active {
     align-items: flex-start;
     gap: 1rem;
     padding: 1rem;
-    background-color: var(--color-white);
-    box-shadow: 0px 16px 40px rgb(0 0 0 / 15%);
+    background-color: light-dark(var(--color-white), var(--color-primary-800));
+    box-shadow: 0px 16px 40px light-dark(rgb(0 0 0 / 15%), rgb(0 0 0 / 40%));
     border-radius: 16px;
     opacity: 0;
     visibility: hidden;

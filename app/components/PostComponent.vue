@@ -129,19 +129,19 @@ const imageSizes = computed(() =>
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--color-white);
+  background: light-dark(var(--color-white), var(--color-primary-800));
   border-radius: var(--border-radius);
   overflow: hidden;
   box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    0 4px 6px -1px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4)),
+    0 2px 4px -1px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.3));
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
     transform: translateY(-4px);
     box-shadow:
-      0 20px 25px -5px rgba(0, 0, 0, 0.1),
-      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      0 20px 25px -5px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.6)),
+      0 10px 10px -5px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.4));
 
     .card-image {
       transform: scale(1.03);
@@ -168,7 +168,7 @@ const imageSizes = computed(() =>
 .card-image-wrapper {
   position: relative;
   overflow: hidden;
-  background: var(--color-grey);
+  background: light-dark(var(--color-grey), var(--color-primary-600));
 
   .card--featured & {
     aspect-ratio: 16/10;
@@ -192,8 +192,8 @@ const imageSizes = computed(() =>
   justify-content: center;
   width: 100%;
   height: 100%;
-  color: var(--color-grey-dark);
-  background: var(--color-grey);
+  color: light-dark(var(--color-grey-dark), var(--color-primary-200));
+  background: light-dark(var(--color-grey), var(--color-primary-600));
 }
 
 .card-content {
@@ -215,13 +215,13 @@ const imageSizes = computed(() =>
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
-  color: var(--color-primary-600);
+  color: light-dark(var(--color-primary-600), var(--color-primary-200));
   margin-bottom: 0.5rem;
 }
 
 .meta-separator {
   opacity: 0.7;
-  color: var(--color-primary-400);
+  color: light-dark(var(--color-primary-400), var(--color-primary-300));
 }
 
 .card-title {
@@ -229,7 +229,7 @@ const imageSizes = computed(() =>
   font-weight: 600;
   line-height: 1.3;
   margin: 0;
-  color: var(--color-accent-900);
+  color: light-dark(var(--color-accent-900), var(--color-white));
   font-family: var(--font-heading);
 
   .card--featured & {
@@ -239,13 +239,13 @@ const imageSizes = computed(() =>
 
 .card-description {
   flex: 1;
-  color: var(--color-primary-800);
+  color: light-dark(var(--color-primary-800), var(--color-white));
   line-height: 1.5;
 }
 
 .card-description :deep(p) {
   margin-bottom: 0.5rem;
-  color: var(--color-primary-800);
+  color: light-dark(var(--color-primary-800), var(--color-white));
 }
 
 .card-description :deep(p:last-child) {
@@ -260,68 +260,17 @@ const imageSizes = computed(() =>
 .card-tag {
   display: inline-block;
   padding: 0.5rem var(--space-small);
-  background: var(--color-primary-100);
-  color: var(--color-primary-700);
+  background: light-dark(var(--color-primary-100), var(--color-accent-800));
+  color: light-dark(var(--color-primary-700), var(--color-accent-100));
   border-radius: calc(var(--border-radius) / 2);
   font-size: 0.875rem;
   font-weight: 500;
   transition: all 0.2s ease;
 
   &:hover {
-    background: var(--color-primary-200);
+    background: light-dark(var(--color-primary-200), var(--color-accent-700));
+    color: light-dark(var(--color-primary-700), var(--color-white));
     transform: translateY(-1px);
-  }
-}
-
-.dark-mode .card .card-description :deep(p) {
-  color: var(--color-white);
-}
-
-.dark-mode .card {
-  background: var(--color-primary-800);
-  box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.4),
-    0 2px 4px -1px rgba(0, 0, 0, 0.3);
-
-  &:hover {
-    box-shadow:
-      0 20px 25px -5px rgba(0, 0, 0, 0.6),
-      0 10px 10px -5px rgba(0, 0, 0, 0.4);
-  }
-
-  .card-image-wrapper {
-    background: var(--color-primary-600);
-  }
-
-  .card-image-placeholder {
-    background: var(--color-primary-600);
-    color: var(--color-primary-200);
-  }
-
-  .card-meta {
-    color: var(--color-primary-200);
-  }
-
-  .meta-separator {
-    color: var(--color-primary-300);
-  }
-
-  .card-title {
-    color: var(--color-white);
-  }
-
-  .card-description {
-    color: var(--color-white);
-  }
-
-  .card-tag {
-    background: var(--color-accent-800);
-    color: var(--color-accent-100);
-
-    &:hover {
-      background: var(--color-accent-700);
-      color: var(--color-white);
-    }
   }
 }
 

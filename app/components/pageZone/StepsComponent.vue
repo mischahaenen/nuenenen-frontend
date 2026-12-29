@@ -70,10 +70,9 @@ a:hover h3 {
   border-radius: 50%;
   font-size: 1rem;
   text-align: center;
-  background-color: color-mix(
-    in srgb,
-    var(--color-primary-50) 60%,
-    transparent
+  background-color: light-dark(
+    color-mix(in srgb, var(--color-primary-50) 60%, transparent),
+    color-mix(in srgb, var(--color-accent-900) 60%, transparent)
   );
   display: flex;
   flex-direction: column;
@@ -92,29 +91,10 @@ a:hover h3 {
 }
 .step-item:hover {
   .step-content {
-    background-color: color-mix(
-      in srgb,
-      var(--color-primary-100) 80%,
-      transparent
+    background-color: light-dark(
+      color-mix(in srgb, var(--color-primary-100) 80%, transparent),
+      color-mix(in srgb, var(--color-accent-800) 60%, transparent)
     );
-  }
-}
-.dark-mode {
-  .step-content {
-    background-color: color-mix(
-      in srgb,
-      var(--color-accent-900) 60%,
-      transparent
-    );
-  }
-  .step-item:hover {
-    .step-content {
-      background-color: color-mix(
-        in srgb,
-        var(--color-accent-800) 60%,
-        transparent
-      );
-    }
   }
 }
 

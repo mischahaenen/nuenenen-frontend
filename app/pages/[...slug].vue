@@ -15,7 +15,7 @@
         v-if="!isEmptyDocument(zone)"
         :id="anchors[index] ?? undefined"
         class="full-width content-grid pt-medium pb-medium"
-        :class="{ 'bg-accent-50 dark:bg-primary-700': index % 2 === 0 }"
+        :class="{ 'zone-alt': index % 2 === 0 }"
       >
         <component
           :is="zoneComponents[zone.__component]"

@@ -120,7 +120,10 @@ footer {
 }
 
 .footer-content {
-  background-color: var(--color-accent-50);
+  background-color: light-dark(
+    var(--color-accent-50),
+    var(--color-primary-700)
+  );
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -129,7 +132,7 @@ footer {
 }
 
 .footer-content h2 {
-  color: var(--color-primary-900);
+  color: light-dark(var(--color-primary-900), var(--color-white));
 }
 
 .sponsorLogo {
@@ -155,16 +158,6 @@ footer {
       width: 30px;
       height: auto;
     }
-  }
-}
-
-.dark-mode {
-  .footer-content {
-    background-color: var(--color-primary-700);
-  }
-
-  .footer-content h2 {
-    color: var(--color-white);
   }
 }
 

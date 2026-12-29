@@ -261,7 +261,7 @@ const submitForm = async () => {
 
   label {
     font-weight: 700;
-    color: var(--color-primary-700);
+    color: light-dark(var(--color-primary-700), var(--color-primary-50));
   }
 }
 
@@ -270,14 +270,17 @@ const submitForm = async () => {
   padding: var(--space-small);
   border-radius: 10px;
   border: none;
-  color: var(--color-primary-700);
+  color: light-dark(var(--color-primary-700), var(--color-primary-100));
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-size: 1rem;
-  background-color: var(--color-accent-50);
+  background-color: light-dark(
+    var(--color-accent-50),
+    var(--color-primary-800)
+  );
 }
 
 .even {
-  background-color: var(--color-white);
+  background-color: light-dark(var(--color-white), var(--color-primary-900));
 }
 
 textarea {
@@ -296,32 +299,14 @@ select {
 }
 
 .forminput:focus {
-  outline: solid 2px var(--color-primary-500);
-  box-shadow: 0 0 0 4px rgba(32, 56, 91, 0.1);
+  outline: solid 2px
+    light-dark(var(--color-primary-500), var(--color-accent-50));
+  box-shadow: 0 0 0 4px
+    light-dark(rgba(32, 56, 91, 0.1), rgba(235, 196, 226, 0.15));
 }
 
 .button {
   margin-top: var(--space-medium);
   grid-column: span 2;
-}
-
-.dark-mode {
-  label {
-    color: var(--color-primary-50);
-  }
-  .forminput {
-    border-color: var(--color-primary-100);
-    color: var(--color-primary-100);
-    background-color: var(--color-primary-800);
-  }
-
-  .even {
-    background-color: var(--color-primary-900);
-  }
-
-  .forminput:focus {
-    outline: solid 2px var(--color-accent-50);
-    box-shadow: 0 0 0 4px rgba(235, 196, 226, 0.15);
-  }
 }
 </style>
