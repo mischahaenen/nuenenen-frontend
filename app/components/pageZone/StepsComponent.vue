@@ -3,7 +3,7 @@
   <RichTextComponent :content="props.zone.Description" />
   <div class="mt-medium step-grid">
     <article v-for="step of filteredSteps" :key="step.Name" class="step-item">
-      <nuxt-link :to="'abteilung/' + step.Slug">
+      <nuxt-link :to="`/abteilung/${step.Slug}`">
         <StrapiImage
           class="step-image"
           :image="step.logo"
