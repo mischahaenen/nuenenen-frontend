@@ -31,7 +31,7 @@ const filteredSteps = computed(() =>
 )
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 a {
   text-decoration: none;
 }
@@ -118,13 +118,13 @@ a:hover h3 {
   }
 }
 
-@include breakpoint-md {
+@media (max-width: 768px) {
   .step-image {
     width: 11rem;
   }
 }
 
-@include breakpoint-sm {
+@media (max-width: 480px) {
   .step-image {
     width: 8rem;
   }

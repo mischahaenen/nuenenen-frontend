@@ -101,7 +101,7 @@ const modeHeader = computed(() => {
 })
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 a,
 ul,
 li {

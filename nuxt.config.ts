@@ -9,7 +9,7 @@ const imageHost =
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-25',
-  css: ['@/assets/css/main.scss'],
+  css: ['@/assets/css/main.css'],
   modules: [
     '@nuxt/eslint',
     '@nuxtjs/color-mode',
@@ -69,15 +69,6 @@ export default defineNuxtConfig({
       },
       '/_nuxt/**': {
         headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },
-      },
-    },
-  },
-  vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          additionalData: '@use "@/assets/css/mixins.scss" as *;',
-        },
       },
     },
   },

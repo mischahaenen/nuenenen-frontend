@@ -202,7 +202,7 @@ const submitForm = async () => {
 }
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .form {
   margin-top: 2rem;
   display: grid;

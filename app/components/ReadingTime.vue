@@ -21,7 +21,7 @@ const props = defineProps<{
 }>()
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .reading-time {
   display: flex;
   align-items: center;

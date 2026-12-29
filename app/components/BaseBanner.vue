@@ -112,7 +112,7 @@ const props = defineProps<{
 }>()
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .banner {
   min-height: 80dvh;
   position: relative;

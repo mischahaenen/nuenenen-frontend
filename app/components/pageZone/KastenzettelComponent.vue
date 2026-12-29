@@ -100,7 +100,7 @@ const { slug } = useRoute().params
 const stufe = (Array.isArray(slug) ? slug[1] : slug)?.replace(/infos$/, '')
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 h3 {
   margin-top: 0;
 }

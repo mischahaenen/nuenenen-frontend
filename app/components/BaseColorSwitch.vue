@@ -28,7 +28,7 @@ const IconSystem = resolveComponent('IconSystem')
 const IconDark = resolveComponent('IconDark')
 const IconLight = resolveComponent('IconLight')
 </script>
-<style scoped lang="scss">
+<style scoped>
 ul {
   list-style: none;
   padding: 0;

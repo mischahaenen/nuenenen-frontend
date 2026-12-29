@@ -42,7 +42,7 @@ const props = defineProps<{
   index: number
 }>()
 </script>
-<style scoped lang="scss">
+<style scoped>
 ul {
   list-style: none;
   padding: 0;

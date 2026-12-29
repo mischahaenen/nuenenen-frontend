@@ -96,7 +96,7 @@ const posts = computed(() =>
 
 const steps = computed(() => orderSteps(allSteps.value ?? [], MAIN_STEPS))
 </script>
-<style scoped lang="scss">
+<style scoped>
 .post-grid.wrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;

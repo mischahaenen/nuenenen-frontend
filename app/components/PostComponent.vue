@@ -111,7 +111,7 @@ const imageSizes = computed(() =>
 )
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .post-link {
   display: block;
   text-decoration: none;
@@ -147,21 +147,21 @@ const imageSizes = computed(() =>
       transform: scale(1.03);
     }
   }
+}
 
-  &--featured {
-    @media (min-width: 769px) {
-      flex-direction: row;
+@media (min-width: 769px) {
+  .card--featured {
+    flex-direction: row;
+  }
 
-      .card-image-wrapper {
-        flex: 1;
-        max-width: 50%;
-      }
+  .card--featured .card-image-wrapper {
+    flex: 1;
+    max-width: 50%;
+  }
 
-      .card-content {
-        flex: 1;
-        padding: var(--space-large);
-      }
-    }
+  .card--featured .card-content {
+    flex: 1;
+    padding: var(--space-large);
   }
 }
 
@@ -241,15 +241,15 @@ const imageSizes = computed(() =>
   flex: 1;
   color: var(--color-primary-800);
   line-height: 1.5;
+}
 
-  :deep(p) {
-    margin-bottom: 0.5rem;
-    color: var(--color-primary-800);
+.card-description :deep(p) {
+  margin-bottom: 0.5rem;
+  color: var(--color-primary-800);
+}
 
-    &:last-child {
-      margin-bottom: 0;
-    }
-  }
+.card-description :deep(p:last-child) {
+  margin-bottom: 0;
 }
 
 .card-footer {
@@ -271,6 +271,10 @@ const imageSizes = computed(() =>
     background: var(--color-primary-200);
     transform: translateY(-1px);
   }
+}
+
+.dark-mode .card .card-description :deep(p) {
+  color: var(--color-white);
 }
 
 .dark-mode .card {
@@ -308,10 +312,6 @@ const imageSizes = computed(() =>
 
   .card-description {
     color: var(--color-white);
-
-    :deep(p) {
-      color: var(--color-white);
-    }
   }
 
   .card-tag {

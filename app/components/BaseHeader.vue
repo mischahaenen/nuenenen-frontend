@@ -134,7 +134,7 @@ watch(
 )
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 a.skip-main {
   position: absolute;
   left: -999px;
@@ -223,7 +223,7 @@ a.skip-main:active {
   justify-content: space-between;
   gap: 2rem;
 
-  @include breakpoint-xl {
+  @media (max-width: 1280px) {
     gap: 4rem;
   }
 }
@@ -295,18 +295,19 @@ a.skip-main:active {
   }
 }
 
-.nav-item--has-dropdown:hover,
-.nav-item--has-dropdown:focus-within,
-.nav-item--open {
-  .nav-dropdown {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translate(-50%, 0.5rem);
-  }
-  .dropdown-toggle svg {
-    transform: rotate(180deg);
-  }
+.nav-item--has-dropdown:hover .nav-dropdown,
+.nav-item--has-dropdown:focus-within .nav-dropdown,
+.nav-item--open .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0.5rem);
+}
+
+.nav-item--has-dropdown:hover .dropdown-toggle svg,
+.nav-item--has-dropdown:focus-within .dropdown-toggle svg,
+.nav-item--open .dropdown-toggle svg {
+  transform: rotate(180deg);
 }
 
 .nav-toggle {
@@ -379,7 +380,7 @@ a.skip-main:active {
     }
   }
 
-  @include breakpoint-lg {
+  @media (max-width: 1024px) {
     .nav-links {
       background-color: var(--color-primary-800);
       box-shadow: 0px 16px 40px rgb(0 0 0 / 40%);
@@ -391,7 +392,7 @@ a.skip-main:active {
   }
 }
 
-@include breakpoint-lg {
+@media (max-width: 1024px) {
   .header {
     padding: 0 var(--space-medium);
   }
@@ -482,16 +483,16 @@ a.skip-main:active {
     visibility: inherit;
     pointer-events: inherit;
     transform: none;
+  }
 
-    &::before {
-      display: none;
-    }
+  .nav-dropdown::before {
+    display: none;
+  }
 
-    a {
-      padding: 0.35rem 0;
-      font-size: 0.9em;
-      white-space: normal;
-    }
+  .nav-dropdown a {
+    padding: 0.35rem 0;
+    font-size: 0.9em;
+    white-space: normal;
   }
 
   .nav-expanded .nav-links {

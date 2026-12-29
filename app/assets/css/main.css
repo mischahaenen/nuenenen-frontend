@@ -208,7 +208,6 @@ img {
   }
 
   .btn-primary {
-    @extend .btn;
     background: var(--color-primary-700);
     color: var(--color-white);
     outline-offset: 2px;

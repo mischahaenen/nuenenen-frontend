@@ -233,7 +233,7 @@ const syncAfterFullscreen = () => {
 }
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .image-slider {
   position: relative;
   width: 100%;
@@ -343,14 +343,14 @@ const syncAfterFullscreen = () => {
   &:active {
     transform: translateY(-50%) scale(0.95);
   }
+}
 
-  &--prev {
-    left: var(--space-small);
-  }
+.nav-button--prev {
+  left: var(--space-small);
+}
 
-  &--next {
-    right: var(--space-small);
-  }
+.nav-button--next {
+  right: var(--space-small);
 }
 
 .pagination {
@@ -462,19 +462,19 @@ const syncAfterFullscreen = () => {
   }
 }
 
-@include breakpoint-md {
+@media (max-width: 768px) {
   .nav-button {
     opacity: 1;
     width: 2.5rem;
     height: 2.5rem;
+  }
 
-    &--prev {
-      left: 0.5rem;
-    }
+  .nav-button--prev {
+    left: 0.5rem;
+  }
 
-    &--next {
-      right: 0.5rem;
-    }
+  .nav-button--next {
+    right: 0.5rem;
   }
 
   .pagination {
@@ -489,7 +489,7 @@ const syncAfterFullscreen = () => {
   }
 }
 
-@include breakpoint-sm {
+@media (max-width: 480px) {
   .image-slider,
   .single-image {
     height: 50vh;
@@ -600,14 +600,14 @@ const syncAfterFullscreen = () => {
   &:active {
     transform: translateY(-50%) scale(0.95);
   }
+}
 
-  &--prev {
-    left: var(--space-medium);
-  }
+.fullscreen-nav-button--prev {
+  left: var(--space-medium);
+}
 
-  &--next {
-    right: var(--space-medium);
-  }
+.fullscreen-nav-button--next {
+  right: var(--space-medium);
 }
 
 .fullscreen-pagination {
@@ -681,7 +681,7 @@ const syncAfterFullscreen = () => {
   text-align: right;
 }
 
-@include breakpoint-md {
+@media (max-width: 768px) {
   .fullscreen-close {
     top: 0.75rem;
     right: 0.75rem;
@@ -692,14 +692,14 @@ const syncAfterFullscreen = () => {
   .fullscreen-nav-button {
     width: 3rem;
     height: 3rem;
+  }
 
-    &--prev {
-      left: var(--space-small);
-    }
+  .fullscreen-nav-button--prev {
+    left: var(--space-small);
+  }
 
-    &--next {
-      right: var(--space-small);
-    }
+  .fullscreen-nav-button--next {
+    right: var(--space-small);
   }
 
   .fullscreen-pagination {
@@ -724,7 +724,7 @@ const syncAfterFullscreen = () => {
   }
 }
 
-@include breakpoint-sm {
+@media (max-width: 480px) {
   .fullscreen-close {
     top: 0.5rem;
     right: 0.5rem;
@@ -735,14 +735,14 @@ const syncAfterFullscreen = () => {
   .fullscreen-nav-button {
     width: 2.5rem;
     height: 2.5rem;
+  }
 
-    &--prev {
-      left: 0.5rem;
-    }
+  .fullscreen-nav-button--prev {
+    left: 0.5rem;
+  }
 
-    &--next {
-      right: 0.5rem;
-    }
+  .fullscreen-nav-button--next {
+    right: 0.5rem;
   }
 
   .fullscreen-pagination {

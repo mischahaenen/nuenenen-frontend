@@ -29,7 +29,7 @@ defineProps<{
 }>()
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .member-section {
   display: flex;
   flex-wrap: wrap;
@@ -123,13 +123,13 @@ defineProps<{
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
-@include breakpoint-md {
+@media (max-width: 768px) {
   .user-card {
     max-width: 12rem;
   }
 }
 
-@include breakpoint-sm {
+@media (max-width: 480px) {
   .user-card {
     max-width: 9rem;
   }

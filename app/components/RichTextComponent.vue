@@ -27,7 +27,7 @@ const displayedContent = computed((): BlocksContent => {
 })
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .preview {
   overflow: hidden;
   display: -webkit-box;
