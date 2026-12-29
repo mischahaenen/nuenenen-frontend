@@ -60,7 +60,30 @@ const fullSlug = segments.join('/') || 'home'
 const stepSlug =
   segments[0] === 'abteilung' && segments.length === 2 ? segments[1] : undefined
 
-const zoneQuery = { 'populate[pageZone][populate]': '*' }
+const populateAll = ['[populate]', '*'] as const
+
+const zonePopulate: Record<
+  PageZoneItem['__component'],
+  readonly [path: string, value: string]
+> = {
+  'pages.image': populateAll,
+  'pages.section': populateAll,
+  'pages.blog': populateAll,
+  'pages.steps': ['[populate][steps][populate]', 'logo'],
+  'pages.pfadiheim': populateAll,
+  'pages.contact': populateAll,
+  'pages.document': populateAll,
+  'pages.group': ['[populate][leaders][populate]', 'Image'],
+  'pages.kastenzeddel': populateAll,
+  'pages.quartalsprogramm': populateAll,
+}
+
+const zoneQuery = Object.fromEntries(
+  Object.entries(zonePopulate).map(([component, [path, value]]) => [
+    `populate[pageZone][on][${component}]${path}`,
+    value,
+  ]),
+)
 
 const result = await (stepSlug !== undefined
   ? useStrapi<(Step & { pageZone: PageZone })[], PageContent | null>(
